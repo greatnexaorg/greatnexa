@@ -151,7 +151,7 @@
         </header>
 
         <!-- Stats Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 font-mono text-xs">
             <div class="glass-panel p-4 rounded-2xl">
                 <span class="text-slate-400 text-[10px] block">TOTAL ORDERS &amp; INQUIRIES</span>
                 <span id="statTotalOrders" class="text-2xl font-extrabold text-white mt-1 block">0</span>
@@ -165,17 +165,17 @@
                 <span id="statDynamicProducts" class="text-2xl font-extrabold text-emerald-300 mt-1 block">0</span>
             </div>
             <div class="glass-panel p-4 rounded-2xl border-sky-500/25">
-                <span class="text-sky-400 text-[10px] block">REGISTERED USERS</span>
-                <span id="statTotalUsers" class="text-2xl font-extrabold text-brandCyan mt-1 block">0</span>
+                <span class="text-sky-400 text-[10px] block">APPROVED REVENUE</span>
+                <span id="statApprovedRevenueBdt" class="text-xl font-extrabold text-brandEmerald mt-1 block">৳0</span>
+                <span id="statApprovedRevenueUsd" class="text-[10px] text-slate-400 font-sans">Est. $0</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border-indigo-500/25">
+                <span class="text-indigo-400 text-[10px] block">ACTIVE COUPONS</span>
+                <span id="statActiveCoupons" class="text-2xl font-extrabold text-indigo-300 mt-1 block">0</span>
             </div>
         </div>
 
-        <!-- Primary Navigation Tabs (Home & Store Core + Separate Terminal Admin Button + POS Button) -->
-        <div class="glass-panel p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2.5 rounded-xl bg-brandEmerald text-slate-950 font-extrabold cursor-pointer">
-                    🛍️ Dynamic Products &amp; Prices
-                </button>
+        <!-- Primary Navigation Tabs (Home & Store Core + Separate Terminal Admin Link + POS Link) -->
                 <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
                     📦 Store &amp; Agency Orders (<span id="badgeOrderCount">0</span>)
                 </button>
@@ -280,9 +280,13 @@
                 <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
                     <div>
                         <h3 class="font-display font-bold text-sm text-white">Active Catalog Items (<span id="catalog-count-label">0</span>)</h3>
-                        <span id="prod-table-hint" class="text-xs text-slate-400">Adjust price directly or click Edit / Remove.</span>
+                        <span id="prod-table-hint" class="text-xs text-slate-400">Adjust price directly, apply bulk discount, clone, or edit/remove.</span>
                     </div>
-                    <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="🔍 Filter catalog items..." class="w-full sm:w-64 bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl px-3.5 py-2 focus:outline-none focus:border-brandCyan">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold cursor-pointer">-10% All Prices</button>
+                        <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold cursor-pointer">+10% All Prices</button>
+                        <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="🔍 Filter catalog items..." class="w-full sm:w-60 bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl px-3.5 py-2 focus:outline-none focus:border-brandCyan">
+                    </div>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse min-w-[780px] text-xs">
@@ -377,6 +381,29 @@
                     <p class="text-slate-400">Loading reviews...</p>
                 </div>
             </div>
+
+            <!-- Discount Coupons & Promo Codes Manager -->
+            <div class="glass-panel rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-white">🎟️ Discount Coupons &amp; Promo Codes</h3>
+                        <p class="text-xs text-slate-400">Create promo codes, toggle active status, or remove expired coupons.</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleMasterCreateCoupon(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
+                    <input type="text" id="masterCouponCode" required placeholder="Code (e.g. NEXA20)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 uppercase focus:outline-none focus:border-brandCyan">
+                    <input type="number" id="masterCouponPct" required min="1" max="90" placeholder="Discount % (e.g. 20)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    <input type="text" id="masterCouponNote" placeholder="Campaign note (optional)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    <button type="submit" class="bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl px-4 py-2.5 cursor-pointer transition">
+                        + Create Coupon
+                    </button>
+                </form>
+
+                <div id="master-coupons-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
+                    <p class="text-slate-400">Loading coupons...</p>
+                </div>
+            </div>
         </section>
 
     </div>
@@ -387,6 +414,17 @@
             <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
             <h3 class="font-display text-lg font-extrabold text-white">Approve &amp; Deliver</h3>
             <p id="modalCustomerInfo" class="text-xs text-brandCyan font-mono"></p>
+
+            <!-- Quick Saved Delivery Templates -->
+            <div class="space-y-1.5">
+                <span class="text-[11px] font-mono text-slate-400 block">⚡ Quick Delivery Templates:</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    <button type="button" onclick="applyDeliveryTemplate('pdf')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-semibold cursor-pointer">📄 PDF Book Link</button>
+                    <button type="button" onclick="applyDeliveryTemplate('n8n')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold cursor-pointer">🤖 n8n JSON Flow</button>
+                    <button type="button" onclick="applyDeliveryTemplate('sub')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-brandCyan font-semibold cursor-pointer">🔑 AI Subscription</button>
+                    <button type="button" onclick="applyDeliveryTemplate('agency')" class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 font-semibold cursor-pointer">🚀 Agency Proposal</button>
+                </div>
+            </div>
 
             <div>
                 <label class="block text-xs font-mono text-slate-300 mb-1.5">Credentials / Download Link / Note:</label>
@@ -602,11 +640,165 @@
             await Promise.all([
                 loadProducts(),
                 loadOrders(),
-                loadUsersAndReferrals(),
-                loadCouponsAndPricing(),
-                loadTickets(),
+                loadMasterCoupons(),
                 loadReviewsModeration()
             ]);
+        }
+
+        // Revenue KPIs, Coupons & Bulk Price Helpers
+        function updateRevenueKpis() {
+            let totalBdt = 0;
+            let totalUsd = 0;
+
+            allOrders.filter(o => o.status === 'approved').forEach(o => {
+                const rawPrice = String(o.price || '');
+                const bdtMatch = rawPrice.match(/৳\s*([0-9,]+(?:\.[0-9]+)?)/) || rawPrice.match(/([0-9,]+(?:\.[0-9]+)?)\s*BDT/i);
+                const usdMatch = rawPrice.match(/\$\s*([0-9,]+(?:\.[0-9]+)?)/);
+
+                if (bdtMatch) {
+                    totalBdt += parseFloat(bdtMatch[1].replace(/,/g, '')) || 0;
+                } else if (usdMatch) {
+                    const usdVal = parseFloat(usdMatch[1].replace(/,/g, '')) || 0;
+                    totalUsd += usdVal;
+                    totalBdt += usdVal * 110;
+                } else {
+                    const numOnly = rawPrice.match(/([0-9,]+(?:\.[0-9]+)?)/);
+                    if (numOnly) totalBdt += parseFloat(numOnly[1].replace(/,/g, '')) || 0;
+                }
+            });
+
+            const bdtEl = document.getElementById('statApprovedRevenueBdt');
+            const usdEl = document.getElementById('statApprovedRevenueUsd');
+            if (bdtEl) bdtEl.textContent = '৳' + Math.round(totalBdt).toLocaleString('en-US');
+            if (usdEl) {
+                const approxUsd = totalUsd > 0 ? totalUsd : Math.round(totalBdt / 110);
+                usdEl.textContent = 'Est. $' + approxUsd.toLocaleString('en-US');
+            }
+        }
+
+        async function applyBulkDiscountToCatalog(pctDelta) {
+            if (!allProducts.length) {
+                showAdminToast('Empty Catalog', 'No dynamic products to update.', 'ℹ️');
+                return;
+            }
+            let updatedCount = 0;
+            for (const p of allProducts) {
+                const raw = String(p.price || '');
+                const match = raw.match(/([0-9,]+(?:\.[0-9]+)?)/);
+                if (!match) continue;
+                const baseVal = parseFloat(match[1].replace(/,/g, '')) || 0;
+                if (baseVal <= 0) continue;
+                const nextVal = Math.max(10, Math.round(baseVal * (1 + pctDelta / 100)));
+                const formatted = match[1].includes(',') ? nextVal.toLocaleString('en-US') : String(nextVal);
+                const nextPriceStr = raw.replace(match[1], formatted);
+
+                const { error } = await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
+                if (!error) updatedCount++;
+            }
+            showAdminToast('Bulk Price Updated', `${updatedCount} products adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '💰');
+            loadProducts();
+        }
+
+        async function cloneProduct(index) {
+            const p = allProducts[index];
+            if (!p) return;
+            const copyPayload = {
+                title: `${p.title} (Copy)`,
+                category: p.category || 'tools',
+                page_target: p.page_target || 'both',
+                price: p.price,
+                old_price: p.old_price || '',
+                badge: p.badge || '',
+                subtitle: p.subtitle || '',
+                description: p.description || '',
+                image_url: p.image_url || '',
+                action_label: p.action_label || 'Order Now'
+            };
+            const { error } = await _supabase.from('products').insert([copyPayload]);
+            if (!error) {
+                showAdminToast('Product Cloned', `${p.title} duplicated.`, '📋');
+                loadProducts();
+            }
+        }
+
+        function applyDeliveryTemplate(kind) {
+            const prodTitle = activeOrderForDelivery?.product_name || 'your product';
+            const templates = {
+                pdf: `Hello! Thank you for purchasing ${prodTitle} from GreatNexa.\n\n📄 Download Link: https://drive.google.com/...\n💡 Need help? Reply here or WhatsApp +880 1870-978004.`,
+                n8n: `Hello! Your n8n automation package for ${prodTitle} is ready.\n\n⚙️ Workflow JSON & Guide: https://drive.google.com/...\n🔑 Self-host & add your own API keys. VIP Group: ${TELEGRAM_VIP_LINK}`,
+                sub: `Hello! Your subscription for ${prodTitle} is now active.\n\n🔐 Credentials / Invite Link:\nEmail: \nPassword / Note: \n🛡️ Replacement warranty active.`,
+                agency: `Hello! Thank you for reaching out to GreatNexa Engineering Desk regarding ${prodTitle}.\n\n📋 Next Steps & Timeline:\nOur team is ready to kick off. Reply on WhatsApp (+880 1870-978004) to confirm scope.`
+            };
+            const area = document.getElementById('deliveryCredentials');
+            if (area && templates[kind]) area.value = templates[kind];
+        }
+
+        async function loadMasterCoupons() {
+            const listEl = document.getElementById('master-coupons-list');
+            const statEl = document.getElementById('statActiveCoupons');
+            if (!listEl) return;
+
+            const { data, error } = await _supabase.from('coupons').select('*').order('created_at', { ascending: false });
+            if (error) {
+                listEl.innerHTML = `<p class="text-amber-300">Coupons table notice: ${error.message}</p>`;
+                return;
+            }
+            const coupons = data || [];
+            const activeCount = coupons.filter(c => c.is_active !== false).length;
+            if (statEl) statEl.textContent = String(activeCount);
+
+            if (!coupons.length) {
+                listEl.innerHTML = '<p class="text-slate-400">No coupons created yet. Add one above.</p>';
+                return;
+            }
+
+            listEl.innerHTML = coupons.map(c => {
+                const isActive = c.is_active !== false;
+                return `
+                    <div class="p-3.5 rounded-xl bg-[#080D1A] border ${isActive ? 'border-emerald-500/25' : 'border-white/10 opacity-70'} flex items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white click-copy" onclick="copyText('${c.code}')">${c.code}</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${c.discount_pct}% OFF</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 block mt-0.5">${isActive ? 'Active' : 'Paused'}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleMasterCoupon('${c.id}', ${!isActive})" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold cursor-pointer">${isActive ? 'Pause' : 'Enable'}</button>
+                            <button type="button" onclick="deleteMasterCoupon('${c.id}')" class="px-2.5 py-1 rounded bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-[10px] font-bold cursor-pointer">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleMasterCreateCoupon(e) {
+            e.preventDefault();
+            const code = document.getElementById('masterCouponCode').value.trim().toUpperCase();
+            const discount_pct = parseFloat(document.getElementById('masterCouponPct').value);
+            if (!code || isNaN(discount_pct)) return;
+
+            const { error } = await _supabase.from('coupons').insert([{ code, discount_pct, is_active: true }]);
+            if (error) {
+                showAdminToast('Coupon Error', error.message, '⚠️');
+            } else {
+                showAdminToast('Coupon Created', `${code} (${discount_pct}% OFF) is now live.`, '🎟️');
+                document.getElementById('masterCouponCode').value = '';
+                document.getElementById('masterCouponPct').value = '';
+                document.getElementById('masterCouponNote').value = '';
+                loadMasterCoupons();
+            }
+        }
+
+        async function toggleMasterCoupon(id, nextState) {
+            await _supabase.from('coupons').update({ is_active: nextState }).eq('id', id);
+            loadMasterCoupons();
+        }
+
+        async function deleteMasterCoupon(id) {
+            await _supabase.from('coupons').delete().eq('id', id);
+            showAdminToast('Deleted', 'Coupon removed.', '🗑️');
+            loadMasterCoupons();
         }
 
         // 1. DYNAMIC PRODUCTS & QUICK PRICE CONTROLS
@@ -757,9 +949,10 @@
                     <td class="py-3 px-4 font-mono text-brandCyan uppercase">${p.category || 'general'}</td>
                     <td class="py-3 px-4 font-mono font-bold text-emerald-300">${p.price} <span class="text-slate-500 line-through font-normal ml-1">${p.old_price || ''}</span></td>
                     <td class="py-3 px-4 font-mono uppercase text-slate-300">${p.page_target || 'both'}</td>
-                    <td class="py-3 px-4 text-center space-x-1.5">
-                        <button type="button" onclick="editProduct(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Edit Price</button>
-                        <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold cursor-pointer">Remove</button>
+                    <td class="py-3 px-4 text-center space-x-1">
+                        <button type="button" onclick="editProduct(${idx})" class="px-2.5 py-1.5 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="cloneProduct(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer" title="Duplicate item">Clone</button>
+                        <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold cursor-pointer">Remove</button>
                     </td>
                 </tr>
             `).join('');
@@ -856,6 +1049,7 @@
             if (badgeCountEl) badgeCountEl.textContent = String(allOrders.length);
             const pendingCount = allOrders.filter(o => o.status !== 'approved' && o.status !== 'rejected').length;
             document.getElementById('statPendingOrders').textContent = String(pendingCount);
+            updateRevenueKpis();
 
             const dateMap = {};
             allOrders.filter(o => o.status === 'approved').forEach(o => {
@@ -924,6 +1118,7 @@
                                 <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'bg-white/10 text-slate-200' : 'bg-brandEmerald text-slate-950 font-bold'} cursor-pointer">
                                     ${isApproved ? 'Edit' : 'Deliver'}
                                 </button>
+                                ${!isApproved ? `<button type="button" onclick="rejectOrderQuick(${o.id})" class="px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-bold cursor-pointer" title="Mark Rejected">Reject</button>` : ''}
                                 <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
                                 ${o.email ? `<a href="${mailUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-blue-600/25 text-blue-300 hover:bg-blue-600 hover:text-white font-semibold">Email</a>` : ''}
                                 <button type="button" onclick="deleteOrder(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
@@ -934,42 +1129,9 @@
             }).join('');
         }
 
-        function openDeliveryModal(idx) {
-            const order = allOrders[idx];
-            if (!order) return;
-            activeOrderForDelivery = order;
-            document.getElementById('modalCustomerInfo').textContent = `${order.product_name} • ${order.email || order.customer_name}`;
-            document.getElementById('deliveryCredentials').value = order.delivery_data || `Hello! Your order for ${order.product_name} is approved.\nVIP Channel: ${TELEGRAM_VIP_LINK}`;
-            const modal = document.getElementById('deliveryModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDeliveryModal() {
-            const modal = document.getElementById('deliveryModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            activeOrderForDelivery = null;
-        }
-
-        async function confirmOrderDelivery() {
-            if (!activeOrderForDelivery) return;
-            const creds = document.getElementById('deliveryCredentials').value.trim();
-
-            if (document.getElementById('ch-website').checked) {
-                await _supabase.from('orders').update({ status: 'approved', delivery_data: creds }).eq('id', activeOrderForDelivery.id);
-            }
-            if (document.getElementById('ch-email').checked && activeOrderForDelivery.email) {
-                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(activeOrderForDelivery.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + activeOrderForDelivery.product_name)}&body=${encodeURIComponent(creds)}`, '_blank');
-            }
-            if (document.getElementById('ch-whatsapp').checked) {
-                const raw = (activeOrderForDelivery.whatsapp || activeOrderForDelivery.phone || '').replace(/[^0-9]/g, '');
-                const num = raw.startsWith('88') ? raw : (raw.startsWith('01') ? '88' + raw : raw);
-                window.open(`https://wa.me/${num}?text=${encodeURIComponent(creds)}`, '_blank');
-            }
-
-            showAdminToast('Delivered', 'Order approved and delivery channels triggered.', '✓');
-            closeDeliveryModal();
+        async function rejectOrderQuick(id) {
+            await _supabase.from('orders').update({ status: 'rejected', delivery_data: 'Payment verification did not match. Please contact support with TrxID.' }).eq('id', id);
+            showAdminToast('Order Rejected', 'Status updated to REJECTED.', '⚠️');
             loadOrders();
         }
 
@@ -1205,8 +1367,8 @@
             _supabase.channel('admin_realtime_hub')
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadProducts())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles' }, () => loadUsersAndReferrals())
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'support_tickets' }, () => loadTickets())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'coupons' }, () => loadMasterCoupons())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'reviews' }, () => loadReviewsModeration())
                 .subscribe();
         }
 
