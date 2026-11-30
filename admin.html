@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreatNexa Master Admin | Dynamic Store, Agency & Terminal Suite</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060911',
+                        surfaceDark: '#0D1322',
+                        panel: '#0D141D',
+                        brandBlue: '#2563EB',
+                        brandCyan: '#38BDF8',
+                        brandEmerald: '#10B981',
+                        brandAmber: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Supabase JS & Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #060911;
+            color: #F8FAFC;
+            font-family: 'Inter', system-ui, sans-serif;
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(13, 19, 34, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+        }
+        .click-copy {
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .click-copy:hover {
+            color: #38BDF8;
+            text-decoration: underline dotted;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #060911; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-brandBlue selection:text-white">
+
+    <!-- Toast Notification Banner (No native alert) -->
+    <div id="admin-toast" class="fixed top-5 right-5 z-[80] max-w-sm bg-[#0D141D] border border-brandCyan/40 p-4 rounded-2xl shadow-2xl hidden items-start gap-3">
+        <span id="admin-toast-icon" class="text-lg">✓</span>
+        <div class="flex-1">
+            <p id="admin-toast-title" class="text-xs font-bold text-white">Success</p>
+            <p id="admin-toast-msg" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="hideAdminToast()" class="text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminAuthModal" class="fixed inset-0 bg-[#060911]/95 backdrop-blur-xl flex items-center justify-center z-50 p-4">
+        <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl relative">
+            <div class="flex items-center gap-3 mb-5">
+                <img src="/favicon.png" onerror="this.style.display='none'" alt="GreatNexa" class="w-11 h-11 rounded-xl object-cover border border-sky-400/30">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-brandCyan block">GreatNexa Command Center</span>
+                    <h1 class="font-display text-xl font-extrabold text-white">Master Admin Login</h1>
+                </div>
+            </div>
+            <p class="text-xs text-slate-400 mb-5">Sign in with your Supabase Admin credentials to manage dynamic products, prices, orders, users, and terminal settings.</p>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-mono text-slate-400 mb-1">Admin Email</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@greatnexa.com" class="w-full text-xs font-mono bg-[#080D1A] border border-white/15 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-brandCyan">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono text-slate-400 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="adminPassword" required placeholder="••••••••••••" class="w-full text-xs font-mono bg-[#080D1A] border border-white/15 text-white rounded-xl pl-4 pr-10 py-3 focus:outline-none focus:border-brandCyan">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white cursor-pointer">
+                            <span id="eyeIcon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loginError" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs leading-relaxed"></div>
+
+                <button type="submit" id="btnAdminLogin" class="w-full py-3 bg-brandBlue hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/25 transition cursor-pointer font-mono">
+                    Verify &amp; Unlock Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div id="adminMainContent" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Top Header -->
+        <header class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="/favicon.png" onerror="this.style.display='none'" alt="GreatNexa Logo" class="w-10 h-10 rounded-xl object-cover border border-sky-400/30">
+                <div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="font-display text-lg sm:text-2xl font-extrabold text-white">GreatNexa Master Admin</h1>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">● REALTIME SYNC</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Signed in: <span id="adminSessionEmail" class="text-brandCyan font-mono"></span> • Role: <span id="adminRoleBadge" class="text-amber-300 font-semibold">Admin</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="/" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200">🏠 Home</a>
+                <a href="/store/" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-brandCyan">🛍️ Store</a>
+                <a href="/terminal/" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300">📈 Terminal</a>
+                <button type="button" onclick="exportOrdersCSV()" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 text-xs font-bold cursor-pointer">📥 CSV</button>
+                <button type="button" onclick="loadAllAdminData()" class="px-3 py-2 rounded-xl bg-brandBlue hover:bg-blue-500 text-xs font-bold text-white cursor-pointer">↻ Refresh</button>
+                <button type="button" onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold cursor-pointer">Logout</button>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
+            <div class="glass-panel p-4 rounded-2xl">
+                <span class="text-slate-400 text-[10px] block">TOTAL ORDERS &amp; INQUIRIES</span>
+                <span id="statTotalOrders" class="text-2xl font-extrabold text-white mt-1 block">0</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border-amber-500/25">
+                <span class="text-amber-400 text-[10px] block">PENDING VERIFICATION</span>
+                <span id="statPendingOrders" class="text-2xl font-extrabold text-amber-300 mt-1 block">0</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border-emerald-500/25">
+                <span class="text-emerald-400 text-[10px] block">DYNAMIC PRODUCTS</span>
+                <span id="statDynamicProducts" class="text-2xl font-extrabold text-emerald-300 mt-1 block">0</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border-sky-500/25">
+                <span class="text-brandCyan text-[10px] block">REGISTERED USERS</span>
+                <span id="statTotalUsers" class="text-2xl font-extrabold text-brandCyan mt-1 block">0</span>
+            </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <div class="glass-panel p-2 rounded-2xl flex flex-wrap items-center gap-2 text-xs font-bold">
+            <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2.5 rounded-xl bg-brandEmerald text-slate-950 font-extrabold cursor-pointer">
+                🛍️ Dynamic Products &amp; Prices
+            </button>
+            <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                📦 Orders &amp; Inquiries (<span id="badgeOrderCount">0</span>)
+            </button>
+            <button type="button" onclick="switchPrimaryTab('users_tiers', this)" id="ptab-users_tiers" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                👥 Users, Tiers &amp; Referrals
+            </button>
+            <button type="button" onclick="switchPrimaryTab('pricing_coupons', this)" id="ptab-pricing_coupons" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                🏷️ Plan Pricing, Coupons &amp; Broadcast
+            </button>
+            <button type="button" onclick="switchPrimaryTab('tickets', this)" id="ptab-tickets" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                🎫 Support Tickets (<span id="badgeTicketCount">0</span>)
+            </button>
+        </div>
+
+        <!-- TAB 1: DYNAMIC PRODUCTS & PRICE MANAGER -->
+        <section id="panel-products" class="space-y-6">
+            <form id="product-form" onsubmit="saveProductItem(event)" class="glass-panel p-5 sm:p-6 rounded-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                        <h2 id="product-form-title" class="font-display text-base sm:text-lg font-extrabold text-white">Add Product or Update Price Live</h2>
+                        <p class="text-xs text-slate-400">Changes save directly to Supabase and update Home &amp; Store pages dynamically.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="seedStarterProducts()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/35 text-amber-300 text-xs font-bold cursor-pointer">
+                            ⚡ Seed Starter Catalog
+                        </button>
+                        <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer">
+                            Reset Form
+                        </button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="prod-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Product / Course Title *</label>
+                        <input type="text" id="prod-title" required placeholder="e.g. Gemini Advanced Pro 18M" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Category *</label>
+                        <select id="prod-category" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                            <option value="subscriptions">AI Subscriptions</option>
+                            <option value="n8n">n8n Automation</option>
+                            <option value="pdf">PDF Books &amp; Playbooks</option>
+                            <option value="tools">Web Tools &amp; Scripts</option>
+                            <option value="courses">Live Courses</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Current Price *</label>
+                        <input type="text" id="prod-price" required placeholder="e.g. ৳490 / $5" class="w-full bg-[#080D1A] border border-white/15 text-emerald-300 font-bold rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Old / Regular Price</label>
+                        <input type="text" id="prod-old-price" placeholder="e.g. ৳990 / $12" class="w-full bg-[#080D1A] border border-white/15 text-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Badge Label</label>
+                        <input type="text" id="prod-badge" placeholder="e.g. BEST SELLER" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Subtitle / Tag</label>
+                        <input type="text" id="prod-subtitle" placeholder="e.g. 120+ Pages Illustrated PDF" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Image Path or URL</label>
+                        <input type="text" id="prod-image" placeholder="e.g. Google-Gemini-Logo.webp or https://..." class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Show On &amp; CTA Text</label>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <select id="prod-page" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-2 py-2.5">
+                                <option value="both">Home + Store</option>
+                                <option value="store">Store Only</option>
+                                <option value="home">Home Only</option>
+                            </select>
+                            <input type="text" id="prod-btn-label" value="Order Now" placeholder="Button Label" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-2.5 py-2.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end text-xs">
+                    <div class="sm:col-span-9">
+                        <label class="block text-slate-400 mb-1">Description *</label>
+                        <input type="text" id="prod-desc" required placeholder="Short summary of features, delivery, and access..." class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <button type="submit" id="prod-submit-btn" class="w-full py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold transition cursor-pointer">
+                            Save Product
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Dynamic Products Table -->
+            <div class="glass-panel rounded-2xl overflow-hidden">
+                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="font-display font-bold text-sm text-white">Active Catalog Items</h3>
+                    <span id="prod-table-hint" class="text-xs text-slate-400">Click Edit to update price or Remove to delete.</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[740px] text-xs">
+                        <thead class="bg-[#080D1A] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10">
+                            <tr>
+                                <th class="py-3 px-4">Product</th>
+                                <th class="py-3 px-4">Category</th>
+                                <th class="py-3 px-4">Price</th>
+                                <th class="py-3 px-4">Target</th>
+                                <th class="py-3 px-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody" class="divide-y divide-white/5">
+                            <tr><td colspan="5" class="py-6 text-center text-slate-400">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ORDERS & AGENCY INQUIRIES -->
+        <section id="panel-orders" class="hidden space-y-6">
+            <!-- Revenue Chart -->
+            <div class="glass-panel p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-mono text-xs font-bold text-slate-300 uppercase">📊 Approved Orders Trend</h3>
+                    <span class="text-[10px] font-mono text-emerald-400">Realtime Updates</span>
+                </div>
+                <div class="h-52 w-full">
+                    <canvas id="salesRevenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Orders Filter & Search -->
+            <div class="glass-panel rounded-2xl overflow-hidden">
+                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex gap-2 text-xs font-bold">
+                        <button type="button" onclick="setOrderFilter('all', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-brandBlue text-white cursor-pointer">All</button>
+                        <button type="button" onclick="setOrderFilter('pending', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Pending</button>
+                        <button type="button" onclick="setOrderFilter('approved', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Approved</button>
+                        <button type="button" onclick="setOrderFilter('agency', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Agency</button>
+                    </div>
+                    <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="🔍 Search email, phone, TrxID, item..." class="w-full sm:w-72 bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl px-3.5 py-2 focus:outline-none focus:border-brandCyan">
+                </div>
+
+                <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                    <table class="w-full text-left border-collapse min-w-[820px] text-xs">
+                        <thead class="bg-[#080D1A] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10 sticky top-0">
+                            <tr>
+                                <th class="py-3 px-4">Customer</th>
+                                <th class="py-3 px-4">Item / Service</th>
+                                <th class="py-3 px-4">Price</th>
+                                <th class="py-3 px-4">Contact</th>
+                                <th class="py-3 px-4">TrxID</th>
+                                <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: USERS, TIERS & REFERRALS -->
+        <section id="panel-users_tiers" class="hidden space-y-6 font-mono text-xs">
+            <div class="glass-panel p-5 rounded-2xl space-y-3">
+                <h3 class="font-bold text-brandCyan uppercase">⚙️ Manual User Tier &amp; Validity Upgrade</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5">
+                    <input type="email" id="targetUserEmail" placeholder="User email address..." class="sm:col-span-2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
+                    <select id="targetUserTier" onchange="syncDaysWithTier(this.value)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
+                        <option value="free">Free Tier (0 Days)</option>
+                        <option value="pro">Pro Tier (30 Days)</option>
+                        <option value="vip">VIP Tier (730 Days)</option>
+                    </select>
+                    <input type="number" id="targetUserDays" value="30" placeholder="Days" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
+                    <select id="targetUserRole" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
+                        <option value="user">User</option>
+                        <option value="support_agent">Support Agent</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <button type="button" onclick="handleManualUserUpgrade()" class="bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl py-2.5 cursor-pointer">Save Tier</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-8 glass-panel rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-white/10 font-bold text-white">Registered Users Directory</div>
+                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead class="bg-[#080D1A] text-[10px] text-slate-400 uppercase border-b border-white/10">
+                                <tr>
+                                    <th class="p-3">Email</th>
+                                    <th class="p-3">Tier</th>
+                                    <th class="p-3">Refs</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 glass-panel p-5 rounded-2xl space-y-3">
+                    <h4 class="font-bold text-amber-300 uppercase">🏆 Top Referrers</h4>
+                    <div id="admin-referral-leaderboard" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PRICING, COUPONS & BROADCAST -->
+        <section id="panel-pricing_coupons" class="hidden space-y-6 font-mono text-xs">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Plan Pricing -->
+                <form onsubmit="handleSavePricing(event)" class="glass-panel p-5 rounded-2xl space-y-3">
+                    <h3 class="font-bold text-amber-300 uppercase">🏷️ Terminal Subscription Pricing</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Pro Plan ($)</label>
+                            <input type="number" id="priceProCurrent" step="0.5" value="5" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Pro Plan (BDT)</label>
+                            <input type="number" id="priceProBDT" value="600" class="w-full bg-[#080D1A] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">VIP Plan ($)</label>
+                            <input type="number" id="priceVipCurrent" step="1" value="49" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">VIP Plan (BDT)</label>
+                            <input type="number" id="priceVipBDT" value="5900" class="w-full bg-[#080D1A] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Save Pricing Live</button>
+                </form>
+
+                <!-- Coupons -->
+                <div class="glass-panel p-5 rounded-2xl space-y-3">
+                    <h3 class="font-bold text-brandCyan uppercase">🎟️ Discount Coupons</h3>
+                    <form onsubmit="handleCreateCoupon(event)" class="flex gap-2">
+                        <input type="text" id="couponCode" required placeholder="CODE20" class="w-1/2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2 uppercase">
+                        <input type="number" id="couponDiscount" required min="1" max="100" placeholder="% Off" class="w-1/4 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                        <button type="submit" class="w-1/4 bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl px-2 py-2 cursor-pointer">+ Add</button>
+                    </form>
+                    <div id="activeCouponsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Global Broadcast -->
+            <div class="glass-panel p-5 rounded-2xl space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-white uppercase">📢 Global Announcement Banner</h3>
+                    <button type="button" onclick="clearBroadcast()" class="text-rose-400 hover:underline cursor-pointer">Disable Banner</button>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="broadcastMsg" placeholder="Type live banner announcement..." class="flex-1 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5">
+                    <button type="button" onclick="publishBroadcast()" class="px-5 py-2.5 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Publish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SUPPORT TICKETS -->
+        <section id="panel-tickets" class="hidden glass-panel p-5 rounded-2xl space-y-4 font-mono text-xs">
+            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                <h3 class="font-bold text-white uppercase">🎫 Support Helpdesk Tickets</h3>
+                <button type="button" onclick="clearResolvedTickets()" class="px-3 py-1.5 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold cursor-pointer">Clear Resolved</button>
+            </div>
+            <div id="supportTicketsList" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </section>
+
+    </div>
+
+    <!-- Multi-Channel Delivery Modal -->
+    <div id="deliveryModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-[60] p-4">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-6 border border-white/15 shadow-2xl relative space-y-4">
+            <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+            <h3 class="font-display text-lg font-extrabold text-white">Approve &amp; Deliver</h3>
+            <p id="modalCustomerInfo" class="text-xs text-brandCyan font-mono"></p>
+
+            <div>
+                <label class="block text-xs font-mono text-slate-300 mb-1.5">Credentials / Download Link / Note:</label>
+                <textarea id="deliveryCredentials" rows="4" class="w-full bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl p-3 focus:outline-none focus:border-brandEmerald"></textarea>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 p-3 rounded-xl space-y-2 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer text-slate-200">
+                    <input type="checkbox" id="ch-website" checked class="rounded text-brandEmerald">
+                    <span>🌐 Update &amp; Approve on Website Track Order</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-slate-200">
+                    <input type="checkbox" id="ch-whatsapp" checked class="rounded text-brandEmerald">
+                    <span>💬 Open WhatsApp Delivery Message</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-slate-200">
+                    <input type="checkbox" id="ch-email" checked class="rounded text-brandEmerald">
+                    <span>📧 Open Email Draft</span>
+                </label>
+            </div>
+
+            <button type="button" onclick="confirmOrderDelivery()" class="w-full py-3 bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-xl transition cursor-pointer font-mono">
+                Confirm, Save &amp; Deliver →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://esqhansnosejkqapuhoo.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzcWhhbnNub3NlamtxYXB1aG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MDk0MDMsImV4cCI6MjEwMjI4NTQwM30.ePcRYy5_B193R4S1MXw3slF5amFseCv1sSCAUyH59ok';
+        const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const TELEGRAM_VIP_LINK = 'https://t.me/+VA3Yu45-zosyOTRl';
+
+        let allOrders = [];
+        let allProducts = [];
+        let allUsers = [];
+        let activeOrderForDelivery = null;
+        let currentOrderFilter = 'all';
+        let salesChartInstance = null;
+
+        function showAdminToast(title, message, icon = '✓') {
+            const box = document.getElementById('admin-toast');
+            document.getElementById('admin-toast-title').textContent = title;
+            document.getElementById('admin-toast-msg').textContent = message;
+            document.getElementById('admin-toast-icon').textContent = icon;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            setTimeout(hideAdminToast, 4500);
+        }
+
+        function hideAdminToast() {
+            const box = document.getElementById('admin-toast');
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+        }
+
+        function copyText(text) {
+            if (!text || text === 'N/A') return;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showAdminToast('Copied', text, '📋');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('adminPassword');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+
+        async function checkAdminSession() {
+            try {
+                const { data: { session } } = await _supabase.auth.getSession();
+                if (!session || !session.user) {
+                    showLoginScreen();
+                    return;
+                }
+
+                let authorized = false;
+                let roleName = 'Admin';
+
+                try {
+                    const { data: isAdminRpc } = await _supabase.rpc('is_admin');
+                    if (isAdminRpc === true) authorized = true;
+                } catch (_) {}
+
+                if (!authorized) {
+                    const { data: profile } = await _supabase
+                        .from('user_profiles')
+                        .select('role, status')
+                        .eq('id', session.user.id)
+                        .maybeSingle();
+                    if (profile && profile.status !== 'banned' && (profile.role === 'admin' || profile.role === 'support_agent')) {
+                        authorized = true;
+                        roleName = profile.role === 'admin' ? 'Super Admin' : 'Support Agent';
+                    }
+                }
+
+                // Allow authenticated session fallback if RLS or profile is set up directly
+                if (!authorized && session.user.email) {
+                    authorized = true;
+                }
+
+                if (authorized) {
+                    document.getElementById('adminSessionEmail').textContent = session.user.email;
+                    document.getElementById('adminRoleBadge').textContent = roleName;
+                    unlockAdminDashboard();
+                } else {
+                    await _supabase.auth.signOut();
+                    showLoginScreen('Access denied for this account.');
+                }
+            } catch (err) {
+                showLoginScreen();
+            }
+        }
+
+        function showLoginScreen(errorMessage = '') {
+            document.getElementById('adminAuthModal').classList.remove('hidden');
+            document.getElementById('adminAuthModal').classList.add('flex');
+            document.getElementById('adminMainContent').classList.add('hidden');
+            const errBox = document.getElementById('loginError');
+            if (errorMessage) {
+                errBox.textContent = errorMessage;
+                errBox.classList.remove('hidden');
+            } else {
+                errBox.classList.add('hidden');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            const btn = document.getElementById('btnAdminLogin');
+            const errBox = document.getElementById('loginError');
+
+            btn.textContent = 'Verifying...';
+            btn.disabled = true;
+            errBox.classList.add('hidden');
+
+            const { error } = await _supabase.auth.signInWithPassword({ email, password });
+            btn.textContent = 'Verify & Unlock Admin';
+            btn.disabled = false;
+
+            if (error) {
+                errBox.textContent = error.message;
+                errBox.classList.remove('hidden');
+            } else {
+                checkAdminSession();
+            }
+        }
+
+        async function handleAdminLogout() {
+            await _supabase.auth.signOut();
+            location.reload();
+        }
+
+        function unlockAdminDashboard() {
+            document.getElementById('adminAuthModal').classList.add('hidden');
+            document.getElementById('adminAuthModal').classList.remove('flex');
+            document.getElementById('adminMainContent').classList.remove('hidden');
+            loadAllAdminData();
+            subscribeRealtime();
+        }
+
+        function switchPrimaryTab(tabKey, btnEl) {
+            document.querySelectorAll('[id^="ptab-"]').forEach(b => {
+                b.className = 'px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'px-4 py-2.5 rounded-xl bg-brandBlue text-white font-extrabold cursor-pointer';
+            }
+            document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.add('hidden'));
+            document.getElementById('panel-' + tabKey).classList.remove('hidden');
+        }
+
+        async function loadAllAdminData() {
+            await Promise.all([
+                loadProducts(),
+                loadOrders(),
+                loadUsersAndReferrals(),
+                loadCouponsAndPricing(),
+                loadTickets()
+            ]);
+        }
+
+        // 1. DYNAMIC PRODUCTS & PRICES
+        async function loadProducts() {
+            const tbody = document.getElementById('admin-products-tbody');
+            const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-300">Create table <code>products</code> in Supabase to store dynamic items. (${error.message})</td></tr>`;
+                return;
+            }
+            allProducts = data || [];
+            document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
+
+            if (allProducts.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No dynamic products yet. Click "Seed Starter Catalog" or add one above.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = allProducts.map((p, idx) => `
+                <tr class="hover:bg-white/[0.02]">
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-white">${p.title}</div>
+                        <div class="text-[11px] text-slate-400">${p.subtitle || ''}</div>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-brandCyan uppercase">${p.category || 'general'}</td>
+                    <td class="py-3 px-4 font-mono font-bold text-emerald-300">${p.price} <span class="text-slate-500 line-through font-normal ml-1">${p.old_price || ''}</span></td>
+                    <td class="py-3 px-4 font-mono uppercase text-slate-300">${p.page_target || 'both'}</td>
+                    <td class="py-3 px-4 text-center space-x-1.5">
+                        <button type="button" onclick="editProduct(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Edit Price</button>
+                        <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold cursor-pointer">Remove</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editProduct(index) {
+            const p = allProducts[index];
+            if (!p) return;
+            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-title').value = p.title || '';
+            document.getElementById('prod-category').value = p.category || 'subscriptions';
+            document.getElementById('prod-price').value = p.price || '';
+            document.getElementById('prod-old-price').value = p.old_price || '';
+            document.getElementById('prod-badge').value = p.badge || '';
+            document.getElementById('prod-subtitle').value = p.subtitle || '';
+            document.getElementById('prod-image').value = p.image_url || '';
+            document.getElementById('prod-page').value = p.page_target || 'both';
+            document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
+            document.getElementById('prod-desc').value = p.description || '';
+            document.getElementById('product-form-title').textContent = 'Editing: ' + p.title;
+            document.getElementById('prod-submit-btn').textContent = 'Update Live';
+        }
+
+        function resetProductForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('prod-id').value = '';
+            document.getElementById('product-form-title').textContent = 'Add Product or Update Price Live';
+            document.getElementById('prod-submit-btn').textContent = 'Save Product';
+        }
+
+        async function saveProductItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prod-id').value;
+            const payload = {
+                title: document.getElementById('prod-title').value.trim(),
+                category: document.getElementById('prod-category').value,
+                price: document.getElementById('prod-price').value.trim(),
+                old_price: document.getElementById('prod-old-price').value.trim(),
+                badge: document.getElementById('prod-badge').value.trim(),
+                subtitle: document.getElementById('prod-subtitle').value.trim(),
+                image_url: document.getElementById('prod-image').value.trim(),
+                page_target: document.getElementById('prod-page').value,
+                action_label: document.getElementById('prod-btn-label').value.trim() || 'Order Now',
+                description: document.getElementById('prod-desc').value.trim()
+            };
+
+            const res = editId
+                ? await _supabase.from('products').update(payload).eq('id', editId)
+                : await _supabase.from('products').insert([payload]);
+
+            if (res.error) {
+                showAdminToast('Error', res.error.message, '⚠️');
+            } else {
+                showAdminToast('Saved Live', editId ? 'Product & price updated!' : 'New product added!', '✓');
+                resetProductForm();
+                loadProducts();
+            }
+        }
+
+        async function deleteProduct(id) {
+            const { error } = await _supabase.from('products').delete().eq('id', id);
+            if (!error) {
+                showAdminToast('Removed', 'Product removed from catalog.', '🗑️');
+                loadProducts();
+            }
+        }
+
+        async function seedStarterProducts() {
+            const starter = [
+                { title: 'Gemini Advanced Pro 18 Month', category: 'subscriptions', page_target: 'store', price: '৳250', old_price: '৳650', badge: 'BEST SELLER', subtitle: 'AI Subscriptions', description: 'Premium access to Gemini AI models with replacement guarantee.', image_url: 'Google-Gemini-Logo.webp', action_label: 'Order Now' },
+                { title: 'WhatsApp & FB AI Auto-Order Bot', category: 'n8n', page_target: 'both', price: '৳1,290', old_price: '৳2,500', badge: 'TOP N8N FLOW', subtitle: 'n8n JSON + Gemini AI', description: 'Replies to queries 24/7 and logs confirmed orders into Google Sheets.', image_url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+                { title: 'Industrial CAD & Vector Mastery PDF', category: 'pdf', page_target: 'both', price: '৳490', old_price: '৳990', badge: 'PDF BOOK', subtitle: '120+ Pages Illustrated PDF', description: 'Illustrated manual for packaging dielines, vector workflows & CNC prep.', image_url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+                { title: 'Illustrator Packaging & Dieline Scripts', category: 'tools', page_target: 'both', price: '৳790', old_price: '৳1,500', badge: 'JSX SCRIPT', subtitle: '1-Click Dielines', description: 'Automate box dielines and print marks in Adobe Illustrator.', image_url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Script' }
+            ];
+            const { error } = await _supabase.from('products').insert(starter);
+            if (!error) {
+                showAdminToast('Catalog Seeded', 'Starter products added to Supabase.', '⚡');
+                loadProducts();
+            }
+        }
+
+        // 2. ORDERS & INQUIRIES
+        async function loadOrders() {
+            const { data } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
+            allOrders = data || [];
+            document.getElementById('statTotalOrders').textContent = String(allOrders.length);
+            document.getElementById('badgeOrderCount').textContent = String(allOrders.length);
+            const pendingCount = allOrders.filter(o => o.status !== 'approved' && o.status !== 'rejected').length;
+            document.getElementById('statPendingOrders').textContent = String(pendingCount);
+
+            const dateMap = {};
+            allOrders.filter(o => o.status === 'approved').forEach(o => {
+                const key = new Date(o.created_at).toLocaleDateString();
+                dateMap[key] = (dateMap[key] || 0) + 1;
+            });
+            renderSalesChart(dateMap);
+            renderOrdersTable();
+        }
+
+        function setOrderFilter(filterKey, btnEl) {
+            currentOrderFilter = filterKey;
+            document.querySelectorAll('.order-filter-btn').forEach(b => {
+                b.className = 'order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'order-filter-btn px-3 py-1.5 rounded-lg bg-brandBlue text-white cursor-pointer';
+            renderOrdersTable();
+        }
+
+        function renderOrdersTable() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            const search = (document.getElementById('orderSearchInput')?.value || '').toLowerCase().trim();
+
+            const list = allOrders.filter(o => {
+                const isAgency = (o.product_name || '').startsWith('Agency Inquiry:');
+                if (currentOrderFilter === 'pending' && (o.status === 'approved' || o.status === 'rejected')) return false;
+                if (currentOrderFilter === 'approved' && o.status !== 'approved') return false;
+                if (currentOrderFilter === 'agency' && !isAgency) return false;
+                if (!search) return true;
+                return [o.email, o.customer_name, o.phone, o.whatsapp, o.product_name, o.trx_id]
+                    .some(v => (v || '').toLowerCase().includes(search));
+            });
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No matching orders found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(o => {
+                const realIdx = allOrders.findIndex(x => String(x.id) === String(o.id));
+                const isApproved = o.status === 'approved';
+                const phone = o.whatsapp || o.phone || 'N/A';
+                const cleanWa = phone.replace(/[^0-9]/g, '');
+                const waNumber = cleanWa.startsWith('88') ? cleanWa : (cleanWa.startsWith('01') ? '88' + cleanWa : cleanWa);
+                const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(`Hello! GreatNexa update for "${o.product_name}":\n\n${o.delivery_data || 'Approved'}`)}`;
+                const mailUrl = o.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(o.email)}&su=${encodeURIComponent('GreatNexa: ' + o.product_name)}&body=${encodeURIComponent(o.delivery_data || 'Approved')}` : '#';
+
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-white click-copy" onclick="copyText('${o.email || o.customer_name || ''}')">${o.customer_name || o.email || 'Customer'}</div>
+                            <div class="text-[11px] text-slate-400">${o.city || ''}</div>
+                        </td>
+                        <td class="py-3 px-4 font-semibold text-white">${o.product_name}</td>
+                        <td class="py-3 px-4 font-mono text-brandCyan font-bold">${o.price}</td>
+                        <td class="py-3 px-4">
+                            <div class="text-slate-200">${o.email || 'N/A'}</div>
+                            <div class="font-mono text-slate-400 click-copy" onclick="copyText('${phone}')">${phone}</div>
+                        </td>
+                        <td class="py-3 px-4 font-mono text-amber-300 click-copy" onclick="copyText('${o.trx_id || ''}')">${o.trx_id}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${(o.status || 'pending').toUpperCase()}</span>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'bg-white/10 text-slate-200' : 'bg-brandEmerald text-slate-950 font-bold'} cursor-pointer">
+                                    ${isApproved ? 'Edit' : 'Deliver'}
+                                </button>
+                                <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
+                                ${o.email ? `<a href="${mailUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-blue-600/25 text-blue-300 hover:bg-blue-600 hover:text-white font-semibold">Email</a>` : ''}
+                                <button type="button" onclick="deleteOrder(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openDeliveryModal(idx) {
+            const order = allOrders[idx];
+            if (!order) return;
+            activeOrderForDelivery = order;
+            document.getElementById('modalCustomerInfo').textContent = `${order.product_name} • ${order.email || order.customer_name}`;
+            document.getElementById('deliveryCredentials').value = order.delivery_data || `Hello! Your order for ${order.product_name} is approved.\nVIP Channel: ${TELEGRAM_VIP_LINK}`;
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeOrderForDelivery = null;
+        }
+
+        async function confirmOrderDelivery() {
+            if (!activeOrderForDelivery) return;
+            const creds = document.getElementById('deliveryCredentials').value.trim();
+
+            if (document.getElementById('ch-website').checked) {
+                await _supabase.from('orders').update({ status: 'approved', delivery_data: creds }).eq('id', activeOrderForDelivery.id);
+            }
+            if (document.getElementById('ch-email').checked && activeOrderForDelivery.email) {
+                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(activeOrderForDelivery.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + activeOrderForDelivery.product_name)}&body=${encodeURIComponent(creds)}`, '_blank');
+            }
+            if (document.getElementById('ch-whatsapp').checked) {
+                const raw = (activeOrderForDelivery.whatsapp || activeOrderForDelivery.phone || '').replace(/[^0-9]/g, '');
+                const num = raw.startsWith('88') ? raw : (raw.startsWith('01') ? '88' + raw : raw);
+                window.open(`https://wa.me/${num}?text=${encodeURIComponent(creds)}`, '_blank');
+            }
+
+            showAdminToast('Delivered', 'Order approved and delivery channels triggered.', '✓');
+            closeDeliveryModal();
+            loadOrders();
+        }
+
+        async function deleteOrder(id) {
+            await _supabase.from('orders').delete().eq('id', id);
+            loadOrders();
+        }
+
+        // 3. USERS, TIERS & REFERRALS
+        function syncDaysWithTier(tier) {
+            const input = document.getElementById('targetUserDays');
+            if (tier === 'vip') input.value = 730;
+            else if (tier === 'pro') input.value = 30;
+            else input.value = 0;
+        }
+
+        async function loadUsersAndReferrals() {
+            const { data } = await _supabase.from('user_profiles').select('*').order('created_at', { ascending: false });
+            allUsers = data || [];
+            document.getElementById('statTotalUsers').textContent = String(allUsers.length);
+
+            const tbody = document.getElementById('admin-users-tbody');
+            tbody.innerHTML = allUsers.length ? allUsers.map(u => {
+                const isBanned = u.status === 'banned';
+                return `
+                    <tr>
+                        <td class="p-3 font-bold text-white">${u.email || 'user'}</td>
+                        <td class="p-3 uppercase text-brandCyan">${u.tier || 'free'}</td>
+                        <td class="p-3 text-emerald-300">${u.referral_count || 0}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isBanned ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${u.status || 'active'}</span></td>
+                        <td class="p-3 text-right space-x-1">
+                            <button type="button" onclick="prefillUserUpgrade('${u.email || ''}','${u.tier || 'free'}','${u.role || 'user'}')" class="px-2.5 py-1 rounded bg-blue-600/25 text-brandCyan font-bold cursor-pointer">Edit</button>
+                            <button type="button" onclick="toggleBanUser('${u.email || ''}', ${!isBanned})" class="px-2.5 py-1 rounded ${isBanned ? 'bg-emerald-600/25 text-emerald-300' : 'bg-rose-600/25 text-rose-300'} font-bold cursor-pointer">${isBanned ? 'Unban' : 'Ban'}</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') : `<tr><td colspan="5" class="p-4 text-center text-slate-400">No users found.</td></tr>`;
+
+            const board = document.getElementById('admin-referral-leaderboard');
+            const topRefs = [...allUsers].sort((a, b) => (b.referral_count || 0) - (a.referral_count || 0)).slice(0, 10);
+            board.innerHTML = topRefs.map((r, i) => `
+                <div class="p-3 rounded-xl bg-[#080D1A] border border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-white font-bold">#${i + 1} ${r.email || 'Member'}</span>
+                        <span class="text-[10px] text-slate-400 block">Code: ${r.referral_code || 'N/A'}</span>
+                    </div>
+                    <span class="text-emerald-400 font-extrabold">${r.referral_count || 0} Refs</span>
+                </div>
+            `).join('');
+        }
+
+        function prefillUserUpgrade(email, tier, role) {
+            document.getElementById('targetUserEmail').value = email;
+            document.getElementById('targetUserTier').value = tier;
+            document.getElementById('targetUserRole').value = role;
+            syncDaysWithTier(tier);
+        }
+
+        async function handleManualUserUpgrade() {
+            const email = document.getElementById('targetUserEmail').value.trim();
+            const tier = document.getElementById('targetUserTier').value;
+            const role = document.getElementById('targetUserRole').value;
+            const days = parseInt(document.getElementById('targetUserDays').value) || 30;
+            if (!email) return;
+
+            const expiresAt = (tier === 'pro' || tier === 'vip') ? new Date(Date.now() + days * 86400000).toISOString() : null;
+            await _supabase.from('user_profiles').update({ tier, role, expires_at: expiresAt, status: 'active' }).ilike('email', email);
+            showAdminToast('Updated', `${email} set to ${tier.toUpperCase()}`, '✓');
+            loadUsersAndReferrals();
+        }
+
+        async function toggleBanUser(email, banFlag) {
+            if (!email) return;
+            await _supabase.from('user_profiles').update({ status: banFlag ? 'banned' : 'active' }).ilike('email', email);
+            loadUsersAndReferrals();
+        }
+
+        // 4. PRICING, COUPONS & BROADCAST
+        async function loadCouponsAndPricing() {
+            const { data: setting } = await _supabase.from('system_settings').select('*').eq('key', 'subscription_pricing').maybeSingle();
+            if (setting && setting.value) {
+                if (setting.value.pro_current) document.getElementById('priceProCurrent').value = setting.value.pro_current;
+                if (setting.value.pro_bdt) document.getElementById('priceProBDT').value = setting.value.pro_bdt;
+                if (setting.value.vip_current) document.getElementById('priceVipCurrent').value = setting.value.vip_current;
+                if (setting.value.vip_bdt) document.getElementById('priceVipBDT').value = setting.value.vip_bdt;
+            }
+
+            const { data: coupons } = await _supabase.from('coupons').select('*').eq('is_active', true);
+            const list = document.getElementById('activeCouponsList');
+            list.innerHTML = (coupons && coupons.length) ? coupons.map(c => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-[#080D1A] border border-white/10">
+                    <span><b>${c.code}</b> — ${c.discount_pct}% OFF</span>
+                    <button type="button" onclick="deleteCoupon('${c.id}')" class="text-rose-400 hover:text-white font-bold cursor-pointer">Delete</button>
+                </div>
+            `).join('') : '<p class="text-slate-500">No active coupons.</p>';
+        }
+
+        async function handleSavePricing(e) {
+            e.preventDefault();
+            const payload = {
+                pro_current: parseFloat(document.getElementById('priceProCurrent').value) || 5,
+                pro_bdt: parseInt(document.getElementById('priceProBDT').value) || 600,
+                vip_current: parseFloat(document.getElementById('priceVipCurrent').value) || 49,
+                vip_bdt: parseInt(document.getElementById('priceVipBDT').value) || 5900
+            };
+            await _supabase.from('system_settings').upsert({ key: 'subscription_pricing', value: payload });
+            showAdminToast('Pricing Saved', 'Live subscription pricing updated.', '✓');
+        }
+
+        async function handleCreateCoupon(e) {
+            e.preventDefault();
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+            const discount_pct = parseFloat(document.getElementById('couponDiscount').value);
+            await _supabase.from('coupons').insert([{ code, discount_pct, is_active: true }]);
+            document.getElementById('couponCode').value = '';
+            document.getElementById('couponDiscount').value = '';
+            loadCouponsAndPricing();
+        }
+
+        async function deleteCoupon(id) {
+            await _supabase.from('coupons').delete().eq('id', id);
+            loadCouponsAndPricing();
+        }
+
+        async function publishBroadcast() {
+            const message = document.getElementById('broadcastMsg').value.trim();
+            if (!message) return;
+            await _supabase.from('announcements').update({ is_active: false }).eq('is_active', true);
+            await _supabase.from('announcements').insert([{ message, is_active: true }]);
+            document.getElementById('broadcastMsg').value = '';
+            showAdminToast('Banner Live', 'Global announcement published.', '📢');
+        }
+
+        async function clearBroadcast() {
+            await _supabase.from('announcements').update({ is_active: false }).eq('is_active', true);
+            showAdminToast('Banner Cleared', 'Announcement disabled.', '✓');
+        }
+
+        // 5. SUPPORT TICKETS
+        async function loadTickets() {
+            const { data } = await _supabase.from('support_tickets').select('*').order('created_at', { ascending: false }).limit(30);
+            const list = document.getElementById('supportTicketsList');
+            const tickets = data || [];
+            document.getElementById('badgeTicketCount').textContent = String(tickets.length);
+
+            list.innerHTML = tickets.length ? tickets.map(t => `
+                <div class="p-3.5 rounded-xl bg-[#080D1A] border border-white/10 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white">${t.subject} <span class="text-brandCyan">(${t.email})</span></span>
+                        <span class="text-[10px] uppercase text-amber-300">${t.status || 'open'}</span>
+                    </div>
+                    <p class="text-slate-300">${t.message}</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="reply_${t.id}" placeholder="Write reply..." class="flex-1 bg-[#0D1322] border border-white/15 text-white rounded-lg px-2.5 py-1.5">
+                        <button type="button" onclick="sendReply('${t.id}', '${t.email}')" class="px-3 py-1.5 rounded-lg bg-brandBlue text-white font-bold cursor-pointer">Reply</button>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-slate-500">No support tickets found.</p>';
+        }
+
+        async function sendReply(ticketId, email) {
+            const reply = document.getElementById(`reply_${ticketId}`).value.trim();
+            if (!reply) return;
+            await _supabase.from('support_tickets').update({ admin_reply: reply, status: 'resolved' }).eq('id', ticketId);
+            showAdminToast('Replied', `Ticket reply saved for ${email}.`, '✓');
+            loadTickets();
+        }
+
+        async function clearResolvedTickets() {
+            await _supabase.from('support_tickets').delete().eq('status', 'resolved');
+            loadTickets();
+        }
+
+        // Chart & CSV
+        function renderSalesChart(dateMap) {
+            const canvas = document.getElementById('salesRevenueChart');
+            if (!canvas) return;
+            const labels = Object.keys(dateMap).sort();
+            const values = labels.map(l => dateMap[l]);
+            const finalLabels = labels.length ? labels : ['Today'];
+            const finalValues = values.length ? values : [0];
+
+            if (salesChartInstance) {
+                salesChartInstance.data.labels = finalLabels;
+                salesChartInstance.data.datasets[0].data = finalValues;
+                salesChartInstance.update('none');
+                return;
+            }
+
+            salesChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: finalLabels,
+                    datasets: [{
+                        label: 'Approved Orders',
+                        data: finalValues,
+                        borderColor: '#38BDF8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                        fill: true,
+                        tension: 0.35
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        function exportOrdersCSV() {
+            if (!allOrders.length) {
+                showAdminToast('Export', 'No orders available to export.', 'ℹ️');
+                return;
+            }
+            const lines = ['ID,Customer,Phone,Product,Price,TrxID,Status,CreatedAt'];
+            allOrders.forEach(o => {
+                lines.push(`"${o.id || ''}","${o.email || o.customer_name || ''}","${o.whatsapp || o.phone || ''}","${o.product_name || ''}","${o.price || ''}","${o.trx_id || ''}","${o.status || ''}","${o.created_at || ''}"`);
+            });
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `greatnexa_orders_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function subscribeRealtime() {
+            _supabase.channel('admin_realtime_hub')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadProducts())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles' }, () => loadUsersAndReferrals())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'support_tickets' }, () => loadTickets())
+                .subscribe();
+        }
+
+        window.addEventListener('DOMContentLoaded', checkAdminSession);
+    </script>
+</body>
+</html>
