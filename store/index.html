@@ -48,10 +48,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GreatNexa Store | AI Automation & Premium Subscriptions</title>
-    <meta name="title" content="GreatNexa Store | AI Automation & Premium Subscriptions">
-    <meta name="description" content="Buy ChatGPT Plus, Gemini Advanced, custom n8n workflow automations, and AI courses in Bangladesh. Instant delivery with bKash and Nagad.">
-    <meta name="keywords" content="ChatGPT Plus Bangladesh, Gemini Advanced bKash, n8n workflow setup, AI agency course, AI subscriptions BD, GreatNexa">
+    <title>GreatNexa Store | AI Subscriptions, Automation, PDF Books & Tools</title>
+    <meta name="title" content="GreatNexa Store | AI Subscriptions, Automation, PDF Books & Tools">
+    <meta name="description" content="Buy Gemini Advanced Pro, n8n workflow automations, PDF playbooks, design scripts, and live masterclasses in Bangladesh. Instant delivery via bKash and Nagad.">
+    <meta name="keywords" content="Gemini Advanced bKash, n8n workflow setup, AI agency course, PDF books Bangladesh, Illustrator scripts, GreatNexa Store">
     <meta name="author" content="GreatNexa">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.greatnexa.com/store/">
@@ -59,24 +59,99 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.greatnexa.com/store/">
-    <meta property="og:title" content="GreatNexa Store | AI Automation & Premium Subscriptions">
-    <meta property="og:description" content="Buy ChatGPT Plus, Gemini Advanced, custom n8n automations, and digital courses in Bangladesh. Instant delivery via bKash/Nagad.">
+    <meta property="og:title" content="GreatNexa Store | AI Subscriptions, Automation, PDF Books & Tools">
+    <meta property="og:description" content="Buy Gemini Advanced Pro, custom n8n automations, PDF playbooks, and digital courses in Bangladesh. Instant delivery via bKash/Nagad.">
     <meta property="og:image" content="https://www.greatnexa.com/store/favicon.png">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.greatnexa.com/store/">
-    <meta property="twitter:title" content="GreatNexa Store | AI Automation & Premium Subscriptions">
-    <meta property="twitter:description" content="Buy ChatGPT Plus, Gemini Advanced, custom n8n automations, and digital courses in Bangladesh.">
+    <meta property="twitter:title" content="GreatNexa Store | AI Subscriptions, Automation, PDF Books & Tools">
+    <meta property="twitter:description" content="Buy Gemini Advanced Pro, custom n8n automations, PDF playbooks, and digital courses in Bangladesh.">
     <meta property="twitter:image" content="https://www.greatnexa.com/store/favicon.png">
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
     <link rel="apple-touch-icon" sizes="512x512" href="favicon.png">
 
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060911',
+                        surfaceDark: '#0D1322',
+                        panel: '#0D141D',
+                        brandBlue: '#2563EB',
+                        brandBlueHover: '#1D4ED8',
+                        brandCyan: '#38BDF8',
+                        brandEmerald: '#10B981',
+                        brandAmber: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
+        body {
+            background-color: #060911;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Matching Architectural Carbon-Obsidian Hero Backdrop */
+        .store-hero-bg {
+            background-color: #060911;
+            background-image:
+                radial-gradient(circle at 75% 35%, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.08) 38%, transparent 65%),
+                radial-gradient(ellipse 55% 40% at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        .neo-card {
+            background: linear-gradient(180deg, #101729 0%, #0B101D 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .neo-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.28);
+        }
+
+        .trust-pillar {
+            background: linear-gradient(180deg, rgba(16, 23, 41, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        .trust-pillar:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        /* Reviews Marquee */
         @keyframes marqueeScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
@@ -106,23 +181,6 @@
             }
         }
     </style>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        void: '#05070a',
-                        surface: '#0a0f16',
-                        panel: '#0d141d',
-                    }
-                }
-            }
-        }
-    </script>
 
     <!-- Schema FAQ & Organization -->
     <script type="application/ld+json">
@@ -154,7 +212,7 @@
               "name": "অর্ডার করার পর ডেলিভারি পেতে কতক্ষণ সময় লাগে?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "সাধারণত পেমেন্ট সম্পন্ন করে TrxID সাবমিট করার ৫ থেকে ২০ মিনিটের মধ্যে এক্সেস ভেরিফাই করে ট্র্যাক অর্ডার পোর্টালে এবং আপনার হোয়াটসঅ্যাপে ডেলিভারি দেওয়া হয়। কোর্স এনরোলমেন্টের ক্ষেত্রে সাথে সাথে প্রাইভেট ব্যাচ গ্রুপ ও শিডিউল এক্সেস প্রদান করা হয়।"
+                "text": "সাধারণত পেমেন্ট সম্পন্ন করে TrxID সাবমিট করার ৫ থেকে ২০ মিনিটের মধ্যে এক্সেস ভেরিফাই করে ট্র্যাক অর্ডার পোর্টালে এবং আপনার হোয়াটসঅ্যাপে ডেলিভারি দেওয়া হয়।"
               }
             },
             {
@@ -172,22 +230,6 @@
                 "@type": "Answer",
                 "text": "কোর্সটি বেসিক থেকে অ্যাডভান্সড লেভেলে সাজানো। যারা লোকাল মেটাল ফ্যাক্টরিতে হাই-স্যালারি জব করতে চান, ফ্রিল্যান্সিংয়ে DXF ফাইল সেল করতে চান, কিংবা নিজস্ব কাটিং ও সাব-কন্ট্রাক্ট ব্যবসা শুরু করতে আগ্রহী—তাদের জন্য এটি ডিজাইন করা হয়েছে।"
               }
-            },
-            {
-              "@type": "Question",
-              "name": "কোর্সের কারিকুলামে কোন কোন সফটওয়্যার শেখানো হবে?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "আমাদের ৬ সপ্তাহের লাইভ মাস্টারক্লাসে AutoCAD (নিখুঁত মাপজোখ ও মেটাল ড্রয়িং), Adobe Illustrator (জটিল ভেক্টর জালি ও রাজকীয় গেট আর্ট) এবং CypCut (মেশিন ফাইল প্রিপারেশন ও নেস্টিং) প্র্যাকটিক্যালি শেখানো হবে।"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "কোর্স ফি কত এবং সিট বুকিংয়ের নিয়ম কী?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "কোর্সের রেগুলার ফি ১৫,০০০ টাকা হলেও প্রথম লাইভ ব্যাচের জন্য ৬৭% ছাড়ে অফার ফি ৪,৯৯৯ টাকা। সীমিত ৫-৭টি আসনের কারণে মাত্র ৫০% অর্থাৎ ২,৫০০ টাকা প্রদান করে সিট বুকিং নিশ্চিত করা যায়।"
-              }
             }
           ]
         }
@@ -195,407 +237,765 @@
     }
     </script>
 </head>
-<body class="bg-void text-white font-sans antialiased overflow-x-hidden selection:bg-blue-500 selection:text-white">
+<body class="antialiased selection:bg-brandBlue selection:text-white">
 
-    <!-- Header (Home লিংকে সরাসরি মূল পেজে যাওয়ার লিঙ্ক '/') -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-void/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center transition-all">
-        <a href="/" class="flex items-center gap-2 sm:gap-3 cursor-pointer group">
-            <img src="iconpng.webp" alt="GreatNexa Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover border border-blue-500/40 shadow-lg group-hover:scale-105 transition duration-300">
-            <h1 class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">GreatNexa</h1>
-        </a>
-        <div class="flex gap-2 sm:gap-4 items-center">
-            <a href="/" class="text-xs sm:text-sm text-gray-300 hover:text-white transition flex items-center gap-1 font-medium">
-                <span>🏠</span> Home
-            </a>
-            <a href="#store" class="text-xs sm:text-sm text-blue-400 font-semibold transition">Store</a>
-            <a href="#courses" class="text-xs sm:text-sm text-gray-300 hover:text-white transition">Courses</a>
-            <a href="#reviews" class="text-xs sm:text-sm text-gray-300 hover:text-white transition hidden md:inline">Reviews</a>
-            <a href="#faq" class="text-xs sm:text-sm text-gray-300 hover:text-white transition hidden sm:inline">FAQ</a>
-            <button onclick="toggleCustomerTracker()" class="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 text-xs font-semibold border border-blue-500/30 transition shadow-sm whitespace-nowrap cursor-pointer">Track Order</button>
-        </div>
-    </header>
-
-    <section class="relative min-h-[90vh] sm:min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 text-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-cover bg-center" style="background-image: url('background.jpg');">
-        <div class="absolute inset-0 bg-void/75 sm:bg-void/65 backdrop-blur-[2px] pointer-events-none"></div>
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-[500px] h-64 sm:h-[500px] bg-blue-600/30 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none z-1"></div>
-        <div class="absolute top-1/3 left-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-purple-600/30 rounded-full blur-[90px] sm:blur-[140px] pointer-events-none z-1"></div>
-
-        <div class="relative z-10 flex flex-col items-center w-full max-w-5xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 mb-6 text-[10px] sm:text-xs font-medium tracking-wide uppercase bg-black/60 text-blue-400 rounded-full border border-white/20 backdrop-blur-xl shadow-inner max-w-full text-center">
-                <span class="flex h-2 w-2 rounded-full bg-blue-400 animate-pulse shrink-0"></span>
-                <span class="truncate">Trusted by 100+ Freelancers & Creators in BD</span>
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#04070D] text-slate-400 text-[11px] py-2 px-4 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandEmerald animate-pulse"></span>
+                <span>GreatNexa Official Digital Store • Trusted by 100+ Freelancers &amp; Creators in BD</span>
             </div>
-            
-            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-[1.2] sm:leading-[1.1] max-w-5xl drop-shadow-2xl">
-                Automate Your Future With <br class="hidden sm:inline" />
-                <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                    AI & Smart Subscriptions
-                </span>
-            </h1>
-            
-            <p class="text-sm sm:text-lg lg:text-xl text-gray-300 max-w-2xl mb-8 sm:mb-10 leading-relaxed font-normal sm:font-medium drop-shadow-md px-2">
-                Your ultimate digital platform for premium software access, high-performance n8n workflow automations, and total digital mastery.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto justify-center items-center mb-12 sm:mb-16">
-                <a href="#store" class="w-full sm:w-auto text-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-semibold text-sm sm:text-base transition shadow-xl shadow-blue-600/30 border border-blue-400/25">
-                    Explore Store
-                </a>
-                <button onclick="toggleCustomerTracker()" class="w-full sm:w-auto text-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-black/50 hover:bg-black/70 text-white font-semibold text-sm sm:text-base transition border border-white/20 backdrop-blur-md cursor-pointer">
-                    Check My Order Status
-                </button>
+            <div class="flex items-center gap-3 font-semibold">
+                <span class="text-slate-300">bKash / Nagad Personal: <strong class="text-brandEmerald font-mono">01870978004</strong></span>
+                <span class="text-white/15">|</span>
+                <button type="button" onclick="toggleCustomerTracker()" class="text-brandCyan hover:text-white transition-colors cursor-pointer">Track Order</button>
+                <span class="text-white/15">|</span>
+                <a href="/terminal/" class="text-brandEmerald hover:underline font-bold">Quant Terminal ↗</a>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 max-w-4xl w-full pt-6 sm:pt-8 border-t border-white/20 text-left">
-                <div class="p-4 rounded-xl bg-black/50 border border-white/15 backdrop-blur-md shadow-lg">
-                    <div class="text-blue-400 font-bold text-lg sm:text-xl mb-1 drop-shadow-md">100% Secure</div>
-                    <div class="text-xs text-gray-300">Instant delivery with guaranteed reliability and trusted uptime.</div>
-                </div>
-                <div class="p-4 rounded-xl bg-black/50 border border-white/15 backdrop-blur-md shadow-lg">
-                    <div class="text-indigo-400 font-bold text-lg sm:text-xl mb-1 drop-shadow-md">n8n Workflows</div>
-                    <div class="text-xs text-gray-300">Streamline your business tasks with ready-made smart automations.</div>
-                </div>
-                <div class="p-4 rounded-xl bg-black/50 border border-white/15 backdrop-blur-md shadow-lg">
-                    <div class="text-purple-400 font-bold text-lg sm:text-xl mb-1 drop-shadow-md">24/7 Support</div>
-                    <div class="text-xs text-gray-300">Dedicated assistance anytime you face issues with your subscription.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="store" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="text-center mb-8 sm:mb-12">
-            <h2 class="text-2xl sm:text-4xl font-bold mb-3">Our Digital Store</h2>
-            <p class="text-sm sm:text-base text-gray-400">Choose your category and get instant access to professional tools.</p>
-        </div>
-
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-blue-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10">
-                    <img src="Google-Gemini-Logo.webp" alt="AI Subscriptions" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                </div>
-                <div class="p-5 sm:p-6">
-                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] sm:text-xs font-medium bg-blue-500/10 text-blue-400 rounded-lg border border-blue-500/20">AI Subscriptions</span>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-blue-400 transition">Gemini Advanced Pro 18 Month</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">Get shared or private premium access to advanced AI models with full features.</p>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <span class="text-base sm:text-lg font-bold text-white">৳250</span>
-                    <button onclick="openCheckout('Geminis', '৳250')" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-medium transition shadow-lg shadow-blue-600/20 cursor-pointer">Order Now</button>
-                </div>
-            </div>
-
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-purple-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
-                    <img src="n8n.webp" alt="Automation Tools" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500">
-                    <span class="absolute top-3 right-3 bg-purple-600/80 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-purple-400/30">Upcoming</span>
-                </div>
-                <div class="p-5 sm:p-6">
-                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] sm:text-xs font-medium bg-purple-500/10 text-purple-400 rounded-lg border border-purple-500/20">Automation Tools</span>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-purple-400 transition">n8n Workflow Setup</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">Custom automated workflows connecting your apps, CRM, and communication channels.</p>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <span class="text-xs sm:text-sm text-gray-400 font-medium">Coming Soon</span>
-                    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20pre-book/know%20about%20n8n%20Workflow%20Setup." target="_blank" class="px-3.5 py-2 rounded-lg bg-purple-600/20 text-purple-300 border border-purple-500/30 hover:bg-purple-600 hover:text-white text-xs font-medium transition shadow-md">
-                        Pre-book (WhatsApp)
-                    </a>
-                </div>
-            </div>
-
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-indigo-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden sm:col-span-2 lg:col-span-1">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
-                    <img src="ai_mastery.webp" alt="Digital Courses" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500">
-                    <span class="absolute top-3 right-3 bg-indigo-600/80 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-indigo-400/30">Upcoming</span>
-                </div>
-                <div class="p-5 sm:p-6">
-                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] sm:text-xs font-medium bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">Digital Courses</span>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-indigo-400 transition">AI Mastery & Automation</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">Complete step-by-step video guide to build your own digital agency from scratch.</p>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <span class="text-xs sm:text-sm text-gray-400 font-medium">Coming Soon</span>
-                    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20am%20interested%20in%20AI%20Mastery%20Course." target="_blank" class="px-3.5 py-2 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white text-xs font-medium transition shadow-md">
-                        Get Notified
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Professional Courses Section -->
-    <section id="courses" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="text-center mb-8 sm:mb-12">
-            <h2 class="text-2xl sm:text-4xl font-bold mb-3">Our Professional Courses</h2>
-            <p class="text-sm sm:text-base text-gray-400">Master high-income skills with our expert-led step-by-step video courses.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            
-            <!-- Course 1: Laser Cutting & CNC Metal Design -->
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-amber-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
-                    <img src="Design_course.png" alt="Laser Cutting Masterclass" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <span class="absolute top-3 right-3 bg-red-600/90 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-red-400/40 animate-pulse">Live Batch 01 • ৫-৭ জন</span>
-                </div>
-                <div class="p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="inline-block px-2.5 py-1 text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">🔴 Live Masterclass</span>
-                        <button type="button" onclick="viewSyllabusPdf()" class="text-xs text-amber-400 underline hover:text-amber-300 cursor-pointer">View Curriculum (PDF)</button>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-amber-400 transition">Laser Cutting & CNC Metal Design</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">AutoCAD, Illustrator ও CypCut দিয়ে ইন্ডাস্ট্রিয়াল মেটাল কাটিং ও মেশিন-রেডি ফাইল তৈরির প্র্যাকটিক্যাল লাইভ কোর্স। ৫-৭ জনের বেশি নেওয়া হবেনা।</p>
-                    
-                    <div class="bg-white/5 border border-white/10 p-3 rounded-xl mb-1 space-y-1.5">
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-xl font-bold text-amber-400">৳৪,৯৯৯</span>
-                            <span class="text-xs text-gray-500 line-through">৳১৫,০০০</span>
-                            <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-medium ml-auto">৬৭% ছাড়</span>
-                        </div>
-                        <div class="pt-1.5 border-t border-white/10 flex flex-col gap-0.5 text-[11px]">
-                            <div class="flex justify-between items-center text-gray-200">
-                                <span>💳 ৫০% দিয়ে বুকিং:</span>
-                                <span class="font-bold text-emerald-400 font-mono">৳২,৫০০</span>
-                            </div>
-                            <p class="text-gray-400 text-[10px]">চাইলে একবারে সম্পূর্ণ ফি (৳৪,৯৯৯) দিয়েও ভর্তি সম্পন্ন করা যাবে</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <button type="button" onclick="viewSyllabusPdf()" class="text-xs text-gray-300 hover:text-white underline inline-flex items-center gap-1 cursor-pointer">
-                        📄 সিলেবাস দেখুন
-                    </button>
-                    <button type="button" onclick="openCheckout('Laser Cutting & CNC Masterclass', 'বুকিং ফি ৳২,৫০০ (অথবা ফুল ফি ৳৪,৯৯৯)')" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs sm:text-sm font-semibold transition shadow-lg shadow-amber-500/20 cursor-pointer">
-                        Book Seat
-                    </button>
-                </div>
-            </div>
-
-            <!-- PDF Script -->
-            <script>
-            function viewSyllabusPdf() {
-                const pdfUrl = new URL('Design_course.pdf', window.location.href).href;
-                window.open(pdfUrl, '_blank');
-            }
-            </script>
-
-            <!-- Course 2: Advanced n8n Automation Bootcamp -->
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" alt="n8n Bootcamp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <span class="absolute top-3 right-3 bg-emerald-600/80 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-emerald-400/30">In Production</span>
-                </div>
-                <div class="p-5 sm:p-6">
-                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] sm:text-xs font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">Masterclass</span>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-emerald-400 transition">Advanced n8n Automation Bootcamp</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">Learn how to build complex automated business workflows from scratch with lifetime updates.</p>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <span class="text-xs sm:text-sm text-gray-400 font-medium">Launching Soon</span>
-                    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20Notify%20me%20when%20n8n%20Bootcamp%20launches." target="_blank" class="px-3.5 py-2 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white text-xs font-medium transition shadow-md">
-                        Join Waitlist
-                    </a>
-                </div>
-            </div>
-
-            <!-- Course 3: AI Agency Scaling Blueprint -->
-            <div class="product-card group rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-amber-500/50 transition duration-300 flex flex-col justify-between shadow-xl overflow-hidden">
-                <div class="h-44 sm:h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" alt="AI Agency" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <span class="absolute top-3 right-3 bg-amber-600/80 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-amber-400/30">In Production</span>
-                </div>
-                <div class="p-5 sm:p-6">
-                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] sm:text-xs font-medium bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">Masterclass</span>
-                    <h3 class="text-lg sm:text-xl font-semibold mb-2 group-hover:text-amber-400 transition">AI Agency Scaling Blueprint</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">Discover how to find international clients and scale your AI automation services profitably.</p>
-                </div>
-                <div class="p-5 sm:p-6 pt-0 flex items-center justify-between border-t border-white/10 mt-auto">
-                    <span class="text-xs sm:text-sm text-gray-400 font-medium">Launching Soon</span>
-                    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20Notify%20me%20when%20AI%20Agency%20Blueprint%20launches." target="_blank" class="px-3.5 py-2 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/30 hover:bg-emerald-600 hover:text-white text-xs font-medium transition shadow-md">
-                        Join Waitlist
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Reviews Section -->
-    <section id="reviews" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4 max-w-6xl mx-auto">
-            <div class="text-center sm:text-left">
-                <h2 class="text-2xl sm:text-4xl font-bold mb-2">Customer Experiences</h2>
-                <p class="text-sm text-gray-400">See what digital creators and freelancers say about GreatNexa.</p>
-            </div>
-            <button onclick="openReviewModal()" class="px-4 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600 hover:text-white transition text-xs sm:text-sm font-semibold shadow-md flex items-center gap-2 cursor-pointer">
-                <span>✍️ Write a Review</span>
-            </button>
-        </div>
-
-        <div class="marquee-container py-4">
-            <div id="reviews-track" class="marquee-track flex gap-5">
-                <p class="text-xs text-gray-500 text-center py-6 w-full">Loading reviews...</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Review Modal -->
-    <div id="review-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-panel border border-white/10 p-6 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl">
-            <button onclick="closeReviewModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
-            <h3 class="text-xl font-bold mb-1 text-white">Write a Review</h3>
-            <p class="text-xs text-gray-400 mb-4">Share your feedback about our service or subscriptions.</p>
-
-            <form onsubmit="handleReviewSubmit(event)" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">Your Name</label>
-                        <input type="text" id="review-name" required placeholder="e.g. Shakil Hossain" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">City / District (ঐচ্ছিক)</label>
-                        <input type="text" id="review-city" placeholder="e.g. Dhaka, Kushtia" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-400 mb-1">Role / Profession</label>
-                    <input type="text" id="review-role" placeholder="e.g. Freelancer / Designer" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-400 mb-1">Rating</label>
-                    <select id="review-rating" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500 [&>option]:bg-[#0d141d] [&>option]:text-white">
-                        <option value="5" selected>★★★★★ (5 Star - Excellent)</option>
-                        <option value="4">★★★★☆ (4 Star - Good)</option>
-                        <option value="3">★★★☆☆ (3 Star - Average)</option>
-                        <option value="2">★★☆☆☆ (2 Star - Below Average)</option>
-                        <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-400 mb-1">Your Review</label>
-                    <textarea id="review-comment" rows="3" required placeholder="Write your experience with GreatNexa..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
-                </div>
-                <button type="submit" id="review-submit-btn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-sm transition shadow-lg shadow-blue-600/30 mt-2 cursor-pointer">Submit Review</button>
-            </form>
         </div>
     </div>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="text-center mb-10">
-            <h2 class="text-2xl sm:text-4xl font-bold mb-3">Frequently Asked Questions</h2>
-            <p class="text-sm sm:text-base text-gray-400">Everything you need to know about our subscriptions, courses, and delivery.</p>
+    <!-- Sticky Glass Header (Matches Home Page) -->
+    <header class="sticky top-0 z-40 bg-[#060911]/85 backdrop-blur-xl border-b border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="/" class="flex items-center gap-3 group">
+                <img src="iconpng.webp" onerror="this.src='/favicon.png'" alt="GreatNexa Logo" class="w-10 h-10 rounded-xl object-cover border border-sky-400/40 shadow-lg shadow-sky-500/15 group-hover:scale-105 transition-transform">
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">Great<span class="text-brandCyan">Nexa</span></span>
+                    <span class="text-[10px] font-mono font-semibold text-slate-400 tracking-[0.2em] uppercase mt-1 block">Digital Store</span>
+                </div>
+            </a>
+
+            <!-- Centered Pill Navigation -->
+            <nav class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-xs font-medium text-slate-300">
+                <a href="/" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">🏠 Home</a>
+                <a href="#subscriptions" class="px-3.5 py-1.5 rounded-full bg-white/10 text-white font-semibold">Subscriptions</a>
+                <a href="#automation" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Automation</a>
+                <a href="#pdf-books" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">PDF Books</a>
+                <a href="#tools" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Tools</a>
+                <a href="#courses" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Courses</a>
+                <a href="#reviews" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Reviews</a>
+                <a href="#faq" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleCustomerTracker()" class="px-4 py-2 rounded-xl bg-brandBlue/20 hover:bg-brandBlue text-brandCyan hover:text-white border border-brandBlue/40 text-xs font-bold transition-all cursor-pointer">
+                    Track Order
+                </button>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl border border-white/10 text-slate-200 hover:bg-white/5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                </button>
+            </div>
         </div>
 
-        <div class="space-y-3">
-            <!-- 1. ডেলিভারি সময় -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>অর্ডার করার পর ডেলিভারি পেতে কতক্ষণ সময় লাগে?</span>
-                    <span id="faq-icon-1" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
-                    সাধারণত পেমেন্ট সম্পন্ন করে TrxID দিয়ে ফর্ম সাবমিট করার ৫ থেকে ২০ মিনিটের মধ্যে আমাদের অ্যাডমিন প্যানেল থেকে ভেরিফাই করে ডেলিভারি কনফার্ম করা হয়। আপনি 'Track Order' পোর্টালে আপনার নম্বর দিয়ে সার্চ করলেই সাথে সাথে এক্সেস দেখতে পাবেন। কোর্স এনরোলমেন্টের ক্ষেত্রে সাথে সাথে প্রাইভেট ব্যাচ গ্রুপ ও শিডিউল অ্যাক্সেস প্রদান করা হয়।
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A0F1D] border-b border-white/10 px-4 pt-2 pb-5 space-y-1.5 shadow-2xl">
+            <a href="/" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">🏠 Back to Agency Home</a>
+            <a href="#subscriptions" class="block py-2 px-3 rounded-xl text-sm font-bold text-brandCyan bg-sky-500/10">AI Subscriptions</a>
+            <a href="#automation" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">n8n Automation Flows</a>
+            <a href="#pdf-books" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">PDF Books &amp; Playbooks</a>
+            <a href="#tools" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Web Tools &amp; Scripts</a>
+            <a href="#courses" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Live Masterclasses</a>
+            <a href="#reviews" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Customer Reviews</a>
+            <a href="#faq" class="block py-2 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">FAQ</a>
+        </div>
+    </header>
+
+    <!-- STORE HERO SECTION -->
+    <section class="store-hero-bg pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-white/[0.07] relative overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060911] to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brandCyan animate-pulse"></span>
+                    <span class="font-mono text-[11px] font-bold tracking-[0.14em] text-slate-300 uppercase">
+                        Trusted by 100+ Freelancers &amp; Creators in BD
+                    </span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-5">
+                    Automate Your Future With <br class="hidden sm:inline">
+                    <span class="bg-gradient-to-r from-brandCyan via-sky-300 to-emerald-300 bg-clip-text text-transparent">
+                        AI, Tools &amp; Digital Assets
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto mb-8">
+                    Get instant access to premium AI subscriptions, ready-made n8n automation workflows, illustrated PDF playbooks, design scripts, and live hands-on courses with bKash &amp; Nagad.
+                </p>
+
+                <!-- Search & Quick Jump Bar -->
+                <div class="max-w-xl mx-auto mb-8 relative">
+                    <input type="text" id="store-search" onkeyup="searchStoreProducts()" placeholder="Search Gemini Pro, n8n workflow, PDF books, scripts, courses..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-surfaceDark/90 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-brandCyan shadow-xl">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+
+                <!-- Category Quick-Jump Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold">
+                    <a href="#subscriptions" class="px-4 py-2 rounded-full bg-brandBlue text-white shadow-md shadow-blue-600/25 transition-all">AI Subscriptions</a>
+                    <a href="#automation" class="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition-all">n8n Automation</a>
+                    <a href="#pdf-books" class="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition-all">PDF Books</a>
+                    <a href="#tools" class="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition-all">Tools &amp; Scripts</a>
+                    <a href="#courses" class="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/10 text-amber-300 transition-all">Live Courses</a>
+                    <button type="button" onclick="toggleCustomerTracker()" class="px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 transition-all cursor-pointer">Check Order Status</button>
                 </div>
             </div>
 
-            <!-- 2. পেমেন্ট মাধ্যম -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>টাকা পাঠানোর মাধ্যমগুলো কী কী?</span>
-                    <span id="faq-icon-2" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
-                    আমরা বিকাশ (bKash) এবং নগদ (Nagad) পার্সোনাল অ্যাকাউন্টে 'সেন্ড মানি' গ্রহণ করি। আমাদের নির্দিষ্ট নম্বর <b>01870978004</b>।
+            <!-- 4-Column Trust Pillars -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brandBlue to-brandCyan"></div>
+                    <span class="text-[10px] font-mono font-bold uppercase text-brandCyan block mb-1">100% Secure</span>
+                    <h3 class="font-display font-extrabold text-sm text-white">Fast Verified Delivery</h3>
+                    <p class="text-xs text-slate-400 mt-1">5–20 mins activation after TrxID submission.</p>
                 </div>
-            </div>
-
-            <!-- 3. রিপ্লেসমেন্ট গ্যারান্টি -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>অ্যাকাউন্টে কোনো সমস্যা হলে কি রিপ্লেসমেন্ট গ্যারান্টি আছে?</span>
-                    <span id="faq-icon-3" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
-                    জি, সম্পূর্ণ মেয়াদের জন্য আমাদের রিপ্লেসমেন্ট ওয়ারেন্টি রয়েছে। ব্যবহারের সময় কোনো টেকনিক্যাল ত্রুটি দেখা দিলে আমাদের হোয়াটসঅ্যাপ হেল্পলাইনে মেসেজ দেওয়া মাত্রই ইনস্ট্যান্ট সমাধান বা রিপ্লেসমেন্ট প্রদান করা হয়।
+                <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500 to-teal-300"></div>
+                    <span class="text-[10px] font-mono font-bold uppercase text-brandEmerald block mb-1">Local Gateways</span>
+                    <h3 class="font-display font-extrabold text-sm text-white">bKash &amp; Nagad Pay</h3>
+                    <p class="text-xs text-slate-400 mt-1">Instant Send Money to 01870978004.</p>
                 </div>
-            </div>
-
-            <!-- 4. এআই ব্যবহার পদ্ধতি -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>Gemini বা AI অ্যাকাউন্টগুলো কীভাবে ব্যবহার করতে হয়?</span>
-                    <span id="faq-icon-4" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
-                    অর্ডার অ্যাপ্রুভ হওয়ার পর আমরা আপনাকে অফিসিয়াল লগইন ক্রেডেনশিয়াল (ইমেইল এবং পাসওয়ার্ড) অথবা অ্যাক্টিভেশন লিঙ্ক সরবরাহ করব, যা ব্যবহার করে সরাসরি লগইন করে প্রিমিয়াম ফিচার উপভোগ করতে পারবেন।
+                <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 to-yellow-300"></div>
+                    <span class="text-[10px] font-mono font-bold uppercase text-brandAmber block mb-1">Warranty Included</span>
+                    <h3 class="font-display font-extrabold text-sm text-white">Replacement Guarantee</h3>
+                    <p class="text-xs text-slate-400 mt-1">Full subscription period technical protection.</p>
                 </div>
-            </div>
-
-            <!-- 5. কোর্স যোগ্যতা ও কাজের পরিধি -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(5)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>লেজার কাটিং ও সিএনসি মেটাল ডিজাইন কোর্সটি কাদের জন্য এবং কী কী যোগ্যতা লাগবে?</span>
-                    <span id="faq-icon-5" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-5" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed space-y-2">
-                    <p>কোর্সটি বেসিক থেকে অ্যাডভান্সড লেভেলে সাজানো হয়েছে। কম্পিউটার পরিচালনার প্রাথমিক জ্ঞান থাকলেই যে কেউ শিখতে পারবেন। বিশেষ করে যারা লোকাল ফ্যাক্টরিতে হাই-স্যালারি জব করতে চান, ফ্রিল্যান্সিংয়ে DXF ফাইল সেল করতে চান, কিংবা নিজস্ব কাটিং ও সাব-কন্ট্রাক্ট ব্যবসা শুরু করতে আগ্রহী—তাদের জন্য এটি অত্যন্ত কার্যকরী।</p>
-                </div>
-            </div>
-
-            <!-- 6. কোর্সের সফটওয়্যার ও কারিকুলাম -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(6)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>কোর্সের কারিকুলাম ও কোন কোন সফটওয়্যার শেখানো হবে?</span>
-                    <span id="faq-icon-6" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-6" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed space-y-2">
-                    <p>আমাদের ৬ সপ্তাহের লাইভ মাস্টারক্লাসে ইন্ডাস্ট্রিয়াল স্ট্যান্ডার্ড ৩টি সফটওয়্যার প্র্যাকটিক্যালি শেখানো হবে:</p>
-                    <ul class="list-disc list-inside space-y-1 text-gray-300 pl-2">
-                        <li><b>AutoCAD:</b> মেটাল থিকনেস, নিখুঁত মাপজোখ, পাইপ গ্যাপিং ও টলারেন্স ড্রয়িং।</li>
-                        <li><b>Adobe Illustrator:</b> ভেক্টর জালি, রাজকীয় গেট ও জটিল ক্লাসিক্যাল প্যাটার্ন আর্ট।</li>
-                        <li><b>CypCut:</b> Lead-in/out, Micro-joint ও Nesting ফাইল প্রিপারেশন (শিট অপচয় রোধ)।</li>
-                        <li><b>ক্লায়েন্ট প্রেজেন্টেশন ও মার্কেটপ্লেস:</b> ৩ডি মকআপ ও Fiverr/লোকাল ক্লায়েন্ট হ্যান্ডলিং।</li>
-                    </ul>
-                    <p class="text-emerald-400 font-semibold pt-1">🎁 বোনাস: কোর্স চলাকালীন ১০০০+ রেডি প্রিমিয়াম ভেক্টর কাটিং ফাইল সম্পূর্ণ ফ্রি পাবেন।</p>
-                </div>
-            </div>
-
-            <!-- 7. ক্লাস পদ্ধতি ও ব্যাচ সাইজ -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(7)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>ক্লাস কীভাবে হবে এবং ব্যাচে কতজন নেওয়া হবে?</span>
-                    <span id="faq-icon-7" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-7" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed space-y-1.5">
-                    <p>এটি সম্পূর্ণ <b>অনলাইন হ্যান্ডস-অন লাইভ কোর্স</b>। প্রতিটি শিক্ষার্থীর স্ক্রিন দেখে ১:১ গাইডলাইন নিশ্চিত করতে প্রতিটি ব্যাচে <b>মাত্র ৫ থেকে ৭ জন শিক্ষার্থী</b> নেওয়া হয়। প্রতিটি ক্লাসের রেকর্ডিং এবং প্রাইভেট সাপোর্ট গ্রুপে সার্বক্ষণিক সমস্যার সমাধান প্রদান করা হবে।</p>
-                </div>
-            </div>
-
-            <!-- 8. কোর্স ফি ও ৫০% বুকিং সুবিধা -->
-            <div class="rounded-xl bg-white/[0.03] border border-white/10 overflow-hidden">
-                <button onclick="toggleFaq(8)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
-                    <span>কোর্স ফি কত এবং সিট বুকিংয়ের নিয়ম কী?</span>
-                    <span id="faq-icon-8" class="text-white text-lg transition-transform duration-200">+</span>
-                </button>
-                <div id="faq-ans-8" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-3 leading-relaxed">
-                    কোর্সের রেগুলার ফি ১৫,০০০ টাকা হলেও প্রথম লাইভ ব্যাচের জন্য ৬৭% ছাড়ে অফার ফি <b>৳৪,৯৯৯</b>। সীমিত আসনের কারণে আপনি চাইলে মাত্র ৫০% অর্থাৎ <b>৳২,৫০০</b> প্রদান করে এখনই আসন নিশ্চিত করতে পারবেন (বাকি ফি ক্লাস শুরুর পর পরিশোধযোগ্য)। কেউ চাইলে সম্পূর্ণ ফি একবারে দিয়েও বুকিং সম্পন্ন করতে পারেন।
+                <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-400 to-indigo-500"></div>
+                    <span class="text-[10px] font-mono font-bold uppercase text-sky-300 block mb-1">Direct Helpline</span>
+                    <h3 class="font-display font-extrabold text-sm text-white">24/7 WhatsApp Support</h3>
+                    <p class="text-xs text-slate-400 mt-1">Instant assistance on +880 1870-978004.</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- SECTION 1: AI SUBSCRIPTIONS -->
+    <section id="subscriptions" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandCyan">Category 01</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">AI Subscriptions &amp; Premium Access</h2>
+                </div>
+                <p class="text-xs text-slate-400">Official access with full replacement warranty.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gemini Advanced Pro -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="gemini advanced pro ai subscription 18 month">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
+                            <img src="Google-Gemini-Logo.webp" alt="Gemini Advanced Pro 18 Month" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandBlue text-white text-[10px] font-extrabold">BEST SELLER</span>
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-obsidian/80 text-amber-400 text-[10px] font-bold">★ 4.9</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-blue-500/10 text-blue-400 rounded-lg border border-blue-500/20">AI Subscriptions</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-brandCyan transition">Gemini Advanced Pro 18 Month</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Get shared or private premium access to advanced Gemini AI models with full pro features and replacement guarantee.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳650</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳250</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Gemini Advanced Pro 18 Month', '৳250')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ChatGPT Plus Team / Shared Access -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="chatgpt plus ai subscription gpt-4o">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="ChatGPT Plus Subscription" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold">AVAILABLE</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">AI Subscriptions</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition">ChatGPT Plus Pro (1 Month)</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Unlock GPT-4o, o1 reasoning, DALL·E image generation, and advanced data analysis with dedicated support.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳950</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳490</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('ChatGPT Plus Pro (1 Month)', '৳490')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canva Pro Lifetime / 1 Year -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="canva pro design subscription">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80" alt="Canva Pro Educational / Team" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">CREATOR PICK</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">Creative Suite</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition">Canva Pro Official Invite (1 Year)</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Activate Canva Pro directly on your personal email with all premium templates, brand kits, and background remover.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳500</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳149</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Canva Pro Official Invite (1 Year)', '৳149')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: N8N AI AUTOMATION WORKFLOWS -->
+    <section id="automation" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandEmerald">Category 02</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">n8n AI Automation &amp; JSON Workflows</h2>
+                </div>
+                <p class="text-xs text-slate-400">Plug-and-play n8n JSON templates &amp; turnkey agency setup.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Product 1: Custom n8n Workflow Setup -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="n8n workflow setup custom automation">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
+                            <img src="n8n.webp" alt="n8n Workflow Setup" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-purple-600/90 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-purple-400/30">Custom Setup</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-purple-500/10 text-purple-400 rounded-lg border border-purple-500/20">Automation Tools</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition">Custom n8n Workflow Setup</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Custom automated workflows connecting your WhatsApp, Facebook, CRM, Google Sheets, and AI agents.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <span class="text-xs sm:text-sm text-purple-300 font-bold">Custom Quote</span>
+                        <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20pre-book/know%20about%20n8n%20Workflow%20Setup." target="_blank" class="px-4 py-2.5 rounded-xl bg-purple-600/25 text-purple-300 border border-purple-500/40 hover:bg-purple-600 hover:text-white text-xs font-bold transition shadow-md">
+                            Pre-book (WhatsApp)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2: WhatsApp & FB AI Auto-Order Bot -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="whatsapp facebook ai auto order bot n8n json">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80" alt="WhatsApp & FB AI Auto-Order Bot" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandEmerald text-slate-950 text-[10px] font-extrabold">TOP N8N JSON</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">n8n JSON + Gemini AI</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition">WhatsApp &amp; FB AI Auto-Order Bot</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Replies to customer product queries 24/7, extracts address &amp; phone, and logs orders directly into Google Sheets.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳2,500</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳1,290</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('WhatsApp & FB AI Auto-Order Bot (n8n JSON)', '৳1,290')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy Flow
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Telegram OCR Receipt & bKash Tracker -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="telegram ocr invoice receipt expense tracker n8n">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Telegram OCR Invoice & Bill Tracker" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandCyan text-slate-950 text-[10px] font-extrabold">VISION OCR</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-sky-500/10 text-brandCyan rounded-lg border border-sky-500/20">Telegram + Gemini OCR</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-brandCyan transition">Telegram OCR Invoice &amp; Bill Tracker</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Snap any receipt or bKash slip in Telegram—Gemini AI extracts TrxID, amount &amp; date into your accounting sheet.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳1,800</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳990</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Telegram OCR Invoice & Bill Tracker (n8n)', '৳990')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy Flow
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PDF BOOKS & ILLUSTRATED PLAYBOOKS -->
+    <section id="pdf-books" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Category 03</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">PDF Books, Handbooks &amp; Playbooks</h2>
+                </div>
+                <p class="text-xs text-slate-400">Step-by-step illustrated PDF manuals &amp; prompt libraries.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- PDF 1: Industrial CAD & Vector Mastery PDF -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="industrial cad vector design mastery pdf book">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Industrial CAD & Vector Mastery PDF" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">PDF HANDBOOK</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">120+ Pages PDF Book</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition">Industrial CAD &amp; Vector Mastery PDF</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Complete illustrated manual for precision packaging dielines, CorelDRAW/Illustrator workflows &amp; CNC laser prep.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳990</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳490</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Industrial CAD & Vector Mastery PDF', '৳490')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PDF 2: AI Mastery & Prompt Engineering Vault -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="ai mastery prompt engineering vault pdf book">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="ai_mastery.webp" alt="AI Mastery & Prompt Engineering Vault" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandBlue text-white text-[10px] font-extrabold">250+ PROMPTS</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-blue-500/10 text-brandCyan rounded-lg border border-blue-500/20">PDF Playbook</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-brandCyan transition">AI Mastery &amp; Prompt Engineering Vault</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Production system prompts for Gemini &amp; ChatGPT to build autonomous sales agents, SEO copy, and web apps.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳850</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳390</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('AI Mastery & Prompt Engineering Vault PDF', '৳390')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PDF 3: Quant Momentum & ATR Risk Handbook -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="quant momentum atr risk management handbook pdf">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" alt="Quant Momentum & ATR Risk Handbook" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandEmerald text-slate-950 text-[10px] font-extrabold">QUANT PDF</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">Strategy Manual</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition">Quant Momentum &amp; ATR Risk Handbook</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Mathematical ATR volatility stop-loss formulas, position sizing calculators, and trend confirmation rules.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳1,200</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳590</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Quant Momentum & ATR Risk Handbook PDF', '৳590')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: WEB TOOLS, SCRIPTS & SOFTWARE ASSETS -->
+    <section id="tools" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-indigo-400">Category 04</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Web Tools, Design Scripts &amp; Code Assets</h2>
+                </div>
+                <p class="text-xs text-slate-400">Clean source code &amp; productivity scripts with full ownership.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool 1: Illustrator Packaging & Dieline Scripts -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="illustrator packaging dieline scripts jsx tool">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80" alt="Illustrator Packaging & Dieline Scripts" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">ILLUSTRATOR JSX</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">Design Automation</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition">Illustrator Packaging &amp; Dieline Scripts</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Automate box dielines, dimension labels, and print registration marks in Adobe Illustrator in one click.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳1,500</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳790</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Illustrator Packaging & Dieline Scripts (JSX)', '৳790')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy Script
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Sealed Invoice & Billing Web App Code -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="sealed invoice billing web app source code tool">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Sealed Invoice & Billing Web App" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">WEB APP CODE</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">HTML/JS Source</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition">Sealed Invoice &amp; Billing Web App</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Fast browser-based billing &amp; receipt generator with custom company seal, signature stamp &amp; PDF export.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳3,000</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳1,490</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('Sealed Invoice & Billing Web App Source', '৳1,490')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool 3: 1000+ Ready Laser Cutting & CNC DXF Vector Pack -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="1000 laser cutting cnc dxf vector design files tool">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="1000+ CNC DXF Vector Pack" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandEmerald text-slate-950 text-[10px] font-extrabold">1000+ DXF FILES</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">CNC &amp; Laser Bundle</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition">1000+ CNC &amp; Laser Cutting Vector Pack</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Machine-ready DXF &amp; AI vector files for gates, jali panels, decorative screens, and metal fabrication shops.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] text-slate-500 line-through block">৳2,000</span>
+                            <span class="text-xl font-display font-extrabold text-white">৳890</span>
+                        </div>
+                        <button type="button" onclick="openCheckout('1000+ CNC & Laser Cutting Vector Pack', '৳890')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                            Buy Pack
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PROFESSIONAL COURSES & LIVE MASTERCLASSES (Preserving All Original Features) -->
+    <section id="courses" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Category 05</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Our Professional Courses &amp; Live Batches</h2>
+                </div>
+                <p class="text-xs text-slate-400">Master high-income industrial &amp; AI skills with 1:1 mentorship.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Course 1: Laser Cutting & CNC Metal Design -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between border-amber-500/30 group" data-keywords="laser cutting cnc metal design live course autocad illustrator cypcut">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
+                            <img src="Design_course.png" alt="Laser Cutting Masterclass" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-red-600/90 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-red-400/40 animate-pulse">Live Batch 01 • ৫-৭ জন</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="inline-block px-2.5 py-1 text-[11px] font-medium bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">🔴 Live Masterclass</span>
+                                <button type="button" onclick="viewSyllabusPdf()" class="text-xs text-amber-400 underline hover:text-amber-300 cursor-pointer">View Curriculum (PDF)</button>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition">Laser Cutting &amp; CNC Metal Design</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">AutoCAD, Illustrator ও CypCut দিয়ে ইন্ডাস্ট্রিয়াল মেটাল কাটিং ও মেশিন-রেডি ফাইল তৈরির প্র্যাকটিক্যাল লাইভ কোর্স। ৫-৭ জনের বেশি নেওয়া হবেনা।</p>
+                            
+                            <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl space-y-1.5">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-xl font-display font-extrabold text-amber-400">৳৪,৯৯৯</span>
+                                    <span class="text-xs text-slate-500 line-through">৳১৫,০০০</span>
+                                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold ml-auto">৬৭% ছাড়</span>
+                                </div>
+                                <div class="pt-1.5 border-t border-white/10 flex flex-col gap-0.5 text-[11px]">
+                                    <div class="flex justify-between items-center text-slate-200">
+                                        <span>💳 ৫০% দিয়ে বুকিং:</span>
+                                        <span class="font-bold text-emerald-400 font-mono">৳২,৫০০</span>
+                                    </div>
+                                    <p class="text-slate-400 text-[10px]">চাইলে একবারে সম্পূর্ণ ফি (৳৪,৯৯৯) দিয়েও ভর্তি সম্পন্ন করা যাবে</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <button type="button" onclick="viewSyllabusPdf()" class="text-xs text-slate-300 hover:text-white underline inline-flex items-center gap-1 cursor-pointer">
+                            📄 সিলেবাস দেখুন
+                        </button>
+                        <button type="button" onclick="openCheckout('Laser Cutting & CNC Masterclass', 'বুকিং ফি ৳২,৫০০ (অথবা ফুল ফি ৳৪,৯৯৯)')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-amber-500/20 cursor-pointer">
+                            Book Seat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2: AI Mastery & Automation Course -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="ai mastery automation video guide course">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
+                            <img src="ai_mastery.webp" alt="AI Mastery & Automation Course" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-indigo-600/90 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-indigo-400/30">Upcoming</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">Digital Courses</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition">AI Mastery &amp; Automation Guide</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Complete step-by-step video guide to build your own AI automation agency and client systems from scratch.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <span class="text-xs sm:text-sm text-slate-400 font-medium">Coming Soon</span>
+                        <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20am%20interested%20in%20AI%20Mastery%20Course." target="_blank" class="px-4 py-2 rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white text-xs font-bold transition shadow-md">
+                            Get Notified
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course 3: Advanced n8n Automation Bootcamp -->
+                <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="advanced n8n automation bootcamp masterclass">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-black/40 border-b border-white/10 relative">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" alt="n8n Bootcamp" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-emerald-600/90 backdrop-blur-md text-white text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border border-emerald-400/30">In Production</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">Masterclass</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">Advanced n8n Automation Bootcamp</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">Learn how to build complex automated business workflows, webhooks, and AI agents with lifetime updates.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                        <span class="text-xs sm:text-sm text-slate-400 font-medium">Launching Soon</span>
+                        <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20Notify%20me%20when%20n8n%20Bootcamp%20launches." target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white text-xs font-bold transition shadow-md">
+                            Join Waitlist
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Reviews Marquee Section -->
+    <section id="reviews" class="py-14 lg:py-16 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+                <div class="text-center sm:text-left">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandCyan">Verified Feedback</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Customer Experiences</h2>
+                </div>
+                <button type="button" onclick="openReviewModal()" class="px-5 py-2.5 rounded-xl bg-brandBlue/20 text-brandCyan border border-brandBlue/40 hover:bg-brandBlue hover:text-white transition text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 cursor-pointer">
+                    <span>✍️ Write a Review</span>
+                </button>
+            </div>
+
+            <div class="marquee-container py-4">
+                <div id="reviews-track" class="marquee-track flex gap-5">
+                    <p class="text-xs text-slate-500 text-center py-6 w-full">Loading reviews...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-14 lg:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandCyan">Help &amp; Guidance</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-1.5 mb-3">Frequently Asked Questions</h2>
+                <p class="text-sm text-slate-400">Everything you need to know about our subscriptions, courses, and delivery.</p>
+            </div>
+
+            <div class="space-y-3">
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>অর্ডার করার পর ডেলিভারি পেতে কতক্ষণ সময় লাগে?</span>
+                        <span id="faq-icon-1" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        সাধারণত পেমেন্ট সম্পন্ন করে TrxID দিয়ে ফর্ম সাবমিট করার ৫ থেকে ২০ মিনিটের মধ্যে আমাদের অ্যাডমিন প্যানেল থেকে ভেরিফাই করে ডেলিভারি কনফার্ম করা হয়। আপনি 'Track Order' পোর্টালে আপনার নম্বর দিয়ে সার্চ করলেই সাথে সাথে এক্সেস দেখতে পাবেন। কোর্স এনরোলমেন্টের ক্ষেত্রে সাথে সাথে প্রাইভেট ব্যাচ গ্রুপ ও শিডিউল অ্যাক্সেস প্রদান করা হয়।
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>টাকা পাঠানোর মাধ্যমগুলো কী কী?</span>
+                        <span id="faq-icon-2" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        আমরা বিকাশ (bKash) এবং নগদ (Nagad) পার্সোনাল অ্যাকাউন্টে 'সেন্ড মানি' গ্রহণ করি। আমাদের নির্দিষ্ট নম্বর <b class="text-brandEmerald font-mono">01870978004</b>।
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>অ্যাকাউন্টে কোনো সমস্যা হলে কি রিপ্লেসমেন্ট গ্যারান্টি আছে?</span>
+                        <span id="faq-icon-3" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        জি, সম্পূর্ণ মেয়াদের জন্য আমাদের রিপ্লেসমেন্ট ওয়ারেন্টি রয়েছে। ব্যবহারের সময় কোনো টেকনিক্যাল ত্রুটি দেখা দিলে আমাদের হোয়াটসঅ্যাপ হেল্পলাইনে মেসেজ দেওয়া মাত্রই ইনস্ট্যান্ট সমাধান বা রিপ্লেসমেন্ট প্রদান করা হয়।
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>Gemini বা AI অ্যাকাউন্টগুলো কীভাবে ব্যবহার করতে হয়?</span>
+                        <span id="faq-icon-4" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        অর্ডার অ্যাপ্রুভ হওয়ার পর আমরা আপনাকে অফিসিয়াল লগইন ক্রেডেনশিয়াল (ইমেইল এবং পাসওয়ার্ড) অথবা অ্যাক্টিভেশন লিঙ্ক সরবরাহ করব, যা ব্যবহার করে সরাসরি লগইন করে প্রিমিয়াম ফিচার উপভোগ করতে পারবেন।
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(5)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>লেজার কাটিং ও সিএনসি মেটাল ডিজাইন কোর্সটি কাদের জন্য এবং কী কী যোগ্যতা লাগবে?</span>
+                        <span id="faq-icon-5" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-5" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed space-y-2">
+                        <p>কোর্সটি বেসিক থেকে অ্যাডভান্সড লেভেলে সাজানো হয়েছে। কম্পিউটার পরিচালনার প্রাথমিক জ্ঞান থাকলেই যে কেউ শিখতে পারবেন। বিশেষ করে যারা লোকাল ফ্যাক্টরিতে হাই-স্যালারি জব করতে চান, ফ্রিল্যান্সিংয়ে DXF ফাইল সেল করতে চান, কিংবা নিজস্ব কাটিং ও সাব-কন্ট্রাক্ট ব্যবসা শুরু করতে আগ্রহী—তাদের জন্য এটি অত্যন্ত কার্যকরী।</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(6)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>কোর্সের কারিকুলাম ও কোন কোন সফটওয়্যার শেখানো হবে?</span>
+                        <span id="faq-icon-6" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-6" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed space-y-2">
+                        <p>আমাদের ৬ সপ্তাহের লাইভ মাস্টারক্লাসে ইন্ডাস্ট্রিয়াল স্ট্যান্ডার্ড ৩টি সফটওয়্যার প্র্যাকটিক্যালি শেখানো হবে:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-300 pl-2">
+                            <li><b>AutoCAD:</b> মেটাল থিকনেস, নিখুঁত মাপজোখ, পাইপ গ্যাপিং ও টলারেন্স ড্রয়িং।</li>
+                            <li><b>Adobe Illustrator:</b> ভেক্টর জালি, রাজকীয় গেট ও জটিল ক্লাসিক্যাল প্যাটার্ন আর্ট।</li>
+                            <li><b>CypCut:</b> Lead-in/out, Micro-joint ও Nesting ফাইল প্রিপারেশন (শিট অপচয় রোধ)।</li>
+                            <li><b>ক্লায়েন্ট প্রেজেন্টেশন ও মার্কেটপ্লেস:</b> ৩ডি মকআপ ও Fiverr/লোকাল ক্লায়েন্ট হ্যান্ডলিং।</li>
+                        </ul>
+                        <p class="text-emerald-400 font-semibold pt-1">🎁 বোনাস: কোর্স চলাকালীন ১০০০+ রেডি প্রিমিয়াম ভেক্টর কাটিং ফাইল সম্পূর্ণ ফ্রি পাবেন।</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(7)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>ক্লাস কীভাবে হবে এবং ব্যাচে কতজন নেওয়া হবে?</span>
+                        <span id="faq-icon-7" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-7" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        এটি সম্পূর্ণ <b>অনলাইন হ্যান্ডস-অন লাইভ কোর্স</b>। প্রতিটি শিক্ষার্থীর স্ক্রিন দেখে ১:১ গাইডলাইন নিশ্চিত করতে প্রতিটি ব্যাচে <b>মাত্র ৫ থেকে ৭ জন শিক্ষার্থী</b> নেওয়া হয়। প্রতিটি ক্লাসের রেকর্ডিং এবং প্রাইভেট সাপোর্ট গ্রুপে সার্বক্ষণিক সমস্যার সমাধান প্রদান করা হবে।
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-surfaceDark border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(8)" class="w-full px-5 py-4 text-left flex justify-between items-center text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition cursor-pointer">
+                        <span>কোর্স ফি কত এবং সিট বুকিংয়ের নিয়ম কী?</span>
+                        <span id="faq-icon-8" class="text-brandCyan text-lg">+</span>
+                    </button>
+                    <div id="faq-ans-8" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
+                        কোর্সের রেগুলার ফি ১৫,০০০ টাকা হলেও প্রথম লাইভ ব্যাচের জন্য ৬৭% ছাড়ে অফার ফি <b>৳৪,৯৯৯</b>। সীমিত আসনের কারণে আপনি চাইলে মাত্র ৫০% অর্থাৎ <b>৳২,৫০০</b> প্রদান করে এখনই আসন নিশ্চিত করতে পারবেন (বাকি ফি ক্লাস শুরুর পর পরিশোধযোগ্য)। কেউ চাইলে সম্পূর্ণ ফি একবারে দিয়েও বুকিং সম্পন্ন করতে পারেন।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Footer (Matches Home Page) -->
+    <footer class="bg-[#05080F] border-t border-white/10 pt-14 pb-10 relative z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <a href="/" class="font-display font-extrabold text-xl text-white">Great<span class="text-brandCyan">Nexa</span></a>
+                    <p class="text-xs text-slate-400 mt-3 max-w-sm leading-relaxed">
+                        Next-Gen AI Solutions, Subscriptions, PDF Playbooks, Design Tools, and High-Performance Automations in Bangladesh.
+                    </p>
+                </div>
+                <div class="md:col-span-3">
+                    <span class="text-xs font-bold text-white uppercase tracking-wider block mb-3">Quick Links</span>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="/" class="hover:text-white">Agency Home</a></li>
+                        <li><a href="#subscriptions" class="hover:text-white">AI Subscriptions</a></li>
+                        <li><a href="#automation" class="hover:text-white">n8n Automation</a></li>
+                        <li><a href="#pdf-books" class="hover:text-white">PDF Books</a></li>
+                        <li><a href="#courses" class="hover:text-white">Live Courses</a></li>
+                        <li><a href="/terminal/" class="text-brandEmerald hover:underline">Quant Terminal</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4">
+                    <span class="text-xs font-bold text-white uppercase tracking-wider block mb-3">Policies &amp; Support</span>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button type="button" onclick="toggleCustomerTracker()" class="hover:text-brandCyan cursor-pointer">Track &amp; Get Your Order</button></li>
+                        <li><button type="button" onclick="openPolicy('refund')" class="hover:text-white cursor-pointer">Refund &amp; Replacement Policy</button></li>
+                        <li><button type="button" onclick="openPolicy('terms')" class="hover:text-white cursor-pointer">Terms of Service</button></li>
+                        <li><button type="button" onclick="openPolicy('privacy')" class="hover:text-white cursor-pointer">Privacy Policy</button></li>
+                        <li class="pt-2 flex flex-wrap items-center gap-2.5">
+                            <a href="https://www.facebook.com/share/1F6PwT38tf/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-300 hover:text-white">Facebook</a>
+                            <a href="https://www.instagram.com/greatnexa/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-pink-600/20 border border-pink-500/30 text-pink-300 hover:text-white">Instagram</a>
+                            <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20order/inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 hover:text-white">WhatsApp</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 GreatNexa. All rights reserved. Built for Next-Gen Automations.</p>
+                <p class="text-slate-400 font-medium">bKash / Nagad Personal: <span class="text-brandEmerald font-mono font-bold">01870978004</span></p>
+            </div>
+        </div>
+    </footer>
 
     <!-- Checkout Modal -->
     <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-panel border border-white/10 p-6 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl max-h-[90vh] overflow-y-auto">
-            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
             <h3 class="text-xl sm:text-2xl font-bold mb-1">Complete Your Order</h3>
             <p id="modal-product-name" class="text-blue-400 font-medium text-sm sm:text-base mb-4"></p>
             
             <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-4 text-sm text-gray-300">
                 <div class="flex justify-between items-center mb-1">
                     <p class="font-semibold text-white">bKash / Nagad (Personal):</p>
-                    <button onclick="copyPaymentNumber()" class="text-xs bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded transition flex items-center gap-1 cursor-pointer">
+                    <button type="button" onclick="copyPaymentNumber()" class="text-xs bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded transition flex items-center gap-1 cursor-pointer">
                         <span id="copy-btn-text">Copy</span>
                     </button>
                 </div>
@@ -637,16 +1037,57 @@
         </div>
     </div>
 
+    <!-- Review Modal -->
+    <div id="review-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-panel border border-white/10 p-6 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl">
+            <button type="button" onclick="closeReviewModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <h3 class="text-xl font-bold mb-1 text-white">Write a Review</h3>
+            <p class="text-xs text-gray-400 mb-4">Share your feedback about our service or subscriptions.</p>
+
+            <form onsubmit="handleReviewSubmit(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Your Name</label>
+                        <input type="text" id="review-name" required placeholder="e.g. Shakil Hossain" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">City / District (ঐচ্ছিক)</label>
+                        <input type="text" id="review-city" placeholder="e.g. Dhaka, Kushtia" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Role / Profession</label>
+                    <input type="text" id="review-role" placeholder="e.g. Freelancer / Designer" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Rating</label>
+                    <select id="review-rating" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500 [&>option]:bg-[#0d141d] [&>option]:text-white">
+                        <option value="5" selected>★★★★★ (5 Star - Excellent)</option>
+                        <option value="4">★★★★☆ (4 Star - Good)</option>
+                        <option value="3">★★★☆☆ (3 Star - Average)</option>
+                        <option value="2">★★☆☆☆ (2 Star - Below Average)</option>
+                        <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Your Review</label>
+                    <textarea id="review-comment" rows="3" required placeholder="Write your experience with GreatNexa..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+                <button type="submit" id="review-submit-btn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-sm transition shadow-lg shadow-blue-600/30 mt-2 cursor-pointer">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
     <!-- Customer Tracker Modal -->
     <div id="customer-tracker-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="bg-panel border border-white/10 p-6 sm:p-8 rounded-2xl max-w-2xl w-full relative shadow-2xl max-h-[85vh] overflow-y-auto">
-            <button onclick="toggleCustomerTracker()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
-            <h3 class="text-xl sm:text-2xl font-bold mb-1 text-white">Track & Get Your Order</h3>
+            <button type="button" onclick="toggleCustomerTracker()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <h3 class="text-xl sm:text-2xl font-bold mb-1 text-white">Track &amp; Get Your Order</h3>
             <p class="text-gray-400 text-xs sm:text-sm mb-5">Enter your phone or WhatsApp number to access delivered products.</p>
             
             <div class="flex flex-col sm:flex-row gap-2 mb-6">
                 <input type="text" id="track-phone" placeholder="Enter your phone or WhatsApp number" class="flex-1 bg-black/50 border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500">
-                <button onclick="searchCustomerOrders()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-sm transition cursor-pointer">Search</button>
+                <button type="button" onclick="searchCustomerOrders()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-sm transition cursor-pointer">Search</button>
             </div>
 
             <div id="customer-orders-result" class="space-y-4">
@@ -655,104 +1096,28 @@
         </div>
     </div>
 
-    <!-- Admin Delivery Modal -->
-    <div id="admin-delivery-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4">
-        <div class="bg-panel border border-white/10 p-6 rounded-2xl max-w-lg w-full relative shadow-2xl max-h-[90vh] overflow-y-auto">
-            <button onclick="closeDeliveryModal()" class="absolute top-3 right-3 text-gray-400 hover:text-white text-lg cursor-pointer">✕</button>
-            <h3 class="text-lg font-bold mb-1 text-white">Approve & Deliver Product</h3>
-            <p id="delivery-modal-user" class="text-xs text-blue-400 mb-4"></p>
-            
-            <div class="space-y-4 mb-5">
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">প্রোডাক্ট ক্রেডেনশিয়াল / ড্রাইভ বা এক্সেস লিঙ্ক:</label>
-                    <textarea id="delivery-input-data" rows="4" placeholder="Email: user@example.com&#10;Pass: ******&#10;Access Link: https://..." class="w-full bg-black/50 border border-white/20 rounded-lg p-3 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"></textarea>
-                </div>
-
-                <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl space-y-2.5">
-                    <p class="text-xs font-bold text-gray-200">কোথায় কোথায় ডেলিভারি পাঠাবেন? (সিলেক্ট করুন):</p>
-                    
-                    <label class="flex items-center gap-2.5 cursor-pointer text-xs text-gray-300 hover:text-white">
-                        <input type="checkbox" id="channel-website" checked class="w-4 h-4 rounded bg-black/50 border-white/30 text-emerald-500 focus:ring-0">
-                        <span>🌐 <b>Website Track Order</b> (কাস্টমার পোর্টালে সরাসরি দেখাবে)</span>
-                    </label>
-
-                    <label class="flex items-center gap-2.5 cursor-pointer text-xs text-gray-300 hover:text-white">
-                        <input type="checkbox" id="channel-whatsapp" checked class="w-4 h-4 rounded bg-black/50 border-white/30 text-emerald-500 focus:ring-0">
-                        <span>💬 <b>WhatsApp Direct Send</b> (হোয়াটসঅ্যাপে ডেলিভারি মেসেজ ওপেন হবে)</span>
-                    </label>
-
-                    <label class="flex items-center gap-2.5 cursor-pointer text-xs text-gray-300 hover:text-white">
-                        <input type="checkbox" id="channel-email" checked class="w-4 h-4 rounded bg-black/50 border-white/30 text-emerald-500 focus:ring-0">
-                        <span>📧 <b>Email Notification</b> (ইমেইল ড্রাফট ওপেন হবে)</span>
-                    </label>
-                </div>
-            </div>
-            
-            <button onclick="confirmApprovalAndDelivery()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition text-sm shadow-lg shadow-emerald-600/30 cursor-pointer">
-                Confirm, Save & Deliver
-            </button>
-        </div>
-    </div>
-
-    <!-- Admin Login Modal -->
-    <div id="admin-login-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-panel border border-white/10 p-6 rounded-2xl max-w-sm w-full relative shadow-2xl">
-            <button onclick="closeAdminLogin()" class="absolute top-3 right-3 text-gray-400 hover:text-white cursor-pointer">✕</button>
-            <h3 class="text-lg sm:text-xl font-bold mb-2 text-white">Admin Authentication</h3>
-            <p class="text-gray-400 text-xs mb-4">Enter your Supabase Admin credentials to access the panel.</p>
-            
-            <form onsubmit="handleAdminLogin(event)" class="space-y-3 mb-4">
-                <input type="email" id="admin-email-input" required placeholder="admin@example.com" class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
-                <input type="password" id="admin-password-input" required placeholder="Password" class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
-                <button type="submit" id="admin-login-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition text-sm cursor-pointer">Secure Login</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Admin Panel Modal -->
-    <div id="admin-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-panel border border-white/10 p-5 sm:p-8 rounded-2xl max-w-6xl w-full relative max-h-[85vh] overflow-y-auto shadow-2xl">
-            <button onclick="toggleAdminPanel()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
-            <div class="flex justify-between items-center mb-4 pr-6">
-                <h3 class="text-xl sm:text-2xl font-bold text-white">Admin Verification & Delivery Panel</h3>
-                <button onclick="adminLogout()" class="text-xs bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg hover:bg-red-600/30 transition cursor-pointer">Logout</button>
-            </div>
-            <p class="text-gray-400 text-xs sm:text-sm mb-6">Manage customer orders, input deliverables, and notify via WhatsApp/Email.</p>
-            
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse min-w-[780px]">
-                    <thead>
-                        <tr class="border-b border-white/10 text-xs text-gray-400">
-                            <th class="py-3 px-3">Customer & Location</th>
-                            <th class="py-3 px-3">Product</th>
-                            <th class="py-3 px-3">Price</th>
-                            <th class="py-3 px-3">Email & WhatsApp</th>
-                            <th class="py-3 px-3">TrxID</th>
-                            <th class="py-3 px-3">Status</th>
-                            <th class="py-3 px-3 text-center">Action & Notify</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-orders-list" class="text-xs sm:text-sm text-gray-200">
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
     <!-- Policy Modal -->
     <div id="policy-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="bg-panel border border-white/10 p-6 sm:p-8 rounded-2xl max-w-xl w-full relative shadow-2xl max-h-[80vh] overflow-y-auto">
-            <button onclick="closePolicyModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <button type="button" onclick="closePolicyModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
             <h3 id="policy-title" class="text-xl font-bold mb-3 text-white"></h3>
             <div id="policy-content" class="text-xs sm:text-sm text-gray-300 leading-relaxed space-y-3"></div>
         </div>
     </div>
 
+    <!-- Custom Notification Banner (Replaces native alert) -->
+    <div id="store-notification" class="fixed top-20 right-5 z-[70] max-w-sm bg-panel border border-brandCyan/40 p-4 rounded-2xl shadow-2xl backdrop-blur-xl hidden items-start gap-3">
+        <span id="notif-icon" class="text-lg">✓</span>
+        <div class="flex-1">
+            <p id="notif-title" class="text-xs font-bold text-white">Notification</p>
+            <p id="notif-msg" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="closeNotification()" class="text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+    </div>
+
     <!-- Live Social Proof Sales Pop-up -->
     <div id="social-proof-toast" class="fixed bottom-5 left-5 z-40 max-w-xs sm:max-w-sm bg-panel/95 border border-white/15 p-3 sm:p-3.5 rounded-2xl shadow-2xl backdrop-blur-lg flex items-center gap-3 transition-all duration-500 transform translate-y-32 opacity-0 pointer-events-none">
-        <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-lg shrink-0">
-            ⚡
-        </div>
+        <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-lg shrink-0">⚡</div>
         <div class="flex-1 overflow-hidden">
             <p id="sp-user-text" class="text-xs font-semibold text-white truncate">Shakil (Dhaka)</p>
             <p id="sp-product-text" class="text-[11px] text-blue-400 truncate font-medium">Purchased Gemini Advanced Pro</p>
@@ -761,8 +1126,19 @@
                 <span id="sp-time-text" class="text-[10px] text-gray-400">5 minutes ago</span>
             </div>
         </div>
-        <button onclick="hideSocialProofToast()" class="text-gray-500 hover:text-gray-300 text-xs p-1 cursor-pointer">✕</button>
+        <button type="button" onclick="hideSocialProofToast()" class="text-gray-500 hover:text-gray-300 text-xs p-1 cursor-pointer">✕</button>
     </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20order/inquire%20about%20your%20services." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="fixed bottom-24 right-6 z-40 w-13 h-13 p-3.5 rounded-full bg-[#25D366] hover:scale-110 text-white shadow-2xl shadow-emerald-600/30 flex items-center justify-center transition-transform"
+       title="Chat on WhatsApp (+880 1870-978004)">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.707 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.862.114-.944-.05-.082-.182-.132-.38-.23z"/>
+        </svg>
+    </a>
 
     <script>
         const SUPABASE_URL = 'https://esqhansnosejkqapuhoo.supabase.co';
@@ -773,8 +1149,44 @@
 
         let selectedProduct = '';
         let selectedPrice = '';
-        let ordersDataCache = [];
-        let currentEditingOrderId = null;
+
+        // Custom Toast Notification (No native alert)
+        function showNotification(title, message, icon = '✓') {
+            const box = document.getElementById('store-notification');
+            document.getElementById('notif-title').innerText = title;
+            document.getElementById('notif-msg').innerText = message;
+            document.getElementById('notif-icon').innerText = icon;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            setTimeout(closeNotification, 5500);
+        }
+        function closeNotification() {
+            const box = document.getElementById('store-notification');
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        // Live Store Search
+        function searchStoreProducts() {
+            const query = document.getElementById('store-search').value.toLowerCase().trim();
+            document.querySelectorAll('.store-product').forEach(card => {
+                const hay = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+                card.style.display = hay.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        // PDF Curriculum Viewer
+        function viewSyllabusPdf() {
+            const pdfUrl = new URL('Design_course.pdf', window.location.href).href;
+            window.open(pdfUrl, '_blank');
+        }
 
         function openCheckout(productName, price) {
             selectedProduct = productName;
@@ -787,9 +1199,18 @@
             document.getElementById('checkout-modal').classList.add('hidden');
         }
 
+        function copyTextSafe(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
         function copyPaymentNumber() {
             const num = document.getElementById('payment-phone-num').innerText;
-            navigator.clipboard.writeText(num);
+            copyTextSafe(num);
             const btnText = document.getElementById('copy-btn-text');
             btnText.innerText = 'Copied!';
             setTimeout(() => { btnText.innerText = 'Copy'; }, 2000);
@@ -843,7 +1264,7 @@
             modal.classList.toggle('hidden');
         }
 
-        // ================= REVIEWS DYNAMIC & AUTO-SLIDER LOGIC =================
+        // Reviews Dynamic & Auto-Slider
         function openReviewModal() {
             document.getElementById('review-modal').classList.remove('hidden');
         }
@@ -880,13 +1301,12 @@
                 }
             ];
 
-            const { data, error } = await _supabase
+            const { data } = await _supabase
                 .from('reviews')
                 .select('*')
                 .order('created_at', { ascending: false });
 
             const baseReviews = (data && data.length > 0) ? [...data, ...defaultReviews] : defaultReviews;
-
             let loopList = [...baseReviews];
             while (loopList.length < 8) {
                 loopList = [...loopList, ...baseReviews];
@@ -900,16 +1320,16 @@
                 const locationDisplay = rev.city ? ` • ${rev.city}` : '';
 
                 track.innerHTML += `
-                    <div class="review-card-item p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md flex flex-col justify-between shadow-lg">
+                    <div class="review-card-item neo-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between">
                         <div class="space-y-2.5">
                             <div class="flex text-amber-400 text-xs sm:text-sm tracking-widest">${stars}</div>
-                            <p class="text-xs sm:text-sm text-gray-300 italic leading-relaxed line-clamp-4">"${rev.comment}"</p>
+                            <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed line-clamp-4">"${rev.comment}"</p>
                         </div>
                         <div class="pt-4 mt-4 border-t border-white/10 flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-blue-600/30 text-blue-400 flex items-center justify-center font-bold text-xs shrink-0">${firstLetter}</div>
+                            <div class="w-8 h-8 rounded-full bg-blue-600/30 text-brandCyan flex items-center justify-center font-bold text-xs shrink-0">${firstLetter}</div>
                             <div class="overflow-hidden">
                                 <p class="text-xs font-semibold text-white truncate">${rev.name}</p>
-                                <p class="text-[11px] text-gray-400 truncate">${rev.role || 'Verified Customer'}${locationDisplay}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${rev.role || 'Verified Customer'}${locationDisplay}</p>
                             </div>
                         </div>
                     </div>
@@ -937,9 +1357,9 @@
             btn.disabled = false;
 
             if (error) {
-                alert('রিভিউ জমা দিতে সমস্যা হয়েছে: ' + error.message);
+                showNotification('Error', 'রিভিউ জমা দিতে সমস্যা হয়েছে: ' + error.message, '⚠️');
             } else {
-                alert('ধন্যবাদ! আপনার মূল্যবান রিভিউ সফলভাবে যুক্ত হয়েছে।');
+                showNotification('Review Submitted', 'ধন্যবাদ! আপনার মূল্যবান রিভিউ সফলভাবে যুক্ত হয়েছে।', '✓');
                 closeReviewModal();
                 document.getElementById('review-name').value = '';
                 document.getElementById('review-city').value = '';
@@ -955,11 +1375,11 @@
             const resultDiv = document.getElementById('customer-orders-result');
 
             if (!phone) {
-                alert('Please enter your phone number.');
+                showNotification('Input Required', 'Please enter your phone or WhatsApp number.', 'ℹ️');
                 return;
             }
 
-            resultDiv.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">Searching orders...</p>`;
+            resultDiv.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Searching orders...</p>`;
 
             const { data, error } = await _supabase
                 .from('orders')
@@ -973,19 +1393,19 @@
             }
 
             if (!data || data.length === 0) {
-                resultDiv.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">No orders found with this number.</p>`;
+                resultDiv.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No orders found with this number.</p>`;
                 return;
             }
 
             resultDiv.innerHTML = '';
-            data.forEach(order => {
+            data.forEach((order, idx) => {
                 const isApproved = order.status === 'approved';
                 resultDiv.innerHTML += `
                     <div class="bg-white/5 border border-white/10 p-4 sm:p-5 rounded-xl space-y-3">
                         <div class="flex justify-between items-center">
                             <div>
-                                <p class="font-bold text-white text-base">${order.product_name} <span class="text-blue-400 text-xs">(${order.price})</span></p>
-                                <p class="text-xs text-gray-400 mt-0.5">TrxID: <span class="font-mono text-amber-400">${order.trx_id}</span></p>
+                                <p class="font-bold text-white text-base">${order.product_name} <span class="text-brandCyan text-xs">(${order.price})</span></p>
+                                <p class="text-xs text-slate-400 mt-0.5">TrxID: <span class="font-mono text-amber-400">${order.trx_id}</span></p>
                             </div>
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${isApproved ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'}">
                                 ${order.status.toUpperCase()}
@@ -995,13 +1415,10 @@
                         ${isApproved && order.delivery_data ? `
                             <div class="bg-emerald-500/10 border border-emerald-500/30 p-3.5 rounded-xl mt-2">
                                 <div class="flex justify-between items-center mb-1.5">
-                                    <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                        Your Access & Delivery Details:
-                                    </span>
-                                    <button onclick="navigator.clipboard.writeText('${(order.delivery_data || '').replace(/\n/g, '\\n')}'); alert('Copied to clipboard!');" class="text-[10px] bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 cursor-pointer">Copy</button>
+                                    <span class="text-xs font-bold text-emerald-400">✓ Your Access & Delivery Details:</span>
+                                    <button type="button" onclick="copyTextSafe(document.getElementById('deliv-pre-${idx}').innerText); showNotification('Copied', 'Delivery details copied to clipboard!', '📋');" class="text-[10px] bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 cursor-pointer">Copy</button>
                                 </div>
-                                <pre class="text-xs text-gray-200 whitespace-pre-wrap font-mono bg-black/40 p-2.5 rounded-lg border border-white/5">${order.delivery_data}</pre>
+                                <pre id="deliv-pre-${idx}" class="text-xs text-slate-200 whitespace-pre-wrap font-mono bg-black/40 p-2.5 rounded-lg border border-white/5">${order.delivery_data}</pre>
                             </div>
                         ` : isApproved ? `
                             <p class="text-xs text-emerald-400 bg-emerald-500/5 p-2 rounded-lg border border-emerald-500/20">Order is approved. Delivered via Email / WhatsApp.</p>
@@ -1023,47 +1440,32 @@
             const whatsapp = document.getElementById('order-whatsapp').value.trim();
             const trxId = document.getElementById('order-trx').value.trim();
 
-            const { data, error } = await _supabase
+            const { error } = await _supabase
                 .from('orders')
-                .insert([
-                    { 
-                        customer_name: customerName,
-                        city: city,
-                        product_name: selectedProduct, 
-                        price: selectedPrice, 
-                        email: email, 
-                        phone: phone, 
-                        whatsapp: whatsapp, 
-                        trx_id: trxId, 
-                        status: 'pending',
-                        delivery_data: ''
-                    }
-                ])
-                .select();
+                .insert([{
+                    customer_name: customerName,
+                    city: city,
+                    product_name: selectedProduct,
+                    price: selectedPrice,
+                    email: email,
+                    phone: phone,
+                    whatsapp: whatsapp,
+                    trx_id: trxId,
+                    status: 'pending',
+                    delivery_data: ''
+                }]);
 
             if (error) {
-                alert('Error submitting order: ' + error.message);
+                showNotification('Order Error', error.message, '⚠️');
             } else {
-                alert('অর্ডার সফলভাবে জমা দেওয়া হয়েছে! অ্যাকাউন্ট রেডি করে আপনার ট্র্যাকার ও হোয়াটসঅ্যাপে ডেলিভারি দেওয়া হবে।');
+                showNotification('Order Submitted!', 'অর্ডার সফলভাবে জমা হয়েছে! ভেরিফাই করে আপনার ট্র্যাকার ও হোয়াটসঅ্যাপে ডেলিভারি দেওয়া হবে।', '✓');
                 
                 const numericPrice = parseFloat(selectedPrice.replace(/[^0-9]/g, '')) || 250;
-
-                // Google Analytics 4 Conversion Event
                 if (typeof gtag === 'function') {
-                    gtag('event', 'generate_lead', {
-                        currency: 'BDT',
-                        value: numericPrice,
-                        item_name: selectedProduct
-                    });
+                    gtag('event', 'generate_lead', { currency: 'BDT', value: numericPrice, item_name: selectedProduct });
                 }
-
-                // Meta Pixel (Facebook) Lead Conversion Event
                 if (typeof fbq === 'function') {
-                    fbq('track', 'Lead', {
-                        content_name: selectedProduct,
-                        value: numericPrice,
-                        currency: 'BDT'
-                    });
+                    fbq('track', 'Lead', { content_name: selectedProduct, value: numericPrice, currency: 'BDT' });
                 }
 
                 closeCheckout();
@@ -1078,35 +1480,12 @@
             }
         }
 
-        // Admin Management Logic
-        async function toggleAdminPanel() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get("admin") !== "hrk-admin") {
-                alert("স্বাভাবিকভাবে অ্যাডমিন প্যানেল দেখা যাবে না। সঠিক লিঙ্ক ব্যবহার করুন।");
-                return;
-            }
-
-            const { data: { session } } = await _supabase.auth.getSession();
-
-            if (session) {
-                const modal = document.getElementById('admin-modal');
-                modal.classList.toggle('hidden');
-                if (!modal.classList.contains('hidden')) {
-                    loadAdminOrders();
-                }
-            } else {
-                document.getElementById('admin-login-modal').classList.remove('hidden');
-            }
-        }
-
-        // ================= SMART & NATURAL SOCIAL PROOF POP-UP LOGIC =================
+        // Social Proof Toast
         const backupSales = [
-            { title: "Shakil (Dhaka)", desc: "Purchased Gemini Advanced Pro", time: "42 mins ago", isReal: false },
-            { title: "Trending Now", desc: "4 people are viewing Gemini 18 Month plan", time: "Just now", isReal: false },
-            { title: "Mahmud (Chittagong)", desc: "Purchased Gemini Advanced Pro", time: "2 hours ago", isReal: false },
-            { title: "High Demand", desc: "3 orders placed in the last 24 hours", time: "Today", isReal: false },
-            { title: "Tanvir (Kushtia)", desc: "Inquired about n8n Automations", time: "1 hour ago", isReal: false },
-            { title: "Sabbir (Rajshahi)", desc: "Purchased Gemini Advanced Pro", time: "3 hours ago", isReal: false }
+            { title: "Shakil (Dhaka)", desc: "Purchased Gemini Advanced Pro", time: "42 mins ago" },
+            { title: "Trending Now", desc: "4 people are viewing Gemini 18 Month plan", time: "Just now" },
+            { title: "Mahmud (Chittagong)", desc: "Purchased CAD & Vector Mastery PDF", time: "2 hours ago" },
+            { title: "Tanvir (Kushtia)", desc: "Ordered WhatsApp AI Auto-Order Bot", time: "1 hour ago" }
         ];
 
         let realSalesFeed = [];
@@ -1137,8 +1516,7 @@
                     return {
                         title: `${name}${cityPart}`,
                         desc: `Purchased ${item.product_name || 'Gemini Advanced Pro'}`,
-                        time: getTimeAgo(item.created_at),
-                        isReal: true
+                        time: getTimeAgo(item.created_at)
                     };
                 });
             }
@@ -1146,18 +1524,7 @@
 
         function showSocialProofToast() {
             if (popUpShownCount >= MAX_POPUPS_PER_SESSION) return;
-
-            const currentHour = new Date().getHours();
-            const isNightTime = (currentHour >= 1 && currentHour < 7);
-
-            let candidatePool = [];
-
-            if (isNightTime) {
-                candidatePool = [...realSalesFeed];
-            } else {
-                candidatePool = [...realSalesFeed, ...backupSales];
-            }
-
+            const candidatePool = [...realSalesFeed, ...backupSales];
             if (candidatePool.length === 0) return;
 
             const toast = document.getElementById('social-proof-toast');
@@ -1172,13 +1539,9 @@
             toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
             popUpShownCount++;
 
-            setTimeout(() => {
-                hideSocialProofToast();
-            }, 5500);
-
+            setTimeout(hideSocialProofToast, 5500);
             if (popUpShownCount < MAX_POPUPS_PER_SESSION) {
-                const nextRandomDelay = Math.floor(Math.random() * (80000 - 45000 + 1)) + 45000;
-                setTimeout(showSocialProofToast, nextRandomDelay);
+                setTimeout(showSocialProofToast, 55000);
             }
         }
 
@@ -1189,276 +1552,12 @@
             toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
         }
 
-        function startSocialProofLoop() {
-            const firstDelay = Math.floor(Math.random() * (30000 - 15000 + 1)) + 15000;
-            setTimeout(showSocialProofToast, firstDelay);
-        }
-
         window.addEventListener('DOMContentLoaded', async () => {
             loadReviews();
             await fetchRealSalesForToast();
-            startSocialProofLoop();
-
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get("admin") === "hrk-admin") {
-                setTimeout(() => {
-                    toggleAdminPanel();
-                }, 500);
-            }
+            setTimeout(showSocialProofToast, 18000);
         });
-
-        function closeAdminLogin() {
-            document.getElementById('admin-login-modal').classList.add('hidden');
-        }
-
-        // Supabase Auth Login
-        async function handleAdminLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('admin-email-input').value.trim();
-            const password = document.getElementById('admin-password-input').value.trim();
-            const loginBtn = document.getElementById('admin-login-btn');
-
-            loginBtn.innerText = 'Verifying...';
-            loginBtn.disabled = true;
-
-            const { data, error } = await _supabase.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
-
-            loginBtn.innerText = 'Secure Login';
-            loginBtn.disabled = false;
-
-            if (error) {
-                alert('লগইন ব্যর্থ হয়েছে: ' + error.message);
-            } else {
-                document.getElementById('admin-email-input').value = '';
-                document.getElementById('admin-password-input').value = '';
-                closeAdminLogin();
-                document.getElementById('admin-modal').classList.remove('hidden');
-                loadAdminOrders();
-            }
-        }
-
-        async function adminLogout() {
-            await _supabase.auth.signOut();
-            document.getElementById('admin-modal').classList.add('hidden');
-            alert("অ্যাডমিন প্যানেল থেকে সফলভাবে লগআউট করা হয়েছে।");
-        }
-
-        // Load Admin Orders
-        async function loadAdminOrders() {
-            const tbody = document.getElementById('admin-orders-list');
-            tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-gray-400">Loading orders...</td></tr>`;
-
-            const { data, error } = await _supabase
-                .from('orders')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-red-400">Error loading orders: ${error.message}</td></tr>`;
-                return;
-            }
-
-            if (!data || data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-gray-400">No orders found.</td></tr>`;
-                return;
-            }
-
-            ordersDataCache = data;
-            tbody.innerHTML = '';
-            
-            data.forEach((order, index) => {
-                const whatsappRaw = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
-                const formattedWhatsapp = whatsappRaw.startsWith('88') ? whatsappRaw : (whatsappRaw.startsWith('01') ? '88' + whatsappRaw : whatsappRaw);
-                const isApproved = order.status === 'approved';
-                
-                const waMessage = encodeURIComponent(`Hello! Your GreatNexa order for "${order.product_name}" is ready.\n\nDelivery Details:\n${order.delivery_data || 'Approved'}\n\nThank you!`);
-                const waUrl = `https://wa.me/${formattedWhatsapp}?text=${waMessage}`;
-                
-                // Email Compose Web URL
-                const emailSubject = encodeURIComponent(`GreatNexa Delivery: ${order.product_name}`);
-                const emailBody = encodeURIComponent(`Hello,\n\nYour order for "${order.product_name}" has been approved.\n\nAccess Details / Credentials:\n${order.delivery_data || 'Your service is activated'}\n\nThank you for choosing GreatNexa!`);
-                const emailWebUrl = order.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${emailSubject}&body=${emailBody}` : '#';
-
-                tbody.innerHTML += `
-                    <tr class="border-b border-white/5 hover:bg-white/[0.02]">
-                        <td class="py-3 px-3">
-                            <div class="font-medium text-white">${order.customer_name || 'Anonymous'}</div>
-                            <div class="text-[11px] text-gray-400">${order.city || 'No Location'}</div>
-                        </td>
-                        <td class="py-3 px-3 font-medium text-white">${order.product_name}</td>
-                        <td class="py-3 px-3 text-blue-400 font-medium">${order.price}</td>
-                        <td class="py-3 px-3 text-xs">
-                            <div class="text-gray-200">${order.email || 'N/A'}</div>
-                            <div class="text-gray-400 font-mono">WA: ${order.whatsapp || order.phone}</div>
-                        </td>
-                        <td class="py-3 px-3 font-mono text-xs text-amber-400">${order.trx_id}</td>
-                        <td class="py-3 px-3">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isApproved ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'}">
-                                ${order.status}
-                            </span>
-                        </td>
-                        <td class="py-3 px-3 text-center">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <button type="button" onclick="openDeliveryModalByIndex(${index})" class="px-2.5 py-1 rounded ${isApproved ? 'bg-white/10 hover:bg-white/20 text-gray-300 text-[11px]' : 'bg-emerald-600 hover:bg-emerald-500 text-white text-xs'} font-medium transition cursor-pointer">
-                                    ${isApproved ? 'Edit Delivery' : 'Deliver & Approve'}
-                                </button>
-                                
-                                <a href="${waUrl}" target="_blank" class="px-2 py-1 rounded bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white border border-green-500/40 text-xs font-medium transition inline-flex items-center gap-1">
-                                    WhatsApp
-                                </a>
-
-                                ${order.email ? `
-                                    <a href="${emailWebUrl}" target="_blank" class="px-2 py-1 rounded bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-xs font-medium transition inline-flex items-center gap-1">
-                                        Email
-                                    </a>
-                                ` : ''}
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        // Open Modal Safe by Index
-        function openDeliveryModalByIndex(index) {
-            const order = ordersDataCache[index];
-            if (!order) return;
-
-            currentEditingOrderId = order.id;
-            const displayName = order.customer_name ? `${order.customer_name} (${order.email || order.phone})` : (order.email || order.phone);
-            document.getElementById('delivery-modal-user').innerText = `Product: ${order.product_name} | Customer: ${displayName}`;
-            document.getElementById('delivery-input-data').value = order.delivery_data || '';
-            document.getElementById('admin-delivery-modal').classList.remove('hidden');
-        }
-
-        function closeDeliveryModal() {
-            document.getElementById('admin-delivery-modal').classList.add('hidden');
-            currentEditingOrderId = null;
-        }
-
-        // Save & Multi-Channel Deliver Action
-        async function confirmApprovalAndDelivery() {
-            if (!currentEditingOrderId) return;
-            const order = ordersDataCache.find(o => String(o.id) === String(currentEditingOrderId));
-            if (!order) return;
-
-            const deliveryData = document.getElementById('delivery-input-data').value.trim();
-            const sendToWebsite = document.getElementById('channel-website').checked;
-            const sendToWhatsApp = document.getElementById('channel-whatsapp').checked;
-            const sendToEmail = document.getElementById('channel-email').checked;
-
-            if (sendToWebsite) {
-                const { error } = await _supabase
-                    .from('orders')
-                    .update({ 
-                        status: 'approved', 
-                        delivery_data: deliveryData
-                    })
-                    .eq('id', order.id);
-
-                if (error) {
-                    alert('Error saving delivery data: ' + error.message);
-                    return;
-                }
-            }
-
-            if (sendToEmail && order.email) {
-                const emailSubject = encodeURIComponent(`GreatNexa Delivery: ${order.product_name}`);
-                const emailBody = encodeURIComponent(`Hello,\n\nYour order for "${order.product_name}" has been approved.\n\nAccess Details / Credentials:\n${deliveryData}\n\nThank you for choosing GreatNexa!`);
-                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${emailSubject}&body=${emailBody}`, '_blank');
-            }
-
-            if (sendToWhatsApp) {
-                const whatsappRaw = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
-                const formattedWhatsapp = whatsappRaw.startsWith('88') ? whatsappRaw : (whatsappRaw.startsWith('01') ? '88' + whatsappRaw : whatsappRaw);
-                const waMessage = encodeURIComponent(`Hello! Your GreatNexa order for "${order.product_name}" is ready.\n\nDelivery Details:\n${deliveryData}\n\nThank you!`);
-                window.open(`https://wa.me/${formattedWhatsapp}?text=${waMessage}`, '_blank');
-            }
-
-            alert('অর্ডার সফলভাবে অ্যাপ্রুভ এবং সিলেক্টেড চ্যানেলে পাঠানো হয়েছে!');
-            closeDeliveryModal();
-            loadAdminOrders();
-        }
     </script>
-
-    <footer style="width: 100%; background-color: #0a0f16; border-top: 1px solid rgba(255,255,255,0.1); padding: 50px 16px 36px; text-align: center; color: #9ca3af; margin-top: 60px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; position: relative; z-index: 30;">
-        <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            
-            <div style="margin-bottom: 20px;">
-                <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff;">
-                    Great<span style="color: #6366f1;">Nexa</span>
-                </span>
-                <p style="font-size: 14px; color: #9ca3af; margin-top: 6px; max-width: 480px; line-height: 1.5;">
-                    Next-Gen AI Solutions, Subscriptions, and High-Performance Automations in Bangladesh.
-                </p>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-bottom: 26px;">
-                
-                <a href="https://www.facebook.com/share/1F6PwT38tf/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; background-color: rgba(24, 119, 242, 0.12); border: 1px solid rgba(24, 119, 242, 0.4); color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.2s ease;">
-                    <svg style="width: 20px; height: 20px; fill: #1877F2;" viewBox="0 0 24 24">
-                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-                    </svg>
-                    <span>Facebook Page</span>
-                </a>
-
-                <a href="https://www.instagram.com/greatnexa/" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; background-color: rgba(228, 64, 95, 0.12); border: 1px solid rgba(228, 64, 95, 0.4); color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.2s ease;">
-                    <svg style="width: 20px; height: 20px; fill: #E4405F;" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.13-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                    <span>Instagram</span>
-                </a>
-
-                <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20order/inquire%20about%20your%20services." 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; background-color: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.4); color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: all 0.2s ease;">
-                    <svg style="width: 20px; height: 20px; fill: #25D366;" viewBox="0 0 24 24">
-                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-                    </svg>
-                    <span>WhatsApp: 01870978004</span>
-                </a>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 20px; font-size: 13px;">
-                <button onclick="openPolicy('refund')" style="background: none; border: none; color: #9ca3af; cursor: pointer; text-decoration: underline;">Refund Policy</button>
-                <span style="color: #4b5563;">•</span>
-                <button onclick="openPolicy('terms')" style="background: none; border: none; color: #9ca3af; cursor: pointer; text-decoration: underline;">Terms of Service</button>
-                <span style="color: #4b5563;">•</span>
-                <button onclick="openPolicy('privacy')" style="background: none; border: none; color: #9ca3af; cursor: pointer; text-decoration: underline;">Privacy Policy</button>
-            </div>
-
-            <p style="font-size: 13px; color: #6b7280; margin: 0 0 20px 0;">
-                Need immediate help? WhatsApp us directly at <span style="color: #e5e7eb; font-family: monospace; font-weight: 600;">+880 1870-978004</span>
-            </p>
-
-            <div style="padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); width: 100%; font-size: 12px; color: #4b5563;">
-                &copy; 2026 GreatNexa. All rights reserved. Built for Next-Gen Automations.
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20order/inquire%20about%20your%20services." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       style="position: fixed; bottom: 94px; right: 28px; z-index: 99999; background-color: #25D366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.6); text-decoration: none; transition: transform 0.2s ease;" 
-       title="Chat on WhatsApp"
-       onmouseover="this.style.transform='scale(1.1)'" 
-       onmouseout="this.style.transform='scale(1)'">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#ffffff" viewBox="0 0 16 16">
-            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.707 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.862.114-.944-.05-.082-.182-.132-.38-.23z"/>
-        </svg>
-    </a>
 
     <!-- Botpress Webchat -->
     <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
