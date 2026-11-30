@@ -1552,7 +1552,65 @@
             toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
         }
 
+        // Dynamic Products Loader from Unified Admin Database
+        async function loadDynamicStoreProducts() {
+            const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
+            if (error || !data || data.length === 0) return;
+
+            const storeItems = data.filter(p => p.page_target === 'both' || p.page_target === 'store');
+            if (storeItems.length === 0) return;
+
+            const categorySectionMap = {
+                subscriptions: '#subscriptions .grid',
+                n8n: '#automation .grid',
+                pdf: '#pdf-books .grid',
+                tools: '#tools .grid',
+                courses: '#courses .grid'
+            };
+
+            // Group dynamic products by category and render live cards
+            Object.keys(categorySectionMap).forEach(cat => {
+                const matching = storeItems.filter(item => item.category === cat);
+                const container = document.querySelector(categorySectionMap[cat]);
+                if (!container || matching.length === 0) return;
+
+                container.innerHTML = '';
+                matching.forEach(p => {
+                    const fallbackImg = 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80';
+                    const imgSrc = p.image_url || fallbackImg;
+                    const safeTitle = (p.title || '').replace(/'/g, "\\'");
+                    const safePrice = (p.price || '').replace(/'/g, "\\'");
+
+                    container.innerHTML += `
+                        <div class="store-product neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-keywords="${p.title} ${p.category} ${p.subtitle || ''}">
+                            <div>
+                                <div class="h-48 overflow-hidden bg-slate-900 border-b border-white/10 relative">
+                                    <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.title}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500">
+                                    ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandBlue text-white text-[10px] font-extrabold">${p.badge}</span>` : ''}
+                                </div>
+                                <div class="p-6">
+                                    <span class="inline-block px-2.5 py-1 mb-3 text-[11px] font-medium bg-blue-500/10 text-brandCyan rounded-lg border border-blue-500/20">${p.subtitle || p.category}</span>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-brandCyan transition">${p.title}</h3>
+                                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">${p.description || ''}</p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                                <div>
+                                    ${p.old_price ? `<span class="text-[11px] text-slate-500 line-through block">${p.old_price}</span>` : ''}
+                                    <span class="text-xl font-display font-extrabold text-white">${p.price}</span>
+                                </div>
+                                <button type="button" onclick="openCheckout('${safeTitle}', '${safePrice}')" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-blue-600/25 cursor-pointer">
+                                    ${p.action_label || 'Order Now'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', async () => {
+            await loadDynamicStoreProducts();
             loadReviews();
             await fetchRealSalesForToast();
             setTimeout(showSocialProofToast, 18000);
