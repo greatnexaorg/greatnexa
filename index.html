@@ -1236,14 +1236,26 @@
             <h3 class="font-display text-2xl font-extrabold text-slate-900 mt-1 mb-1">Request a Free Quote</h3>
             <p class="text-xs text-slate-500 mb-4">Submit your project details directly to our Supabase desk &amp; WhatsApp.</p>
 
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 mb-4 flex items-center justify-between text-xs">
-                <div>
-                    <span class="text-slate-500 block text-[10px] uppercase font-bold">Direct Helpline &amp; bKash/Nagad</span>
-                    <span id="agency-pay-num" class="font-mono font-bold text-slate-900 text-sm">01870978004</span>
+            <!-- Payment & Direct Gateways Switcher (bKash/Nagad + Binance Pay / BEP20 / TRC20) -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 mb-4 text-xs space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500 text-[10px] uppercase font-bold">Accepted Payment Gateways</span>
+                    <div class="flex gap-1">
+                        <button type="button" onclick="switchAgencyPayTab('local')" id="ag-pay-local-btn" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">bKash/Nagad</button>
+                        <button type="button" onclick="switchAgencyPayTab('binance')" id="ag-pay-binance-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">Binance UID</button>
+                        <button type="button" onclick="switchAgencyPayTab('bep20')" id="ag-pay-bep20-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">BEP20</button>
+                        <button type="button" onclick="switchAgencyPayTab('trc20')" id="ag-pay-trc20-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">TRC20</button>
+                    </div>
                 </div>
-                <button type="button" onclick="copyAgencyNumber()" id="copy-agency-num-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-500 transition-colors">
-                    Copy Number
-                </button>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+                    <div class="overflow-hidden">
+                        <span id="ag-pay-label" class="text-[10px] text-slate-500 block font-semibold">bKash / Nagad Personal &amp; Helpline</span>
+                        <span id="agency-pay-num" class="font-mono font-bold text-slate-900 text-xs break-all select-all">01870978004</span>
+                    </div>
+                    <button type="button" onclick="copyAgencyNumber()" id="copy-agency-num-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-500 transition-colors shrink-0 cursor-pointer">
+                        Copy
+                    </button>
+                </div>
             </div>
 
             <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-3.5">
@@ -1259,11 +1271,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
-                        <input type="text" id="client-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <input type="text" id="client-name" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">City / Location</label>
-                        <input type="text" id="client-city" placeholder="e.g. Dhaka, Kushtia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">City / Country</label>
+                        <input type="text" id="client-city" placeholder="e.g. Dhaka, BD" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1273,17 +1285,17 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-                        <input type="email" id="client-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <input type="email" id="client-email" placeholder="you@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Project Requirements *</label>
-                    <textarea id="client-brief" rows="3" required placeholder="Briefly describe your website, n8n workflow, or script requirements..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Project Brief *</label>
+                    <textarea id="client-brief" rows="3" required placeholder="Briefly describe your project requirements..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue"></textarea>
                 </div>
 
                 <div id="quote-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800"></div>
 
-                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/20 transition-all cursor-pointer">
+                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-sm shadow-md transition-all cursor-pointer">
                     Submit Project Inquiry →
                 </button>
             </form>
@@ -1295,7 +1307,7 @@
         <div class="bg-[#0D1322] border border-white/15 p-6 sm:p-8 rounded-2xl max-w-2xl w-full relative shadow-2xl max-h-[85vh] overflow-y-auto text-white">
             <button type="button" onclick="toggleCustomerTracker()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
             <h3 class="font-display text-xl sm:text-2xl font-extrabold mb-1">Track &amp; Get Your Order</h3>
-            <p class="text-slate-400 text-xs sm:text-sm mb-5">Enter your phone or WhatsApp number to check order status or access delivered files.</p>
+            <p class="text-slate-400 text-xs sm:text-sm mb-5">Enter your phone or WhatsApp number to check your Store order or Agency inquiry status.</p>
             
             <div class="flex flex-col sm:flex-row gap-2 mb-6">
                 <input type="text" id="track-phone" placeholder="Enter your phone or WhatsApp number" class="flex-1 bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
@@ -1303,41 +1315,39 @@
             </div>
 
             <div id="customer-orders-result" class="space-y-4">
-                <p class="text-xs text-slate-500 text-center py-4">Search with your phone number to view orders &amp; project inquiries.</p>
+                <p class="text-xs text-slate-500 text-center py-4">Search with your phone number to view orders.</p>
             </div>
         </div>
     </div>
 
-    <!-- Unified Central Admin Login Modal (/?admin=hrk-admin) -->
+    <!-- Unified Master Admin Login Modal (/?admin=hrk-admin) -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#0D1322] border border-white/15 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative shadow-2xl text-white">
-            <button type="button" onclick="closeAdminLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer">✕</button>
-            <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brandCyan">Master Control</span>
-            <h3 class="font-display text-xl font-extrabold mt-1 mb-1">GreatNexa Admin Login</h3>
-            <p class="text-slate-400 text-xs mb-5">Sign in with your Supabase Admin credentials to manage Store, Agency &amp; Dynamic Products.</p>
+        <div class="bg-[#0D1322] border border-white/15 p-6 rounded-2xl max-w-sm w-full relative shadow-2xl text-white">
+            <button type="button" onclick="closeAdminLogin()" class="absolute top-3 right-3 text-slate-400 hover:text-white cursor-pointer">✕</button>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-brandCyan">GreatNexa Central Control</span>
+            <h3 class="font-display text-xl font-extrabold mt-1 mb-2">Master Admin Login</h3>
+            <p class="text-slate-400 text-xs mb-4">Manage Store Orders, Agency Inquiries &amp; Dynamic Products from one place.</p>
             
-            <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
                 <input type="email" id="admin-email-input" required placeholder="admin@greatnexa.com" class="w-full bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
                 <input type="password" id="admin-password-input" required placeholder="Password" class="w-full bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
-                <button type="submit" id="admin-login-btn" class="w-full bg-brandBlue hover:bg-brandBlueHover text-white font-bold py-3 rounded-xl transition text-xs cursor-pointer">Unlock Command Center</button>
+                <button type="submit" id="admin-login-btn" class="w-full bg-brandBlue hover:bg-brandBlueHover text-white font-bold py-2.5 rounded-xl transition text-sm cursor-pointer">Unlock Command Center</button>
             </form>
         </div>
     </div>
 
-    <!-- UNIFIED CENTRAL ADMIN COMMAND CENTER (/?admin=hrk-admin) -->
-    <div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#0D1322] border border-white/15 p-5 sm:p-8 rounded-3xl max-w-6xl w-full relative max-h-[90vh] overflow-y-auto shadow-2xl text-white">
-            <button type="button" onclick="closeAdminModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
-            <div class="flex flex-wrap justify-between items-center gap-4 mb-5 pr-8">
+    <!-- UNIFIED CENTRAL ADMIN COMMAND PANEL (Store + Agency + Dynamic Products) -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0D1322] border border-white/15 p-5 sm:p-8 rounded-2xl max-w-6xl w-full relative max-h-[88vh] overflow-y-auto shadow-2xl text-white">
+            <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4 pr-8">
                 <div>
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brandEmerald">● Master Admin Active</span>
-                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">GreatNexa Unified Command Center</h3>
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandEmerald">● Central Operations Hub</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">GreatNexa Unified Admin Panel</h3>
                 </div>
                 <div class="flex items-center gap-2.5">
-                    <a href="/terminal/admin.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold">
-                        Open Terminal Admin ↗
-                    </a>
-                    <button type="button" onclick="adminLogout()" class="text-xs bg-red-600/20 text-red-300 border border-red-500/30 px-3.5 py-2 rounded-xl hover:bg-red-600/30 transition cursor-pointer">Logout</button>
+                    <a href="/terminal/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25">Open Terminal ↗</a>
+                    <button type="button" onclick="adminLogout()" class="text-xs bg-red-600/20 text-red-300 border border-red-500/30 px-3.5 py-1.5 rounded-lg hover:bg-red-600/30 transition cursor-pointer">Logout</button>
                 </div>
             </div>
 
@@ -1532,13 +1542,18 @@
 
             grid.innerHTML = '';
             homeProducts.forEach(p => {
-                const filterCat = (p.category === 'subscriptions' || p.category === 'courses') ? 'tools' : p.category;
-                const imgSrc = p.image_url || 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80';
+                const fallbackImg = 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80';
+                const imgSrc = p.image_url || fallbackImg;
+                const safeTitle = (p.title || '').replace(/'/g, "\\'");
+                const safeBadge = (p.subtitle || p.category || '').replace(/'/g, "\\'");
+                const safePrice = (p.price || '').replace(/'/g, "\\'");
+                const safeDesc = (p.description || '').replace(/'/g, "\\'");
+
                 grid.innerHTML += `
-                    <div class="product-item neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-category="${filterCat}" data-title="${p.title}">
+                    <div class="product-item neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-category="${p.category || 'tools'}" data-title="${p.title} ${p.category}">
                         <div>
                             <div class="h-44 relative overflow-hidden bg-slate-900">
-                                <img src="${imgSrc}" onerror="this.src='https://placehold.co/600x400/0F172A/38BDF8?text=GreatNexa'" alt="${p.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                                <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B101D] via-transparent to-transparent"></div>
                                 ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandBlue text-white text-[10px] font-extrabold">${p.badge}</span>` : ''}
                                 <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-obsidian/80 text-amber-400 text-[10px] font-bold">★ 4.9</span>
@@ -1555,15 +1570,52 @@
                                 <span class="font-display text-lg font-extrabold text-white">${p.price}</span>
                             </div>
                             <div class="flex gap-1.5">
-                                <button type="button" onclick="openProductPreview('${p.title.replace(/'/g, "\\'")}', '${(p.subtitle || p.category).replace(/'/g, "\\'")}', '${p.price.replace(/'/g, "\\'")}', '${(p.description || '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer" title="Quick Preview">
+                                <button type="button" onclick="openProductPreview('${safeTitle}', '${safeBadge}', '${safePrice}', '${safeDesc}')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer" title="Quick Preview">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                 </button>
-                                <a href="/store/" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors">${p.action_label || 'Buy Now'}</a>
+                                <a href="/store/" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors">${p.action_label || 'Order Now'}</a>
                             </div>
                         </div>
                     </div>
                 `;
             });
+        }
+
+        function switchAgencyPayTab(type) {
+            const labelEl = document.getElementById('ag-pay-label');
+            const valEl = document.getElementById('agency-pay-num');
+            const map = {
+                local: { label: 'bKash / Nagad Personal & Helpline', val: '01870978004' },
+                binance: { label: 'Binance Pay UID (Zero Fee)', val: '520327779' },
+                bep20: { label: 'USDT BNB Smart Chain (BEP20)', val: '0x833f26cb028d148588cc7165d991ff01c8d63c26' },
+                trc20: { label: 'USDT Tron Network (TRC20)', val: 'TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf' }
+            };
+            ['local', 'binance', 'bep20', 'trc20'].forEach(k => {
+                const btn = document.getElementById('ag-pay-' + k + '-btn');
+                if (btn) {
+                    btn.className = (k === type)
+                        ? 'px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer'
+                        : 'px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer';
+                }
+            });
+            if (map[type]) {
+                labelEl.textContent = map[type].label;
+                valEl.textContent = map[type].val;
+            }
+        }
+
+        function copyAgencyNumber() {
+            const num = document.getElementById('agency-pay-num').textContent.trim();
+            const temp = document.createElement('textarea');
+            temp.value = num;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const btn = document.getElementById('copy-agency-num-btn');
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
         }
 
         // Unified Central Admin Panel Logic (/?admin=hrk-admin)
@@ -2325,3 +2377,9 @@
         }
         window.addEventListener('load', initHero3DStage);
     </script>
+
+    <!-- Botpress Webchat -->
+    <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/09/03/11/20260903111718-R8N17E0S.js" defer></script>
+</body>
+</html>
