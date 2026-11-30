@@ -991,8 +991,15 @@
             <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">✕</button>
             <h3 class="text-xl sm:text-2xl font-bold mb-1">Complete Your Order</h3>
             <p id="modal-product-name" class="text-blue-400 font-medium text-sm sm:text-base mb-4"></p>
-            
-            <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-4 text-sm text-gray-300">
+
+            <!-- Payment Gateway Switcher: Local (bKash/Nagad) vs Crypto (Binance/BEP20/TRC20) -->
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button type="button" onclick="setStorePayMethod('local')" id="store-pay-local-btn" class="py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white border border-emerald-500 shadow cursor-pointer">bKash / Nagad</button>
+                <button type="button" onclick="setStorePayMethod('crypto')" id="store-pay-crypto-btn" class="py-2.5 text-xs font-bold rounded-xl bg-white/5 text-gray-300 border border-white/10 cursor-pointer">Crypto / Binance Pay</button>
+            </div>
+
+            <!-- Local bKash / Nagad Box -->
+            <div id="store-local-pay-box" class="bg-white/5 p-4 rounded-xl border border-white/10 mb-4 text-sm text-gray-300">
                 <div class="flex justify-between items-center mb-1">
                     <p class="font-semibold text-white">bKash / Nagad (Personal):</p>
                     <button type="button" onclick="copyPaymentNumber()" class="text-xs bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded transition flex items-center gap-1 cursor-pointer">
@@ -1001,6 +1008,58 @@
                 </div>
                 <p id="payment-phone-num" class="text-base sm:text-lg font-bold text-emerald-400 tracking-wider font-mono">01870978004</p>
                 <p class="text-xs text-gray-400 mt-1">সেন্ড মানি করে নিচের তথ্যগুলো পূরণ করুন।</p>
+            </div>
+
+            <!-- Crypto / Binance Pay / BEP20 / TRC20 Box -->
+            <div id="store-crypto-pay-box" class="hidden bg-white/5 p-4 rounded-xl border border-white/10 mb-4 space-y-3 text-xs">
+                <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                    <span class="text-gray-300 font-bold">Select Crypto Network:</span>
+                    <div class="flex gap-1">
+                        <button type="button" onclick="switchStoreCryptoNet('binance')" id="sc-tab-binance" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[10px] cursor-pointer">Binance Pay</button>
+                        <button type="button" onclick="switchStoreCryptoNet('bep20')" id="sc-tab-bep20" class="px-2.5 py-1 rounded-lg bg-white/10 text-gray-300 font-bold text-[10px] cursor-pointer">BEP20</button>
+                        <button type="button" onclick="switchStoreCryptoNet('trc20')" id="sc-tab-trc20" class="px-2.5 py-1 rounded-lg bg-white/10 text-gray-300 font-bold text-[10px] cursor-pointer">TRC20</button>
+                    </div>
+                </div>
+
+                <div id="sc-content-binance" class="space-y-2.5 text-center">
+                    <div class="bg-white p-2 rounded-xl inline-block shadow-md">
+                        <img src="/terminal/BinancePay.png" onerror="this.style.display='none'" alt="Binance Pay QR" class="w-28 h-28 mx-auto object-contain">
+                    </div>
+                    <div class="text-left space-y-1">
+                        <p class="text-[11px] text-gray-400 font-mono">Method: <b class="text-white">Binance Pay</b></p>
+                        <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/10">
+                            <span id="sc-addr-binance" class="font-mono text-xs text-emerald-400 font-bold select-all">520327779</span>
+                            <button type="button" onclick="copyStoreCrypto('sc-addr-binance', this)" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy UID</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sc-content-bep20" class="space-y-2.5 text-center hidden">
+                    <div class="bg-white p-2 rounded-xl inline-block shadow-md">
+                        <img src="/terminal/BEP20.png" onerror="this.style.display='none'" alt="BEP20 QR" class="w-28 h-28 mx-auto object-contain">
+                    </div>
+                    <div class="text-left space-y-1">
+                        <p class="text-[11px] text-gray-400 font-mono">Network: <b class="text-white">BNB Smart Chain (BEP20)</b></p>
+                        <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/10">
+                            <span id="sc-addr-bep20" class="font-mono text-[10px] text-emerald-400 break-all select-all">0x833f26cb028d148588cc7165d991ff01c8d63c26</span>
+                            <button type="button" onclick="copyStoreCrypto('sc-addr-bep20', this)" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sc-content-trc20" class="space-y-2.5 text-center hidden">
+                    <div class="bg-white p-2 rounded-xl inline-block shadow-md">
+                        <img src="/terminal/TRC20.png" onerror="this.style.display='none'" alt="TRC20 QR" class="w-28 h-28 mx-auto object-contain">
+                    </div>
+                    <div class="text-left space-y-1">
+                        <p class="text-[11px] text-gray-400 font-mono">Network: <b class="text-white">Tron (TRC20)</b></p>
+                        <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/10">
+                            <span id="sc-addr-trc20" class="font-mono text-[10px] text-emerald-400 break-all select-all">TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf</span>
+                            <button type="button" onclick="copyStoreCrypto('sc-addr-trc20', this)" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-amber-300/90 pt-1 border-t border-white/10">⚠️ Send exact USDT amount &amp; paste Transaction Hash / Order ID below.</p>
             </div>
 
             <form onsubmit="handleOrder(event)" class="space-y-3">
@@ -1020,7 +1079,7 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-gray-400 mb-1">ফোন নম্বর (টাকা পাঠানো নম্বর)</label>
+                        <label id="order-phone-label" class="block text-xs text-gray-400 mb-1">ফোন নম্বর (টাকা পাঠানো নম্বর)</label>
                         <input type="text" id="order-phone" required placeholder="01XXXXXXXXX" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
@@ -1029,8 +1088,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs text-gray-400 mb-1">Transaction ID (TrxID)</label>
-                    <input type="text" id="order-trx" required placeholder="e.g. 9N87AH6..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
+                    <label id="order-trx-label" class="block text-xs text-gray-400 mb-1">Transaction ID (TrxID)</label>
+                    <input type="text" id="order-trx" required placeholder="e.g. 9N87AH6... or TxHash" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-blue-500">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-sm sm:text-base transition shadow-lg shadow-blue-600/30 mt-2 cursor-pointer">Submit Order</button>
             </form>
@@ -1192,7 +1251,58 @@
             selectedProduct = productName;
             selectedPrice = price;
             document.getElementById('modal-product-name').innerText = productName + ' - ' + price;
+            setStorePayMethod('local');
+            switchStoreCryptoNet('binance');
             document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function setStorePayMethod(method) {
+            const localBtn = document.getElementById('store-pay-local-btn');
+            const cryptoBtn = document.getElementById('store-pay-crypto-btn');
+            const localBox = document.getElementById('store-local-pay-box');
+            const cryptoBox = document.getElementById('store-crypto-pay-box');
+            const phoneLabel = document.getElementById('order-phone-label');
+            const trxLabel = document.getElementById('order-trx-label');
+
+            if (method === 'crypto') {
+                cryptoBtn.className = "py-2.5 text-xs font-bold rounded-xl bg-blue-600 text-white border border-blue-500 shadow cursor-pointer";
+                localBtn.className = "py-2.5 text-xs font-bold rounded-xl bg-white/5 text-gray-300 border border-white/10 cursor-pointer";
+                cryptoBox.classList.remove('hidden');
+                localBox.classList.add('hidden');
+                if (phoneLabel) phoneLabel.innerText = "Phone / Telegram Contact";
+                if (trxLabel) trxLabel.innerText = "Transaction Hash / Binance Order ID";
+            } else {
+                localBtn.className = "py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white border border-emerald-500 shadow cursor-pointer";
+                cryptoBtn.className = "py-2.5 text-xs font-bold rounded-xl bg-white/5 text-gray-300 border border-white/10 cursor-pointer";
+                localBox.classList.remove('hidden');
+                cryptoBox.classList.add('hidden');
+                if (phoneLabel) phoneLabel.innerText = "ফোন নম্বর (টাকা পাঠানো নম্বর)";
+                if (trxLabel) trxLabel.innerText = "Transaction ID (TrxID)";
+            }
+        }
+
+        function switchStoreCryptoNet(net) {
+            ['binance', 'bep20', 'trc20'].forEach(n => {
+                const tab = document.getElementById('sc-tab-' + n);
+                const content = document.getElementById('sc-content-' + n);
+                if (tab && content) {
+                    if (n === net) {
+                        tab.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[10px] cursor-pointer";
+                        content.classList.remove('hidden');
+                    } else {
+                        tab.className = "px-2.5 py-1 rounded-lg bg-white/10 text-gray-300 font-bold text-[10px] cursor-pointer";
+                        content.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        function copyStoreCrypto(elemId, btn) {
+            const text = document.getElementById(elemId).innerText.trim();
+            copyTextSafe(text);
+            const orig = btn.innerText;
+            btn.innerText = 'Copied!';
+            setTimeout(() => { btn.innerText = orig; }, 1500);
         }
 
         function closeCheckout() {
