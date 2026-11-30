@@ -210,11 +210,9 @@
     <!-- Ultra-Clean Obsidian Glass Navigation Header -->
     <header class="sticky top-0 z-40 bg-[#060911]/85 backdrop-blur-xl border-b border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Brand Identity -->
+            <!-- Brand Identity with Official Logo -->
             <a href="/" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-white/15 text-brandCyan flex items-center justify-center font-display font-extrabold text-lg shadow-lg group-hover:border-brandCyan/50 transition-all">
-                    GN
-                </div>
+                <img src="/favicon.png" onerror="this.src='/store/iconpng.webp'" alt="GreatNexa Official Logo" class="w-10 h-10 rounded-xl object-cover border border-sky-400/40 shadow-lg shadow-sky-500/15 group-hover:scale-105 transition-transform">
                 <div>
                     <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">Great<span class="text-brandCyan">Nexa</span></span>
                     <span class="text-[10px] font-mono font-semibold text-slate-400 tracking-[0.2em] uppercase mt-1 block">Studio &amp; Store</span>
@@ -226,7 +224,6 @@
                 <a href="/" class="px-3.5 py-1.5 rounded-full bg-white/10 text-white font-semibold">Home</a>
                 <a href="#services" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Services</a>
                 <a href="/store/" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Digital Store</a>
-                <a href="/terminal/AutomatedPOS.html" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">POS App</a>
                 <a href="/terminal/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 hover:bg-emerald-500/20 font-bold transition-colors">
                     <span class="w-1.5 h-1.5 rounded-full bg-brandEmerald animate-ping"></span>
                     Quant Terminal
@@ -236,16 +233,16 @@
 
             <!-- Action Buttons -->
             <div class="hidden sm:flex items-center gap-3">
-                <button type="button" onclick="toggleCustomerTracker()" class="px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 text-xs font-semibold transition-all">
+                <button type="button" onclick="toggleCustomerTracker()" class="px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 text-xs font-semibold transition-all cursor-pointer">
                     Track Order
                 </button>
-                <button onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-brandCyan hover:text-slate-950 text-xs font-extrabold shadow-lg transition-all">
+                <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-brandCyan hover:text-slate-950 text-xs font-extrabold shadow-lg transition-all cursor-pointer">
                     Start a Project →
                 </button>
             </div>
 
             <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-white/10 text-slate-200 hover:bg-white/5">
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-white/10 text-slate-200 hover:bg-white/5 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
             </button>
         </div>
@@ -255,12 +252,11 @@
             <a href="/" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-brandCyan bg-sky-500/10">Home (Studio Hub)</a>
             <a href="#services" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Agency Services &amp; Portfolio</a>
             <a href="/store/" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Digital Store (Subscriptions &amp; Courses)</a>
-            <a href="/terminal/AutomatedPOS.html" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Automated POS App ↗</a>
             <a href="/terminal/" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-emerald-300 bg-emerald-500/10">Quant Trading Terminal ↗</a>
             <a href="/about/" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">About GreatNexa</a>
-            <button type="button" onclick="toggleCustomerTracker()" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-brandCyan hover:bg-white/5">Track My Order</button>
+            <button type="button" onclick="toggleCustomerTracker()" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-brandCyan hover:bg-white/5 cursor-pointer">Track My Order</button>
             <div class="pt-2">
-                <button onclick="openQuoteModal('Custom Website & E-Commerce')" class="w-full py-3 rounded-xl bg-white text-slate-950 text-sm font-extrabold shadow-md">
+                <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="w-full py-3 rounded-xl bg-white text-slate-950 text-sm font-extrabold shadow-md cursor-pointer">
                     Book Free Consultation
                 </button>
             </div>
@@ -295,7 +291,7 @@
 
                     <!-- Pill CTA Group -->
                     <div class="flex flex-wrap items-center gap-3.5 mb-9">
-                        <button onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-7 py-3.5 rounded-full bg-brandBlue hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all inline-flex items-center gap-2.5 group">
+                        <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-7 py-3.5 rounded-full bg-brandBlue hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all inline-flex items-center gap-2.5 group cursor-pointer">
                             <span>Hire Agency</span>
                             <span class="group-hover:translate-x-1 transition-transform">→</span>
                         </button>
@@ -319,9 +315,6 @@
                             </a>
                             <a href="/terminal/" class="px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-semibold hover:bg-emerald-500/20 transition-all">
                                 /terminal ↗
-                            </a>
-                            <a href="/terminal/AutomatedPOS.html" class="px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 font-semibold hover:bg-sky-500/20 transition-all">
-                                AutomatedPOS ↗
                             </a>
                         </div>
                     </div>
@@ -451,12 +444,12 @@
                 </a>
 
                 <!-- Cat 4 -->
-                <a href="/terminal/AutomatedPOS.html" class="cat-tile rounded-2xl p-3.5 text-center group">
+                <a href="#bundles" class="cat-tile rounded-2xl p-3.5 text-center group">
                     <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative">
-                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/172554/60A5FA?text=POS+Billing'" alt="POS & Billing" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/172554/60A5FA?text=Value+Bundles'" alt="Agency Bundles" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
                     </div>
-                    <span class="font-display font-bold text-xs text-white group-hover:text-sky-300 block">POS &amp; Billing</span>
-                    <span class="text-[10px] text-slate-400">Live Web App ↗</span>
+                    <span class="font-display font-bold text-xs text-white group-hover:text-sky-300 block">Agency Bundles</span>
+                    <span class="text-[10px] text-slate-400">Save Up to 60%</span>
                 </a>
 
                 <!-- Cat 5 -->
@@ -772,21 +765,19 @@
                             <a href="/store/" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors">Get Flow</a>
                         </div>
                     </div>
-                </div>
-
-                <!-- 7: POS Web App -->
-                <div class="product-item neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-category="tools" data-title="Automated POS Sealed Invoice Web App Source Code">
+                <!-- 7: Web App Boilerplate -->
+                <div class="product-item neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-category="tools" data-title="Automated Billing Sealed Invoice Web App Source Code">
                     <div>
                         <div class="h-44 relative overflow-hidden bg-slate-900">
-                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/172554/60A5FA?text=POS+Invoice+App'" alt="Automated POS & Sealed Invoice App" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/172554/60A5FA?text=Invoice+Web+App'" alt="Automated Billing & Sealed Invoice App" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B101D] via-transparent to-transparent"></div>
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">LIVE WEB APP</span>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">WEB APP CODE</span>
                             <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-obsidian/80 text-amber-400 text-[10px] font-bold">★ 5.0</span>
                         </div>
                         <div class="p-5">
                             <span class="text-[10px] font-mono text-indigo-400 uppercase block mb-1">Full HTML/JS + Seal Stamp</span>
-                            <h3 class="font-display text-base font-extrabold text-white leading-snug mb-1.5">Automated POS &amp; Sealed Invoice App</h3>
-                            <p class="text-xs text-slate-400 line-clamp-2">Fast browser-based POS &amp; billing generator with company seal, stamp &amp; PDF export.</p>
+                            <h3 class="font-display text-base font-extrabold text-white leading-snug mb-1.5">Automated Billing &amp; Sealed Invoice App</h3>
+                            <p class="text-xs text-slate-400 line-clamp-2">Fast browser-based billing generator with company seal, stamp &amp; PDF export.</p>
                         </div>
                     </div>
                     <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between">
@@ -795,7 +786,9 @@
                             <span class="font-display text-lg font-extrabold text-white">৳1,490 <span class="text-xs font-normal text-slate-400">/ $14</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <a href="/terminal/AutomatedPOS.html" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 text-xs font-semibold transition-colors" title="Live Demo">Demo ↗</a>
+                            <button type="button" onclick="openProductPreview('Automated Billing & Sealed Invoice App', 'Full HTML/JS Source + Assets', '৳1,490 / $14', 'Single-file billing & invoice generator customizable with your own brand logo, seal, and signature PNGs.')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer" title="Quick Preview">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </button>
                             <a href="/store/" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors">Buy Tool</a>
                         </div>
                     </div>
@@ -1200,7 +1193,6 @@
                         <li><a href="/" class="hover:text-white">Home</a></li>
                         <li><a href="#services" class="hover:text-white">Agency Services</a></li>
                         <li><a href="/store/" class="hover:text-white">Digital Store</a></li>
-                        <li><a href="/terminal/AutomatedPOS.html" class="hover:text-white">Automated POS App</a></li>
                         <li><a href="/terminal/" class="text-brandEmerald hover:underline">Quant Terminal</a></li>
                     </ul>
                 </div>
@@ -1224,6 +1216,26 @@
             </div>
         </div>
     </footer>
+
+    <!-- Quick Product Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-[#0D1322] border border-white/15 shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-7 relative text-white">
+            <button type="button" onclick="closePreviewModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <span id="preview-badge" class="px-3 py-1 rounded-full bg-blue-500/20 text-brandCyan text-[11px] font-bold">Digital Asset</span>
+            <h3 id="preview-title" class="font-display text-xl font-extrabold text-white mt-3 mb-2">Product Title</h3>
+            <p id="preview-desc" class="text-xs text-slate-300 leading-relaxed mb-5">Product description.</p>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between mb-6">
+                <span class="text-xs font-medium text-slate-400">Instant Download Price</span>
+                <span id="preview-price" class="font-display text-lg font-extrabold text-brandCyan">৳490</span>
+            </div>
+            <a href="/store/" class="block w-full py-3.5 text-center rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs transition-all">
+                Proceed to Store Checkout →
+            </a>
+        </div>
+    </div>
+
     <!-- Agency Consultation & Direct Project Inquiry Modal (Connected to Supabase + WhatsApp) -->
     <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
         <div class="bg-white border border-slate-200 shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-8 relative text-slate-900 max-h-[92vh] overflow-y-auto">
@@ -1502,6 +1514,45 @@
             previewModal.classList.remove('hidden');
             previewModal.classList.add('flex');
         }
+        function closePreviewModal() {
+            previewModal.classList.add('hidden');
+            previewModal.classList.remove('flex');
+        }
+        if (previewModal) {
+            previewModal.addEventListener('click', (e) => { if (e.target === previewModal) closePreviewModal(); });
+        }
+
+        // Quote & Support Modal
+        const quoteModal = document.getElementById('quote-modal');
+        const serviceSelect = document.getElementById('service-select');
+        const quoteFeedback = document.getElementById('quote-feedback');
+
+        function openQuoteModal(serviceName) {
+            if (serviceName && serviceSelect) {
+                for (let i = 0; i < serviceSelect.options.length; i++) {
+                    if (serviceSelect.options[i].value === serviceName) {
+                        serviceSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (quoteFeedback) quoteFeedback.classList.add('hidden');
+            if (quoteModal) {
+                quoteModal.classList.remove('hidden');
+                quoteModal.classList.add('flex');
+            }
+        }
+
+        function closeQuoteModal() {
+            if (quoteModal) {
+                quoteModal.classList.add('hidden');
+                quoteModal.classList.remove('flex');
+            }
+        }
+        if (quoteModal) {
+            quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) closeQuoteModal(); });
+        }
+
         async function handleQuoteSubmit(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('quote-submit-btn');
