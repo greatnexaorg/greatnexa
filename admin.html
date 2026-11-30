@@ -188,9 +188,9 @@
                 <a href="/terminal/AutomatedPOS.html" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 font-extrabold transition">
                     🧾 Open POS App ↗
                 </a>
-                <button type="button" onclick="openTerminalAdminModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+                <a href="/terminal/admin.html" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-lg shadow-indigo-600/25 transition">
                     🛡️ Terminal Admin ↗
-                </button>
+                </a>
             </div>
         </div>
 
@@ -204,7 +204,7 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="seedStarterProducts()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/35 text-amber-300 text-xs font-bold cursor-pointer">
-                            ⚡ Seed Starter Catalog
+                            ⚡ Seed All 10 Catalog Items
                         </button>
                         <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer">
                             Reset Form
@@ -277,17 +277,20 @@
 
             <!-- Dynamic Products Table -->
             <div class="glass-panel rounded-2xl overflow-hidden">
-                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-2">
-                    <h3 class="font-display font-bold text-sm text-white">Active Catalog Items</h3>
-                    <span id="prod-table-hint" class="text-xs text-slate-400">Click Edit to update price or Remove to delete.</span>
+                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-white">Active Catalog Items (<span id="catalog-count-label">0</span>)</h3>
+                        <span id="prod-table-hint" class="text-xs text-slate-400">Adjust price directly or click Edit / Remove.</span>
+                    </div>
+                    <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="🔍 Filter catalog items..." class="w-full sm:w-64 bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl px-3.5 py-2 focus:outline-none focus:border-brandCyan">
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[740px] text-xs">
+                    <table class="w-full text-left border-collapse min-w-[780px] text-xs">
                         <thead class="bg-[#080D1A] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10">
                             <tr>
                                 <th class="py-3 px-4">Product</th>
                                 <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Price</th>
+                                <th class="py-3 px-4">Price &amp; Quick Adjust</th>
                                 <th class="py-3 px-4">Target</th>
                                 <th class="py-3 px-4 text-center">Actions</th>
                             </tr>
@@ -350,135 +353,32 @@
                     <h4 class="font-display font-bold text-white text-sm">Instant Payment Channels</h4>
                     <p class="text-slate-400">bKash / Nagad Personal: <strong class="text-emerald-400 font-mono click-copy" onclick="copyText('01870978004')">01870978004</strong></p>
                     <p class="text-slate-400">Binance Pay UID: <strong class="text-brandCyan font-mono click-copy" onclick="copyText('520327779')">520327779</strong></p>
+                    <p class="text-slate-400">BEP20: <strong class="text-slate-300 font-mono click-copy" onclick="copyText('0x833f26cb028d148588cc7165d991ff01c8d63c26')">0x833f26cb028d148588cc7165d991ff01c8d63c26</strong></p>
                 </div>
-                <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
+                <div class="glass-panel p-5 rounded-2xl flex items-center justify-between gap-3">
                     <div>
-                        <h4 class="font-display font-bold text-white text-sm">Automated POS &amp; Sealed Billing</h4>
-                        <p class="text-slate-400 mt-1">Generate invoices, track dues &amp; print receipts.</p>
+                        <h4 class="font-display font-bold text-white text-sm">POS &amp; Terminal Apps</h4>
+                        <p class="text-slate-400 mt-1">Open billing app or terminal admin directly.</p>
                     </div>
-                    <a href="/terminal/AutomatedPOS.html" class="px-4 py-2.5 rounded-xl bg-brandBlue hover:bg-blue-500 text-white font-bold shrink-0">Open POS ↗</a>
+                    <div class="flex flex-col gap-2 shrink-0">
+                        <a href="/terminal/AutomatedPOS.html" class="px-4 py-2 rounded-xl bg-brandBlue hover:bg-blue-500 text-white font-bold text-center">Open POS ↗</a>
+                        <a href="/terminal/admin.html" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-center">Terminal Admin ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews Moderation Desk -->
+            <div class="glass-panel rounded-2xl overflow-hidden">
+                <div class="p-4 border-b border-white/10 flex justify-between items-center">
+                    <h3 class="font-display font-bold text-sm text-white">⭐ Customer Reviews Moderation</h3>
+                    <button type="button" onclick="loadReviewsModeration()" class="text-xs text-brandCyan hover:underline cursor-pointer">Refresh Reviews</button>
+                </div>
+                <div id="admin-reviews-list" class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <p class="text-slate-400">Loading reviews...</p>
                 </div>
             </div>
         </section>
 
-    </div>
-
-    <!-- SEPARATE TERMINAL ADMIN MODAL (Opens Only When Clicking "Terminal Admin" Button) -->
-    <div id="terminalAdminModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-[70] p-4">
-        <div class="glass-panel w-full max-w-6xl rounded-3xl p-5 sm:p-7 border border-indigo-500/35 shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5 font-mono text-xs">
-            <button type="button" onclick="closeTerminalAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3 pr-8">
-                <div>
-                    <span class="text-[10px] uppercase tracking-widest text-indigo-400 font-bold">Separate Terminal Suite</span>
-                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">Terminal Admin Control</h2>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="switchTerminalSubTab('users', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer">👥 Users &amp; Tiers</button>
-                    <button type="button" onclick="switchTerminalSubTab('coupons_pricing', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🎟️ Coupons &amp; Pricing</button>
-                    <button type="button" onclick="switchTerminalSubTab('referrals', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🤝 Referrals</button>
-                    <button type="button" onclick="switchTerminalSubTab('tickets_broadcast', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🎫 Tickets &amp; Broadcast</button>
-                </div>
-            </div>
-
-            <!-- Sub-Panel A: Users & Tiers -->
-            <div id="term-panel-users" class="term-panel space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5">
-                    <input type="email" id="targetUserEmail" placeholder="User email address..." class="sm:col-span-2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
-                    <select id="targetUserTier" onchange="syncDaysWithTier(this.value)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
-                        <option value="free">Free Tier (0 Days)</option>
-                        <option value="pro">Pro Tier (30 Days)</option>
-                        <option value="vip">VIP Tier (730 Days)</option>
-                    </select>
-                    <input type="number" id="targetUserDays" value="30" placeholder="Days" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
-                    <select id="targetUserRole" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
-                        <option value="user">User</option>
-                        <option value="support_agent">Support Agent</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                    <button type="button" onclick="handleManualUserUpgrade()" class="bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl py-2.5 cursor-pointer">Save Tier</button>
-                </div>
-
-                <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-2xl border border-white/10">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
-                        <thead class="bg-[#080D1A] text-[10px] text-slate-400 uppercase border-b border-white/10">
-                            <tr>
-                                <th class="p-3">Email</th>
-                                <th class="p-3">Tier</th>
-                                <th class="p-3">Refs</th>
-                                <th class="p-3">Status</th>
-                                <th class="p-3 text-right">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Sub-Panel B: Coupons & Pricing -->
-            <div id="term-panel-coupons_pricing" class="term-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <form onsubmit="handleSavePricing(event)" class="p-4 rounded-2xl bg-[#080D1A] border border-amber-500/25 space-y-3">
-                    <h4 class="font-bold text-amber-300 uppercase">🏷️ Terminal Subscription Pricing</h4>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">Pro Plan ($)</label>
-                            <input type="number" id="priceProCurrent" step="0.5" value="5" class="w-full bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
-                        </div>
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">Pro Plan (BDT)</label>
-                            <input type="number" id="priceProBDT" value="600" class="w-full bg-[#0D1322] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
-                        </div>
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">VIP Plan ($)</label>
-                            <input type="number" id="priceVipCurrent" step="1" value="49" class="w-full bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
-                        </div>
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">VIP Plan (BDT)</label>
-                            <input type="number" id="priceVipBDT" value="5900" class="w-full bg-[#0D1322] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full py-2.5 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Save Pricing Live</button>
-                </form>
-
-                <div class="p-4 rounded-2xl bg-[#080D1A] border border-white/10 space-y-3">
-                    <h4 class="font-bold text-brandCyan uppercase">🎟️ Discount Coupons</h4>
-                    <form onsubmit="handleCreateCoupon(event)" class="flex gap-2">
-                        <input type="text" id="couponCode" required placeholder="CODE20" class="w-1/2 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2 uppercase">
-                        <input type="number" id="couponDiscount" required min="1" max="100" placeholder="% Off" class="w-1/4 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
-                        <button type="submit" class="w-1/4 bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl px-2 py-2 cursor-pointer">+ Add</button>
-                    </form>
-                    <div id="activeCouponsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
-                </div>
-            </div>
-
-            <!-- Sub-Panel C: Referrals & Leaderboard -->
-            <div id="term-panel-referrals" class="term-panel hidden space-y-3">
-                <h4 class="font-bold text-amber-300 uppercase">🏆 Top Terminal Referrers</h4>
-                <div id="admin-referral-leaderboard" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto"></div>
-            </div>
-
-            <!-- Sub-Panel D: Tickets & Broadcast -->
-            <div id="term-panel-tickets_broadcast" class="term-panel hidden space-y-4">
-                <div class="p-4 rounded-2xl bg-[#080D1A] border border-blue-500/25 space-y-2.5">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-blue-400 uppercase">📢 Global Broadcast Banner</span>
-                        <button type="button" onclick="clearBroadcast()" class="text-rose-400 hover:underline cursor-pointer">Disable Banner</button>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="broadcastMsg" placeholder="Type live banner announcement..." class="flex-1 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3.5 py-2">
-                        <button type="button" onclick="publishBroadcast()" class="px-4 py-2 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Publish</button>
-                    </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-[#080D1A] border border-white/10 space-y-3">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white uppercase">🎫 Support Helpdesk Tickets</span>
-                        <button type="button" onclick="clearResolvedTickets()" class="px-3 py-1 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold cursor-pointer">Clear Resolved</button>
-                    </div>
-                    <div id="supportTicketsList" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Multi-Channel Delivery Modal -->
@@ -704,8 +604,132 @@
                 loadOrders(),
                 loadUsersAndReferrals(),
                 loadCouponsAndPricing(),
-                loadTickets()
+                loadTickets(),
+                loadReviewsModeration()
             ]);
+        }
+
+        // 1. DYNAMIC PRODUCTS & QUICK PRICE CONTROLS
+        async function loadProducts() {
+            const tbody = document.getElementById('admin-products-tbody');
+            const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-300">Create table <code>products</code> in Supabase to store dynamic items. (${error.message})</td></tr>`;
+                return;
+            }
+            allProducts = data || [];
+            document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
+            const countLabel = document.getElementById('catalog-count-label');
+            if (countLabel) countLabel.textContent = String(allProducts.length);
+
+            renderProductsTable();
+        }
+
+        function renderProductsTable() {
+            const tbody = document.getElementById('admin-products-tbody');
+            if (!tbody) return;
+            const q = (document.getElementById('catalogSearchInput')?.value || '').toLowerCase().trim();
+            const items = allProducts.filter(p => !q || `${p.title} ${p.category} ${p.price}`.toLowerCase().includes(q));
+
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No dynamic products yet. Click "Seed All 10 Catalog Items" or add one above.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items.map(p => {
+                const realIdx = allProducts.findIndex(x => String(x.id) === String(p.id));
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-white">${p.title}</div>
+                            <div class="text-[11px] text-slate-400">${p.subtitle || ''}</div>
+                        </td>
+                        <td class="py-3 px-4 font-mono text-brandCyan uppercase">${p.category || 'general'}</td>
+                        <td class="py-3 px-4 font-mono">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="adjustProductPrice(${p.id}, -50)" class="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white font-bold cursor-pointer" title="Decrease price by ৳50">-৳50</button>
+                                <input type="text" id="quick-price-${p.id}" value="${p.price || ''}" class="w-28 px-2.5 py-1 rounded-lg bg-[#080D1A] border border-white/15 text-emerald-300 font-bold text-xs focus:outline-none focus:border-brandCyan">
+                                <button type="button" onclick="saveQuickPrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold cursor-pointer">Apply</button>
+                                <button type="button" onclick="adjustProductPrice(${p.id}, 50)" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-white font-bold cursor-pointer" title="Increase price by ৳50">+৳50</button>
+                            </div>
+                            ${p.old_price ? `<span class="text-[10px] text-slate-500 line-through block mt-0.5">Old: ${p.old_price}</span>` : ''}
+                        </td>
+                        <td class="py-3 px-4 font-mono uppercase text-slate-300">${p.page_target || 'both'}</td>
+                        <td class="py-3 px-4 text-center space-x-1.5">
+                            <button type="button" onclick="editProduct(${realIdx})" class="px-3 py-1.5 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Edit</button>
+                            <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold cursor-pointer">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function saveQuickPrice(id) {
+            const input = document.getElementById(`quick-price-${id}`);
+            if (!input) return;
+            const newPrice = input.value.trim();
+            if (!newPrice) return;
+            const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', id);
+            if (error) {
+                showAdminToast('Error', error.message, '⚠️');
+            } else {
+                showAdminToast('Price Updated', `New price: ${newPrice}`, '💰');
+                loadProducts();
+            }
+        }
+
+        async function adjustProductPrice(id, deltaBdt) {
+            const prod = allProducts.find(p => String(p.id) === String(id));
+            if (!prod) return;
+            const raw = String(prod.price || '');
+            const match = raw.match(/([0-9,]+(?:\.[0-9]+)?)/);
+            if (!match) {
+                showAdminToast('Info', 'Edit numeric price directly in the input box.', 'ℹ️');
+                return;
+            }
+            const currentNum = parseFloat(match[1].replace(/,/g, '')) || 0;
+            const updatedNum = Math.max(0, currentNum + deltaBdt);
+            const hasComma = match[1].includes(',');
+            const formattedNum = hasComma ? updatedNum.toLocaleString('en-US') : String(updatedNum);
+            const updatedPriceStr = raw.replace(match[1], formattedNum);
+
+            const { error } = await _supabase.from('products').update({ price: updatedPriceStr }).eq('id', id);
+            if (!error) {
+                showAdminToast('Price Adjusted', `${prod.title}: ${updatedPriceStr}`, '💰');
+                loadProducts();
+            }
+        }
+
+        async function loadReviewsModeration() {
+            const box = document.getElementById('admin-reviews-list');
+            if (!box) return;
+            const { data } = await _supabase.from('reviews').select('*').order('created_at', { ascending: false }).limit(15);
+            const reviews = data || [];
+            if (!reviews.length) {
+                box.innerHTML = '<p class="text-slate-400">No user reviews found yet.</p>';
+                return;
+            }
+            box.innerHTML = reviews.map(r => `
+                <div class="p-3.5 rounded-xl bg-[#080D1A] border border-white/10 flex flex-col justify-between space-y-2">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white">${r.name}</span>
+                            <span class="text-amber-400 font-mono">${'★'.repeat(r.rating || 5)}</span>
+                        </div>
+                        <p class="text-slate-300 mt-1.5 leading-relaxed">"${r.comment}"</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5 text-[11px] text-slate-400">
+                        <span>${r.city || 'BD'}</span>
+                        <button type="button" onclick="deleteReviewItem('${r.id}')" class="text-rose-400 hover:text-white font-bold cursor-pointer">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteReviewItem(id) {
+            await _supabase.from('reviews').delete().eq('id', id);
+            loadReviewsModeration();
+            showAdminToast('Deleted', 'Review removed.', '🗑️');
         }
 
         // 1. DYNAMIC PRODUCTS & PRICES
@@ -806,13 +830,19 @@
         async function seedStarterProducts() {
             const starter = [
                 { title: 'Gemini Advanced Pro 18 Month', category: 'subscriptions', page_target: 'store', price: '৳250', old_price: '৳650', badge: 'BEST SELLER', subtitle: 'AI Subscriptions', description: 'Premium access to Gemini AI models with replacement guarantee.', image_url: 'Google-Gemini-Logo.webp', action_label: 'Order Now' },
+                { title: 'ChatGPT Plus Pro (1 Month)', category: 'subscriptions', page_target: 'store', price: '৳490', old_price: '৳950', badge: 'AVAILABLE', subtitle: 'AI Subscriptions', description: 'Unlock GPT-4o, reasoning models & image tools with support.', image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80', action_label: 'Order Now' },
                 { title: 'WhatsApp & FB AI Auto-Order Bot', category: 'n8n', page_target: 'both', price: '৳1,290', old_price: '৳2,500', badge: 'TOP N8N FLOW', subtitle: 'n8n JSON + Gemini AI', description: 'Replies to queries 24/7 and logs confirmed orders into Google Sheets.', image_url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+                { title: 'Telegram OCR Invoice & Bill Tracker', category: 'n8n', page_target: 'both', price: '৳990', old_price: '৳1,800', badge: 'VISION OCR', subtitle: 'Telegram + Gemini Vision', description: 'Snap any receipt or bKash slip in Telegram—AI logs into Sheets.', image_url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+                { title: 'AI Blog & Social Auto-Publisher', category: 'n8n', page_target: 'both', price: '৳890', old_price: '৳1,600', badge: 'N8N ENGINE', subtitle: 'SEO + Social Scheduler', description: 'Writes SEO blog posts and schedules captions across Facebook & LinkedIn.', image_url: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
                 { title: 'Industrial CAD & Vector Mastery PDF', category: 'pdf', page_target: 'both', price: '৳490', old_price: '৳990', badge: 'PDF BOOK', subtitle: '120+ Pages Illustrated PDF', description: 'Illustrated manual for packaging dielines, vector workflows & CNC prep.', image_url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+                { title: 'AI Mastery & Prompt Engineering Vault', category: 'pdf', page_target: 'both', price: '৳390', old_price: '৳850', badge: '250+ PROMPTS', subtitle: 'PDF Playbook', description: 'Production system prompts for Gemini & ChatGPT to build agents.', image_url: 'ai_mastery.webp', action_label: 'Buy PDF' },
+                { title: 'Quant Momentum & ATR Risk Handbook', category: 'pdf', page_target: 'both', price: '৳590', old_price: '৳1,200', badge: 'QUANT PDF', subtitle: 'ATR Risk & Position Rules', description: 'Mathematical ATR volatility stop-loss formulas and risk rules.', image_url: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+                { title: 'Automated Billing & Sealed Invoice App', category: 'tools', page_target: 'both', price: '৳1,490', old_price: '৳3,000', badge: 'WEB APP CODE', subtitle: 'Full HTML/JS + Seal Stamp', description: 'Browser-based billing generator with company seal, stamp & PDF export.', image_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Tool' },
                 { title: 'Illustrator Packaging & Dieline Scripts', category: 'tools', page_target: 'both', price: '৳790', old_price: '৳1,500', badge: 'JSX SCRIPT', subtitle: '1-Click Dielines', description: 'Automate box dielines and print marks in Adobe Illustrator.', image_url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Script' }
             ];
             const { error } = await _supabase.from('products').insert(starter);
             if (!error) {
-                showAdminToast('Catalog Seeded', 'Starter products added to Supabase.', '⚡');
+                showAdminToast('Catalog Seeded', 'All 10 catalog items added to Supabase.', '⚡');
                 loadProducts();
             }
         }
