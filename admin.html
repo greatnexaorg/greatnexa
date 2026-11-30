@@ -165,31 +165,31 @@
                 <span id="statDynamicProducts" class="text-2xl font-extrabold text-emerald-300 mt-1 block">0</span>
             </div>
             <div class="glass-panel p-4 rounded-2xl border-sky-500/25">
-                <span class="text-brandCyan text-[10px] block">REGISTERED USERS</span>
-                <span id="statTotalUsers" class="text-2xl font-extrabold text-brandCyan mt-1 block">0</span>
+        <!-- Primary Navigation Tabs (Home & Store Core + Separate Terminal Admin Button + POS Button) -->
+        <div class="glass-panel p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2.5 rounded-xl bg-brandEmerald text-slate-950 font-extrabold cursor-pointer">
+                    🛍️ Dynamic Products &amp; Prices
+                </button>
+                <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                    📦 Store &amp; Agency Orders (<span id="badgeOrderCount">0</span>)
+                </button>
+                <button type="button" onclick="switchPrimaryTab('delivery_desk', this)" id="ptab-delivery_desk" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
+                    ⚡ Quick Delivery &amp; Analytics
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="/terminal/AutomatedPOS.html" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 font-extrabold transition">
+                    🧾 Open POS App ↗
+                </a>
+                <button type="button" onclick="openTerminalAdminModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+                    🛡️ Terminal Admin ↗
+                </button>
             </div>
         </div>
 
-        <!-- Primary Navigation Tabs -->
-        <div class="glass-panel p-2 rounded-2xl flex flex-wrap items-center gap-2 text-xs font-bold">
-            <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2.5 rounded-xl bg-brandEmerald text-slate-950 font-extrabold cursor-pointer">
-                🛍️ Dynamic Products &amp; Prices
-            </button>
-            <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                📦 Orders &amp; Inquiries (<span id="badgeOrderCount">0</span>)
-            </button>
-            <button type="button" onclick="switchPrimaryTab('users_tiers', this)" id="ptab-users_tiers" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                👥 Users, Tiers &amp; Referrals
-            </button>
-            <button type="button" onclick="switchPrimaryTab('pricing_coupons', this)" id="ptab-pricing_coupons" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                🏷️ Plan Pricing, Coupons &amp; Broadcast
-            </button>
-            <button type="button" onclick="switchPrimaryTab('tickets', this)" id="ptab-tickets" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                🎫 Support Tickets (<span id="badgeTicketCount">0</span>)
-            </button>
-        </div>
-
-        <!-- TAB 1: DYNAMIC PRODUCTS & PRICE MANAGER -->
+        <!-- TAB 1: DYNAMIC PRODUCTS & PRICE MANAGER (Home & Store) -->
         <section id="panel-products" class="space-y-6">
             <form id="product-form" onsubmit="saveProductItem(event)" class="glass-panel p-5 sm:p-6 rounded-2xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -295,19 +295,8 @@
             </div>
         </section>
 
-        <!-- TAB 2: ORDERS & AGENCY INQUIRIES -->
+        <!-- TAB 2: STORE & AGENCY ORDERS -->
         <section id="panel-orders" class="hidden space-y-6">
-            <!-- Revenue Chart -->
-            <div class="glass-panel p-5 rounded-2xl">
-                <div class="flex justify-between items-center mb-2">
-                    <h3 class="font-mono text-xs font-bold text-slate-300 uppercase">📊 Approved Orders Trend</h3>
-                    <span class="text-[10px] font-mono text-emerald-400">Realtime Updates</span>
-                </div>
-                <div class="h-52 w-full">
-                    <canvas id="salesRevenueChart"></canvas>
-                </div>
-            </div>
-
             <!-- Orders Filter & Search -->
             <div class="glass-panel rounded-2xl overflow-hidden">
                 <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
@@ -315,7 +304,7 @@
                         <button type="button" onclick="setOrderFilter('all', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-brandBlue text-white cursor-pointer">All</button>
                         <button type="button" onclick="setOrderFilter('pending', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Pending</button>
                         <button type="button" onclick="setOrderFilter('approved', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Approved</button>
-                        <button type="button" onclick="setOrderFilter('agency', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Agency</button>
+                        <button type="button" onclick="setOrderFilter('agency', this)" class="order-filter-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Agency Inquiries</button>
                     </div>
                     <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="🔍 Search email, phone, TrxID, item..." class="w-full sm:w-72 bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl px-3.5 py-2 focus:outline-none focus:border-brandCyan">
                 </div>
@@ -339,10 +328,56 @@
             </div>
         </section>
 
-        <!-- TAB 3: USERS, TIERS & REFERRALS -->
-        <section id="panel-users_tiers" class="hidden space-y-6 font-mono text-xs">
-            <div class="glass-panel p-5 rounded-2xl space-y-3">
-                <h3 class="font-bold text-brandCyan uppercase">⚙️ Manual User Tier &amp; Validity Upgrade</h3>
+        <!-- TAB 3: QUICK DELIVERY & SALES ANALYTICS (Home & Store) -->
+        <section id="panel-delivery_desk" class="hidden space-y-6">
+            <div class="glass-panel p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-mono text-xs font-bold text-slate-300 uppercase">📊 Store &amp; Agency Order Trend</h3>
+                    <span class="text-[10px] font-mono text-emerald-400">Realtime Updates</span>
+                </div>
+                <div class="h-60 w-full">
+                    <canvas id="salesRevenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="glass-panel p-5 rounded-2xl space-y-2">
+                    <h4 class="font-display font-bold text-white text-sm">Instant Payment Channels</h4>
+                    <p class="text-slate-400">bKash / Nagad Personal: <strong class="text-emerald-400 font-mono click-copy" onclick="copyText('01870978004')">01870978004</strong></p>
+                    <p class="text-slate-400">Binance Pay UID: <strong class="text-brandCyan font-mono click-copy" onclick="copyText('520327779')">520327779</strong></p>
+                </div>
+                <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <h4 class="font-display font-bold text-white text-sm">Automated POS &amp; Sealed Billing</h4>
+                        <p class="text-slate-400 mt-1">Generate invoices, track dues &amp; print receipts.</p>
+                    </div>
+                    <a href="/terminal/AutomatedPOS.html" class="px-4 py-2.5 rounded-xl bg-brandBlue hover:bg-blue-500 text-white font-bold shrink-0">Open POS ↗</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SEPARATE TERMINAL ADMIN MODAL (Opens Only When Clicking "Terminal Admin" Button) -->
+    <div id="terminalAdminModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-[70] p-4">
+        <div class="glass-panel w-full max-w-6xl rounded-3xl p-5 sm:p-7 border border-indigo-500/35 shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-5 font-mono text-xs">
+            <button type="button" onclick="closeTerminalAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3 pr-8">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-indigo-400 font-bold">Separate Terminal Suite</span>
+                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">Terminal Admin Control</h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="switchTerminalSubTab('users', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer">👥 Users &amp; Tiers</button>
+                    <button type="button" onclick="switchTerminalSubTab('coupons_pricing', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🎟️ Coupons &amp; Pricing</button>
+                    <button type="button" onclick="switchTerminalSubTab('referrals', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🤝 Referrals</button>
+                    <button type="button" onclick="switchTerminalSubTab('tickets_broadcast', this)" class="term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer">🎫 Tickets &amp; Broadcast</button>
+                </div>
+            </div>
+
+            <!-- Sub-Panel A: Users & Tiers -->
+            <div id="term-panel-users" class="term-panel space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5">
                     <input type="email" id="targetUserEmail" placeholder="User email address..." class="sm:col-span-2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
                     <select id="targetUserTier" onchange="syncDaysWithTier(this.value)" class="bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2.5">
@@ -358,95 +393,87 @@
                     </select>
                     <button type="button" onclick="handleManualUserUpgrade()" class="bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl py-2.5 cursor-pointer">Save Tier</button>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-8 glass-panel rounded-2xl overflow-hidden">
-                    <div class="p-4 border-b border-white/10 font-bold text-white">Registered Users Directory</div>
-                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
-                        <table class="w-full text-left border-collapse min-w-[600px]">
-                            <thead class="bg-[#080D1A] text-[10px] text-slate-400 uppercase border-b border-white/10">
-                                <tr>
-                                    <th class="p-3">Email</th>
-                                    <th class="p-3">Tier</th>
-                                    <th class="p-3">Refs</th>
-                                    <th class="p-3">Status</th>
-                                    <th class="p-3 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-4 glass-panel p-5 rounded-2xl space-y-3">
-                    <h4 class="font-bold text-amber-300 uppercase">🏆 Top Referrers</h4>
-                    <div id="admin-referral-leaderboard" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-2xl border border-white/10">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead class="bg-[#080D1A] text-[10px] text-slate-400 uppercase border-b border-white/10">
+                            <tr>
+                                <th class="p-3">Email</th>
+                                <th class="p-3">Tier</th>
+                                <th class="p-3">Refs</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
                 </div>
             </div>
-        </section>
 
-        <!-- TAB 4: PRICING, COUPONS & BROADCAST -->
-        <section id="panel-pricing_coupons" class="hidden space-y-6 font-mono text-xs">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Plan Pricing -->
-                <form onsubmit="handleSavePricing(event)" class="glass-panel p-5 rounded-2xl space-y-3">
-                    <h3 class="font-bold text-amber-300 uppercase">🏷️ Terminal Subscription Pricing</h3>
+            <!-- Sub-Panel B: Coupons & Pricing -->
+            <div id="term-panel-coupons_pricing" class="term-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <form onsubmit="handleSavePricing(event)" class="p-4 rounded-2xl bg-[#080D1A] border border-amber-500/25 space-y-3">
+                    <h4 class="font-bold text-amber-300 uppercase">🏷️ Terminal Subscription Pricing</h4>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Pro Plan ($)</label>
-                            <input type="number" id="priceProCurrent" step="0.5" value="5" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                            <input type="number" id="priceProCurrent" step="0.5" value="5" class="w-full bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">Pro Plan (BDT)</label>
-                            <input type="number" id="priceProBDT" value="600" class="w-full bg-[#080D1A] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
+                            <input type="number" id="priceProBDT" value="600" class="w-full bg-[#0D1322] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">VIP Plan ($)</label>
-                            <input type="number" id="priceVipCurrent" step="1" value="49" class="w-full bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                            <input type="number" id="priceVipCurrent" step="1" value="49" class="w-full bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-400 block mb-1">VIP Plan (BDT)</label>
-                            <input type="number" id="priceVipBDT" value="5900" class="w-full bg-[#080D1A] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
+                            <input type="number" id="priceVipBDT" value="5900" class="w-full bg-[#0D1322] border border-white/15 text-emerald-300 rounded-xl px-3 py-2">
                         </div>
                     </div>
                     <button type="submit" class="w-full py-2.5 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Save Pricing Live</button>
                 </form>
 
-                <!-- Coupons -->
-                <div class="glass-panel p-5 rounded-2xl space-y-3">
-                    <h3 class="font-bold text-brandCyan uppercase">🎟️ Discount Coupons</h3>
+                <div class="p-4 rounded-2xl bg-[#080D1A] border border-white/10 space-y-3">
+                    <h4 class="font-bold text-brandCyan uppercase">🎟️ Discount Coupons</h4>
                     <form onsubmit="handleCreateCoupon(event)" class="flex gap-2">
-                        <input type="text" id="couponCode" required placeholder="CODE20" class="w-1/2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2 uppercase">
-                        <input type="number" id="couponDiscount" required min="1" max="100" placeholder="% Off" class="w-1/4 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2">
+                        <input type="text" id="couponCode" required placeholder="CODE20" class="w-1/2 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2 uppercase">
+                        <input type="number" id="couponDiscount" required min="1" max="100" placeholder="% Off" class="w-1/4 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3 py-2">
                         <button type="submit" class="w-1/4 bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl px-2 py-2 cursor-pointer">+ Add</button>
                     </form>
                     <div id="activeCouponsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
                 </div>
             </div>
 
-            <!-- Global Broadcast -->
-            <div class="glass-panel p-5 rounded-2xl space-y-3">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-white uppercase">📢 Global Announcement Banner</h3>
-                    <button type="button" onclick="clearBroadcast()" class="text-rose-400 hover:underline cursor-pointer">Disable Banner</button>
+            <!-- Sub-Panel C: Referrals & Leaderboard -->
+            <div id="term-panel-referrals" class="term-panel hidden space-y-3">
+                <h4 class="font-bold text-amber-300 uppercase">🏆 Top Terminal Referrers</h4>
+                <div id="admin-referral-leaderboard" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto"></div>
+            </div>
+
+            <!-- Sub-Panel D: Tickets & Broadcast -->
+            <div id="term-panel-tickets_broadcast" class="term-panel hidden space-y-4">
+                <div class="p-4 rounded-2xl bg-[#080D1A] border border-blue-500/25 space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-blue-400 uppercase">📢 Global Broadcast Banner</span>
+                        <button type="button" onclick="clearBroadcast()" class="text-rose-400 hover:underline cursor-pointer">Disable Banner</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="broadcastMsg" placeholder="Type live banner announcement..." class="flex-1 bg-[#0D1322] border border-white/15 text-white rounded-xl px-3.5 py-2">
+                        <button type="button" onclick="publishBroadcast()" class="px-4 py-2 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Publish</button>
+                    </div>
                 </div>
-                <div class="flex gap-2">
-                    <input type="text" id="broadcastMsg" placeholder="Type live banner announcement..." class="flex-1 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3.5 py-2.5">
-                    <button type="button" onclick="publishBroadcast()" class="px-5 py-2.5 bg-brandBlue hover:bg-blue-500 text-white font-bold rounded-xl cursor-pointer">Publish</button>
+
+                <div class="p-4 rounded-2xl bg-[#080D1A] border border-white/10 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white uppercase">🎫 Support Helpdesk Tickets</span>
+                        <button type="button" onclick="clearResolvedTickets()" class="px-3 py-1 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold cursor-pointer">Clear Resolved</button>
+                    </div>
+                    <div id="supportTicketsList" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
                 </div>
             </div>
-        </section>
-
-        <!-- TAB 5: SUPPORT TICKETS -->
-        <section id="panel-tickets" class="hidden glass-panel p-5 rounded-2xl space-y-4 font-mono text-xs">
-            <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                <h3 class="font-bold text-white uppercase">🎫 Support Helpdesk Tickets</h3>
-                <button type="button" onclick="clearResolvedTickets()" class="px-3 py-1.5 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold cursor-pointer">Clear Resolved</button>
-            </div>
-            <div id="supportTicketsList" class="space-y-3 max-h-96 overflow-y-auto"></div>
-        </section>
-
+        </div>
     </div>
 
     <!-- Multi-Channel Delivery Modal -->
@@ -640,6 +667,32 @@
             document.getElementById('panel-' + tabKey).classList.remove('hidden');
         }
 
+        function openTerminalAdminModal() {
+            const modal = document.getElementById('terminalAdminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            loadUsersAndReferrals();
+            loadCouponsAndPricing();
+            loadTickets();
+        }
+
+        function closeTerminalAdminModal() {
+            const modal = document.getElementById('terminalAdminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchTerminalSubTab(subKey, btnEl) {
+            document.querySelectorAll('.term-sub-btn').forEach(b => {
+                b.className = 'term-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 font-bold cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'term-sub-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer';
+            }
+            document.querySelectorAll('.term-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('term-panel-' + subKey).classList.remove('hidden');
+        }
+
         async function loadAllAdminData() {
             await Promise.all([
                 loadProducts(),
@@ -764,7 +817,8 @@
             const { data } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
             allOrders = data || [];
             document.getElementById('statTotalOrders').textContent = String(allOrders.length);
-            document.getElementById('badgeOrderCount').textContent = String(allOrders.length);
+            const badgeCountEl = document.getElementById('badgeOrderCount');
+            if (badgeCountEl) badgeCountEl.textContent = String(allOrders.length);
             const pendingCount = allOrders.filter(o => o.status !== 'approved' && o.status !== 'rejected').length;
             document.getElementById('statPendingOrders').textContent = String(pendingCount);
 
@@ -1024,7 +1078,6 @@
             const { data } = await _supabase.from('support_tickets').select('*').order('created_at', { ascending: false }).limit(30);
             const list = document.getElementById('supportTicketsList');
             const tickets = data || [];
-            document.getElementById('badgeTicketCount').textContent = String(tickets.length);
 
             list.innerHTML = tickets.length ? tickets.map(t => `
                 <div class="p-3.5 rounded-xl bg-[#080D1A] border border-white/10 space-y-2">
