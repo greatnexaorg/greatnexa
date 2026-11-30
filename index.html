@@ -99,7 +99,6 @@
                     colors: {
                         obsidian: '#060911',
                         surfaceDark: '#0D1322',
-                        surfaceElevated: '#131C31',
                         brandBlue: '#2563EB',
                         brandBlueHover: '#1D4ED8',
                         brandCyan: '#38BDF8',
@@ -117,19 +116,30 @@
             color: #F8FAFC;
             overflow-x: hidden;
         }
-
-        /* Sleek Architectural Carbon-Obsidian Hero Backdrop with Subtle Grid & Cyan Spotlight */
         .studio-hero-bg {
             background-color: #060911;
             background-image:
-                radial-gradient(circle at 75% 42%, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.08) 35%, transparent 62%),
-                radial-gradient(ellipse 55% 40% at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+                radial-gradient(circle at 74% 38%, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.08) 38%, transparent 65%),
+                radial-gradient(ellipse 55% 40% at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
                 linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
         }
-
-        /* Sleek Obsidian Surface Cards */
+        .pedestal-stage {
+            background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(56, 189, 248, 0.25) 0%, rgba(37, 99, 235, 0.08) 60%, transparent 100%);
+            box-shadow: 0 0 36px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(125, 211, 252, 0.45);
+        }
+        .trust-pillar {
+            background: linear-gradient(180deg, rgba(16, 23, 41, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        .trust-pillar:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
         .neo-card {
             background: linear-gradient(180deg, #101729 0%, #0B101D 100%);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -141,44 +151,20 @@
             border-color: rgba(56, 189, 248, 0.45);
             box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.28);
         }
-
-        /* Elevated Sleek Trust Pillar Cards */
-        .trust-pillar {
-            background: linear-gradient(180deg, rgba(16, 23, 41, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .trust-pillar:hover {
-            transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.2);
-        }
-
-        /* Category Tile Hover */
         .cat-tile {
-            background: #0E1526;
+            background: #0F1627;
             border: 1px solid rgba(255, 255, 255, 0.07);
             transition: all 0.3s ease;
         }
         .cat-tile:hover {
-            transform: translateY(-4px);
             background: #141E36;
             border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-4px);
         }
-
-        /* Pedestal Glow Under 3D Stage */
-        .pedestal-stage {
-            background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, rgba(37, 99, 235, 0.12) 55%, transparent 78%);
-            box-shadow: 0 8px 36px rgba(14, 165, 233, 0.25), inset 0 1px 1px rgba(186, 230, 253, 0.45);
-        }
-
-        /* Scroll Reveal */
         .reveal-up {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-up.is-visible {
             opacity: 1;
@@ -188,7 +174,7 @@
 </head>
 <body class="antialiased selection:bg-brandBlue selection:text-white">
 
-    <!-- Minimal Sleek Top Bar -->
+    <!-- Top Studio Status Bar -->
     <div class="bg-[#04070D] text-slate-400 text-[11px] py-2 px-4 border-b border-white/[0.06]">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <div class="flex items-center gap-2 font-medium">
@@ -196,11 +182,11 @@
                 <span>GreatNexa Digital Engineering Studio &amp; Instant Asset Store • 1-Click Delivery</span>
             </div>
             <div class="flex items-center gap-3 font-semibold">
-                <span class="text-slate-300">bKash • Nagad (01870978004) • Binance USDT</span>
+                <span class="text-slate-300">bKash / Nagad: <strong class="text-brandEmerald font-mono">01870978004</strong> • USDT</span>
                 <span class="text-white/15">|</span>
-                <button type="button" onclick="toggleCustomerTracker()" class="text-brandCyan hover:text-white transition-colors">Track Order</button>
+                <button type="button" onclick="toggleCustomerTracker()" class="text-brandCyan hover:text-white transition-colors cursor-pointer">Track Order</button>
                 <span class="text-white/15">|</span>
-                <button type="button" onclick="openQuoteModal('General Support & Inquiry')" class="hover:text-white transition-colors">Support Desk</button>
+                <button type="button" onclick="openQuoteModal('General Support & Inquiry')" class="hover:text-white transition-colors cursor-pointer">Support Desk</button>
                 <span class="text-white/15">|</span>
                 <a href="/terminal/" class="text-brandEmerald hover:underline font-bold">Quant Terminal ↗</a>
             </div>
@@ -210,9 +196,10 @@
     <!-- Ultra-Clean Obsidian Glass Navigation Header -->
     <header class="sticky top-0 z-40 bg-[#060911]/85 backdrop-blur-xl border-b border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Brand Identity with Official Logo -->
+            <!-- Brand Identity with Official Logo & Safe Fallback -->
             <a href="/" class="flex items-center gap-3 group">
-                <img src="/favicon.png" onerror="this.src='/store/iconpng.webp'" alt="GreatNexa Official Logo" class="w-10 h-10 rounded-xl object-cover border border-sky-400/40 shadow-lg shadow-sky-500/15 group-hover:scale-105 transition-transform">
+                <img src="/favicon.png" onerror="this.onerror=null; this.src='/store/iconpng.webp'; this.classList.add('hidden'); document.getElementById('logo-svg-fallback').classList.remove('hidden');" alt="GreatNexa Official Logo" class="w-10 h-10 rounded-xl object-cover border border-sky-400/40 shadow-lg shadow-sky-500/15 group-hover:scale-105 transition-transform">
+                <div id="logo-svg-fallback" class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-brandBlue to-brandCyan text-slate-950 flex items-center justify-center font-display font-extrabold text-base shadow-lg shadow-sky-500/20">GN</div>
                 <div>
                     <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">Great<span class="text-brandCyan">Nexa</span></span>
                     <span class="text-[10px] font-mono font-semibold text-slate-400 tracking-[0.2em] uppercase mt-1 block">Studio &amp; Store</span>
@@ -1271,56 +1258,239 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
-                        <input type="text" id="client-name" required placeholder="Shakil Hossain" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+                        <input type="text" id="client-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">City / District</label>
-                        <input type="text" id="client-city" placeholder="Dhaka, Kushtia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">City / Location</label>
+                        <input type="text" id="client-city" placeholder="e.g. Dhaka, Kushtia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Phone</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Phone *</label>
                         <input type="text" id="client-contact" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-                        <input type="email" id="client-email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
+                        <input type="email" id="client-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Project Brief</label>
-                    <textarea id="client-brief" rows="3" required placeholder="Briefly describe what you need..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Project Requirements *</label>
+                    <textarea id="client-brief" rows="3" required placeholder="Briefly describe your website, n8n workflow, or script requirements..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-brandBlue"></textarea>
                 </div>
 
-                <div id="quote-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-2"></div>
+                <div id="quote-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800"></div>
 
-                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-sm shadow-md transition-all">
+                <button type="submit" id="quote-submit-btn" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/20 transition-all cursor-pointer">
                     Submit Project Inquiry →
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Live Order Tracker Modal (Connected to Supabase) -->
-    <div id="customer-tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <!-- Customer Order Tracker Modal -->
+    <div id="customer-tracker-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-[#0D1322] border border-white/15 p-6 sm:p-8 rounded-2xl max-w-2xl w-full relative shadow-2xl max-h-[85vh] overflow-y-auto text-white">
-            <button onclick="toggleCustomerTracker()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brandCyan">Live Verification Portal</span>
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-1 mb-1">Track &amp; Get Your Order</h3>
-            <p class="text-slate-400 text-xs sm:text-sm mb-5">Enter your phone or WhatsApp number to check status &amp; access delivered products.</p>
+            <button type="button" onclick="toggleCustomerTracker()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold mb-1">Track &amp; Get Your Order</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mb-5">Enter your phone or WhatsApp number to check order status or access delivered files.</p>
             
-            <div class="flex flex-col sm:flex-row gap-2.5 mb-6">
-                <input type="text" id="track-phone" placeholder="Enter your phone or WhatsApp number (e.g. 01XXXXXXXXX)" class="flex-1 bg-obsidian border border-white/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brandCyan">
-                <button type="button" onclick="searchCustomerOrders()" class="px-6 py-3 bg-brandBlue hover:bg-brandBlueHover text-white font-bold rounded-xl text-sm transition">Search Orders</button>
+            <div class="flex flex-col sm:flex-row gap-2 mb-6">
+                <input type="text" id="track-phone" placeholder="Enter your phone or WhatsApp number" class="flex-1 bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
+                <button type="button" onclick="searchCustomerOrders()" class="px-6 py-2.5 bg-brandBlue hover:bg-brandBlueHover text-white font-bold rounded-xl text-sm transition cursor-pointer">Search</button>
             </div>
 
             <div id="customer-orders-result" class="space-y-4">
-                <p class="text-xs text-slate-400 text-center py-4">Search with your phone number to view orders and project inquiries.</p>
+                <p class="text-xs text-slate-500 text-center py-4">Search with your phone number to view orders &amp; project inquiries.</p>
             </div>
+        </div>
+    </div>
+
+    <!-- Unified Central Admin Login Modal (/?admin=hrk-admin) -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0D1322] border border-white/15 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative shadow-2xl text-white">
+            <button type="button" onclick="closeAdminLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer">✕</button>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brandCyan">Master Control</span>
+            <h3 class="font-display text-xl font-extrabold mt-1 mb-1">GreatNexa Admin Login</h3>
+            <p class="text-slate-400 text-xs mb-5">Sign in with your Supabase Admin credentials to manage Store, Agency &amp; Dynamic Products.</p>
+            
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+                <input type="email" id="admin-email-input" required placeholder="admin@greatnexa.com" class="w-full bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
+                <input type="password" id="admin-password-input" required placeholder="Password" class="w-full bg-obsidian border border-white/20 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brandCyan">
+                <button type="submit" id="admin-login-btn" class="w-full bg-brandBlue hover:bg-brandBlueHover text-white font-bold py-3 rounded-xl transition text-xs cursor-pointer">Unlock Command Center</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UNIFIED CENTRAL ADMIN COMMAND CENTER (/?admin=hrk-admin) -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0D1322] border border-white/15 p-5 sm:p-8 rounded-3xl max-w-6xl w-full relative max-h-[90vh] overflow-y-auto shadow-2xl text-white">
+            <button type="button" onclick="closeAdminModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-5 pr-8">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brandEmerald">● Master Admin Active</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">GreatNexa Unified Command Center</h3>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <a href="/terminal/admin.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold">
+                        Open Terminal Admin ↗
+                    </a>
+                    <button type="button" onclick="adminLogout()" class="text-xs bg-red-600/20 text-red-300 border border-red-500/30 px-3.5 py-2 rounded-xl hover:bg-red-600/30 transition cursor-pointer">Logout</button>
+                </div>
+            </div>
+
+            <!-- Unified Filter Tabs: All / Store Orders / Agency Inquiries / Dynamic Products -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setAdminTab('all', this)" class="admin-tab-btn px-4 py-2 rounded-xl bg-brandBlue text-white text-xs font-bold cursor-pointer">All Records</button>
+                    <button type="button" onclick="setAdminTab('store', this)" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-bold cursor-pointer">Store &amp; Course Orders</button>
+                    <button type="button" onclick="setAdminTab('agency', this)" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-bold cursor-pointer">Agency Project Inquiries</button>
+                    <button type="button" onclick="setAdminTab('products', this)" class="admin-tab-btn px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-bold cursor-pointer">+ Manage Products (Dynamic)</button>
+                </div>
+                <button type="button" onclick="currentAdminTab === 'products' ? loadAdminProducts() : loadAdminOrders()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-brandCyan cursor-pointer">↻ Refresh Data</button>
+            </div>
+            
+            <!-- Orders & Inquiries Table View -->
+            <div id="admin-orders-view" class="overflow-x-auto rounded-2xl border border-white/10">
+                <table class="w-full text-left border-collapse min-w-[820px]">
+                    <thead class="bg-white/[0.03]">
+                        <tr class="border-b border-white/10 text-[11px] font-mono uppercase text-slate-400">
+                            <th class="py-3.5 px-4">Source / Customer</th>
+                            <th class="py-3.5 px-4">Item / Service</th>
+                            <th class="py-3.5 px-4">Budget / Price</th>
+                            <th class="py-3.5 px-4">Contact</th>
+                            <th class="py-3.5 px-4">TrxID / Ref</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-center">Multi-Channel Delivery</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-list" class="text-xs text-slate-200 divide-y divide-white/5"></tbody>
+                </table>
+            </div>
+
+            <!-- Dynamic Product Manager View (Add / Edit Price / Remove) -->
+            <div id="admin-products-view" class="hidden space-y-6">
+                <form id="dynamic-product-form" onsubmit="saveDynamicProduct(event)" class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 id="prod-form-heading" class="font-display font-bold text-sm text-white">Add New Product / Update Price</h4>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="seedDefaultCatalog()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 hover:bg-amber-500/30 text-[11px] font-bold cursor-pointer">⚡ Sync Default Items to DB</button>
+                            <button type="button" onclick="resetProductForm()" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-300 text-[11px] font-semibold cursor-pointer">Clear Form</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="prod-edit-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Product Title *</label>
+                            <input type="text" id="prod-title" required placeholder="e.g. Gemini Advanced Pro 18M" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Category *</label>
+                            <select id="prod-category" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                                <option value="subscriptions">AI Subscriptions</option>
+                                <option value="n8n">n8n Automation</option>
+                                <option value="pdf">PDF Books &amp; Playbooks</option>
+                                <option value="tools">Web Tools &amp; Scripts</option>
+                                <option value="courses">Live Courses</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Current Price *</label>
+                            <input type="text" id="prod-price" required placeholder="e.g. ৳490 / $5" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Old Price (Strikethrough)</label>
+                            <input type="text" id="prod-old-price" placeholder="e.g. ৳990 / $12" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Top Badge</label>
+                            <input type="text" id="prod-badge" placeholder="e.g. BEST SELLER" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Subtitle / Tag</label>
+                            <input type="text" id="prod-subtitle" placeholder="e.g. 120+ Pages Illustrated PDF" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Image URL or File Path</label>
+                            <input type="text" id="prod-image" placeholder="https://... or Google-Gemini-Logo.webp" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Display Page &amp; Button</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <select id="prod-page" class="px-2 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white">
+                                    <option value="both">Home + Store</option>
+                                    <option value="store">Store Only</option>
+                                    <option value="home">Home Only</option>
+                                </select>
+                                <input type="text" id="prod-btn-label" value="Order Now" placeholder="Button Text" class="px-2.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end text-xs">
+                        <div class="sm:col-span-9">
+                            <label class="block text-slate-400 mb-1">Short Description *</label>
+                            <input type="text" id="prod-desc" required placeholder="Brief description of what the buyer receives..." class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-brandCyan">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" id="prod-save-btn" class="w-full py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold transition cursor-pointer">Save Product</button>
+                        </div>
+                    </div>
+                    <p id="prod-admin-status" class="hidden text-xs text-emerald-300 font-semibold"></p>
+                </form>
+
+                <div class="overflow-x-auto rounded-2xl border border-white/10">
+                    <table class="w-full text-left border-collapse min-w-[720px]">
+                        <thead class="bg-white/[0.03]">
+                            <tr class="border-b border-white/10 text-[11px] font-mono uppercase text-slate-400">
+                                <th class="py-3 px-4">Product</th>
+                                <th class="py-3 px-4">Category</th>
+                                <th class="py-3 px-4">Price</th>
+                                <th class="py-3 px-4">Page</th>
+                                <th class="py-3 px-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-list" class="text-xs text-slate-200 divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIFIED MULTI-CHANNEL DELIVERY MODAL -->
+    <div id="admin-delivery-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[60] hidden items-center justify-center p-4">
+        <div class="bg-[#0D1322] border border-white/15 p-6 rounded-2xl max-w-lg w-full relative shadow-2xl text-white">
+            <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
+            <h3 class="font-display text-lg font-extrabold mb-1">Approve &amp; Multi-Channel Deliver</h3>
+            <p id="delivery-modal-user" class="text-xs text-brandCyan mb-4"></p>
+            
+            <div class="space-y-4 mb-5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Access Credentials / Download Link / Proposal Note:</label>
+                    <textarea id="delivery-input-data" rows="4" placeholder="Email / Access Link / Project Proposal Details..." class="w-full bg-obsidian border border-white/20 rounded-xl p-3 text-white text-xs font-mono focus:outline-none focus:border-brandEmerald"></textarea>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl space-y-2.5 text-xs">
+                    <p class="font-bold text-slate-200">Select Delivery Channels:</p>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="channel-website" checked class="rounded text-brandEmerald">
+                        <span>🌐 <b>Website Track Order Portal</b> (Save &amp; Approve)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="channel-whatsapp" checked class="rounded text-brandEmerald">
+                        <span>💬 <b>WhatsApp Direct Send</b></span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="channel-email" checked class="rounded text-brandEmerald">
+                        <span>📧 <b>Email Notification</b></span>
+                    </label>
+                </div>
+            </div>
+            
+            <button type="button" onclick="confirmApprovalAndDelivery()" class="w-full bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-xs shadow-lg cursor-pointer">
+                Confirm, Save &amp; Deliver →
+            </button>
         </div>
     </div>
 
@@ -1342,6 +1512,373 @@
         const SUPABASE_URL = 'https://esqhansnosejkqapuhoo.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_FypTC1KRVE66YBURyEhT9A_H3fKhzLM';
         const _supabase = (typeof supabase !== 'undefined') ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+        let ordersDataCache = [];
+        let productsDataCache = [];
+        let currentEditingOrderId = null;
+        let currentAdminTab = 'all';
+
+        // Dynamic Product Sync for Home Page Grid
+        async function loadDynamicHomeProducts() {
+            if (!_supabase) return;
+            const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
+            if (error || !data || data.length === 0) return;
+
+            const homeProducts = data.filter(p => p.page_target === 'both' || p.page_target === 'home');
+            if (homeProducts.length === 0) return;
+
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+            homeProducts.forEach(p => {
+                const filterCat = (p.category === 'subscriptions' || p.category === 'courses') ? 'tools' : p.category;
+                const imgSrc = p.image_url || 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80';
+                grid.innerHTML += `
+                    <div class="product-item neo-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-category="${filterCat}" data-title="${p.title}">
+                        <div>
+                            <div class="h-44 relative overflow-hidden bg-slate-900">
+                                <img src="${imgSrc}" onerror="this.src='https://placehold.co/600x400/0F172A/38BDF8?text=GreatNexa'" alt="${p.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0B101D] via-transparent to-transparent"></div>
+                                ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brandBlue text-white text-[10px] font-extrabold">${p.badge}</span>` : ''}
+                                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-obsidian/80 text-amber-400 text-[10px] font-bold">★ 4.9</span>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[10px] font-mono text-brandCyan uppercase block mb-1">${p.subtitle || p.category}</span>
+                                <h3 class="font-display text-base font-extrabold text-white leading-snug mb-1.5">${p.title}</h3>
+                                <p class="text-xs text-slate-400 line-clamp-2">${p.description || ''}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                ${p.old_price ? `<span class="text-[11px] text-slate-500 line-through block">${p.old_price}</span>` : ''}
+                                <span class="font-display text-lg font-extrabold text-white">${p.price}</span>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="openProductPreview('${p.title.replace(/'/g, "\\'")}', '${(p.subtitle || p.category).replace(/'/g, "\\'")}', '${p.price.replace(/'/g, "\\'")}', '${(p.description || '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer" title="Quick Preview">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                </button>
+                                <a href="/store/" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors">${p.action_label || 'Buy Now'}</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Unified Central Admin Panel Logic (/?admin=hrk-admin)
+        async function initUnifiedAdminCheck() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("admin") !== "hrk-admin" || !_supabase) return;
+
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (session) {
+                openAdminModal();
+            } else {
+                const loginModal = document.getElementById('admin-login-modal');
+                loginModal.classList.remove('hidden');
+                loginModal.classList.add('flex');
+            }
+        }
+
+        function closeAdminLogin() {
+            const loginModal = document.getElementById('admin-login-modal');
+            loginModal.classList.add('hidden');
+            loginModal.classList.remove('flex');
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            loadAdminOrders();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email-input').value.trim();
+            const password = document.getElementById('admin-password-input').value.trim();
+            const btn = document.getElementById('admin-login-btn');
+            btn.textContent = 'Verifying...';
+            btn.disabled = true;
+
+            const { error } = await _supabase.auth.signInWithPassword({ email, password });
+            btn.textContent = 'Unlock Command Center';
+            btn.disabled = false;
+
+            if (!error) {
+                closeAdminLogin();
+                openAdminModal();
+            } else {
+                btn.textContent = 'Invalid Credentials — Retry';
+            }
+        }
+
+        async function adminLogout() {
+            if (_supabase) await _supabase.auth.signOut();
+            closeAdminModal();
+        }
+
+        function setAdminTab(tab, btnEl) {
+            currentAdminTab = tab;
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.classList.remove('bg-brandBlue', 'text-white');
+                b.classList.add('bg-white/5', 'text-slate-300');
+            });
+            btnEl.classList.remove('bg-white/5', 'text-slate-300');
+            btnEl.classList.add('bg-brandBlue', 'text-white');
+
+            const ordersView = document.getElementById('admin-orders-view');
+            const productsView = document.getElementById('admin-products-view');
+            if (tab === 'products') {
+                ordersView.classList.add('hidden');
+                productsView.classList.remove('hidden');
+                loadAdminProducts();
+            } else {
+                productsView.classList.add('hidden');
+                ordersView.classList.remove('hidden');
+                renderAdminTable();
+            }
+        }
+
+        // Admin Product CRUD Functions
+        async function loadAdminProducts() {
+            const tbody = document.getElementById('admin-products-list');
+            tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">Loading dynamic products...</td></tr>`;
+            const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-amber-300">Note: Create 'products' table in Supabase first to enable dynamic product storage. (${error.message})</td></tr>`;
+                return;
+            }
+            productsDataCache = data || [];
+            if (productsDataCache.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">No dynamic products yet. Click "Sync Default Items to DB" or add a new product above.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = '';
+            productsDataCache.forEach((p, idx) => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-white">${p.title}</div>
+                            <div class="text-[11px] text-slate-400">${p.subtitle || ''}</div>
+                        </td>
+                        <td class="py-3 px-4 font-mono text-brandCyan uppercase">${p.category}</td>
+                        <td class="py-3 px-4 font-bold text-white">${p.price} <span class="text-slate-500 line-through font-normal">${p.old_price || ''}</span></td>
+                        <td class="py-3 px-4 text-slate-300 uppercase">${p.page_target}</td>
+                        <td class="py-3 px-4 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <button type="button" onclick="editDynamicProduct(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600/25 text-brandCyan hover:bg-brandBlue hover:text-white font-bold cursor-pointer">Edit</button>
+                                <button type="button" onclick="deleteDynamicProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white font-bold cursor-pointer">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function editDynamicProduct(idx) {
+            const p = productsDataCache[idx];
+            if (!p) return;
+            document.getElementById('prod-edit-id').value = p.id;
+            document.getElementById('prod-title').value = p.title || '';
+            document.getElementById('prod-category').value = p.category || 'subscriptions';
+            document.getElementById('prod-price').value = p.price || '';
+            document.getElementById('prod-old-price').value = p.old_price || '';
+            document.getElementById('prod-badge').value = p.badge || '';
+            document.getElementById('prod-subtitle').value = p.subtitle || '';
+            document.getElementById('prod-image').value = p.image_url || '';
+            document.getElementById('prod-page').value = p.page_target || 'both';
+            document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
+            document.getElementById('prod-desc').value = p.description || '';
+            document.getElementById('prod-form-heading').textContent = 'Editing: ' + p.title;
+            document.getElementById('prod-save-btn').textContent = 'Update Product';
+        }
+
+        function resetProductForm() {
+            document.getElementById('dynamic-product-form').reset();
+            document.getElementById('prod-edit-id').value = '';
+            document.getElementById('prod-form-heading').textContent = 'Add New Product / Update Price';
+            document.getElementById('prod-save-btn').textContent = 'Save Product';
+        }
+
+        async function saveDynamicProduct(e) {
+            e.preventDefault();
+            const statusEl = document.getElementById('prod-admin-status');
+            const editId = document.getElementById('prod-edit-id').value;
+            const payload = {
+                title: document.getElementById('prod-title').value.trim(),
+                category: document.getElementById('prod-category').value,
+                price: document.getElementById('prod-price').value.trim(),
+                old_price: document.getElementById('prod-old-price').value.trim(),
+                badge: document.getElementById('prod-badge').value.trim(),
+                subtitle: document.getElementById('prod-subtitle').value.trim(),
+                image_url: document.getElementById('prod-image').value.trim(),
+                page_target: document.getElementById('prod-page').value,
+                action_label: document.getElementById('prod-btn-label').value.trim() || 'Order Now',
+                description: document.getElementById('prod-desc').value.trim()
+            };
+
+            let res;
+            if (editId) {
+                res = await _supabase.from('products').update(payload).eq('id', editId);
+            } else {
+                res = await _supabase.from('products').insert([payload]);
+            }
+
+            statusEl.classList.remove('hidden');
+            if (res.error) {
+                statusEl.textContent = 'Error: ' + res.error.message;
+            } else {
+                statusEl.textContent = editId ? '✓ Product price/details updated live!' : '✓ New product added live to website!';
+                resetProductForm();
+                loadAdminProducts();
+                loadDynamicHomeProducts();
+            }
+        }
+
+        async function deleteDynamicProduct(id) {
+            const { error } = await _supabase.from('products').delete().eq('id', id);
+            if (!error) {
+                loadAdminProducts();
+                loadDynamicHomeProducts();
+            }
+        }
+
+        async function seedDefaultCatalog() {
+            const statusEl = document.getElementById('prod-admin-status');
+            const defaults = [
+                { title: 'Gemini Advanced Pro 18 Month', category: 'subscriptions', page_target: 'store', price: '৳250', old_price: '৳650', badge: 'BEST SELLER', subtitle: 'AI Subscriptions', description: 'Get shared or private premium access to advanced Gemini AI models with replacement guarantee.', image_url: 'Google-Gemini-Logo.webp', action_label: 'Order Now' },
+                { title: 'WhatsApp & FB AI Auto-Order Bot', category: 'n8n', page_target: 'both', price: '৳1,290', old_price: '৳2,500', badge: 'TOP N8N FLOW', subtitle: 'n8n JSON + Gemini AI', description: 'Replies to customer queries 24/7, extracts address & logs confirmed orders to Sheets.', image_url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+                { title: 'Industrial CAD & Vector Mastery PDF', category: 'pdf', page_target: 'both', price: '৳490', old_price: '৳990', badge: 'PDF HANDBOOK', subtitle: '120+ Pages Illustrated PDF', description: 'Complete manual for precision packaging dielines, vector workflows & CNC prep.', image_url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+                { title: 'AI Mastery & Prompt Engineering Vault', category: 'pdf', page_target: 'both', price: '৳390', old_price: '৳850', badge: '250+ PROMPTS', subtitle: 'PDF Playbook', description: 'Production system prompts for Gemini & ChatGPT to build autonomous agents & code.', image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+                { title: 'Telegram OCR Invoice & Bill Tracker', category: 'n8n', page_target: 'both', price: '৳990', old_price: '৳1,800', badge: 'VISION OCR', subtitle: 'Telegram + Gemini Vision', description: 'Snap any receipt or bKash slip in Telegram—AI extracts amount & logs into Sheets.', image_url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+                { title: 'Illustrator Packaging & Dieline Scripts', category: 'tools', page_target: 'both', price: '৳790', old_price: '৳1,500', badge: 'ILLUSTRATOR JSX', subtitle: 'Design Automation', description: 'Automate box dielines, dimension labels, and print registration marks in one click.', image_url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Script' }
+            ];
+            const { error } = await _supabase.from('products').insert(defaults);
+            statusEl.classList.remove('hidden');
+            statusEl.textContent = error ? ('Error: ' + error.message) : '✓ Default catalog synced! You can now edit any price or add/remove items.';
+            loadAdminProducts();
+            loadDynamicHomeProducts();
+        }
+
+        async function loadAdminOrders() {
+            const tbody = document.getElementById('admin-orders-list');
+            tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Syncing GreatNexa Store &amp; Agency records...</td></tr>`;
+            const { data, error } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
+            if (error || !data) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-red-400">Failed to load records.</td></tr>`;
+                return;
+            }
+            ordersDataCache = data;
+            renderAdminTable();
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-orders-list');
+            const filtered = ordersDataCache.filter(o => {
+                const isAgency = (o.product_name || '').startsWith('Agency Inquiry:');
+                if (currentAdminTab === 'agency') return isAgency;
+                if (currentAdminTab === 'store') return !isAgency;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No records in this category.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filtered.forEach(order => {
+                const realIdx = ordersDataCache.findIndex(x => String(x.id) === String(order.id));
+                const isAgency = (order.product_name || '').startsWith('Agency Inquiry:');
+                const isApproved = order.status === 'approved';
+                const whatsappRaw = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
+                const formattedWa = whatsappRaw.startsWith('88') ? whatsappRaw : (whatsappRaw.startsWith('01') ? '88' + whatsappRaw : whatsappRaw);
+                const waUrl = `https://wa.me/${formattedWa}?text=${encodeURIComponent(`Hello! GreatNexa update for "${order.product_name}":\n\n${order.delivery_data || 'Approved'}`)}`;
+                const emailUrl = order.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa: ' + order.product_name)}&body=${encodeURIComponent(order.delivery_data || 'Approved')}` : '#';
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${isAgency ? 'bg-purple-500/20 text-purple-300' : 'bg-sky-500/20 text-brandCyan'}">${isAgency ? 'Agency' : 'Store'}</span>
+                            <div class="font-bold text-white mt-1">${order.customer_name || 'Client'}</div>
+                            <div class="text-[11px] text-slate-400">${order.city || ''}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-white">${order.product_name}</td>
+                        <td class="py-3.5 px-4 font-mono text-brandCyan font-bold">${order.price}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="text-slate-200">${order.email || 'N/A'}</div>
+                            <div class="font-mono text-slate-400">${order.whatsapp || order.phone}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-mono text-amber-400">${order.trx_id}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${order.status}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="openDeliveryModalByIndex(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'bg-white/10 text-slate-200' : 'bg-brandEmerald text-slate-950 font-bold'} transition cursor-pointer">
+                                    ${isApproved ? 'Edit' : 'Deliver'}
+                                </button>
+                                <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
+                                ${order.email ? `<a href="${emailUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-blue-600/25 text-blue-300 hover:bg-blue-600 hover:text-white font-semibold">Email</a>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openDeliveryModalByIndex(index) {
+            const order = ordersDataCache[index];
+            if (!order) return;
+            currentEditingOrderId = order.id;
+            document.getElementById('delivery-modal-user').textContent = `${order.product_name} • ${order.customer_name || order.phone}`;
+            document.getElementById('delivery-input-data').value = order.delivery_data || '';
+            const modal = document.getElementById('admin-delivery-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('admin-delivery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentEditingOrderId = null;
+        }
+
+        async function confirmApprovalAndDelivery() {
+            if (!currentEditingOrderId) return;
+            const order = ordersDataCache.find(o => String(o.id) === String(currentEditingOrderId));
+            if (!order) return;
+
+            const deliveryData = document.getElementById('delivery-input-data').value.trim();
+            if (document.getElementById('channel-website').checked) {
+                await _supabase.from('orders').update({ status: 'approved', delivery_data: deliveryData }).eq('id', order.id);
+            }
+            if (document.getElementById('channel-email').checked && order.email) {
+                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + order.product_name)}&body=${encodeURIComponent(deliveryData)}`, '_blank');
+            }
+            if (document.getElementById('channel-whatsapp').checked) {
+                const whatsappRaw = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
+                const formattedWa = whatsappRaw.startsWith('88') ? whatsappRaw : (whatsappRaw.startsWith('01') ? '88' + whatsappRaw : whatsappRaw);
+                window.open(`https://wa.me/${formattedWa}?text=${encodeURIComponent(`Hello! Your GreatNexa order for "${order.product_name}" is ready:\n\n${deliveryData}`)}`, '_blank');
+            }
+
+            closeDeliveryModal();
+            loadAdminOrders();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDynamicHomeProducts();
+            initUnifiedAdminCheck();
+        });
 
         function copyAgencyNumber() {
             const num = document.getElementById('agency-pay-num').textContent.trim();
@@ -1608,16 +2145,31 @@
         // Interactive 3D Neural Constellation & Holographic Core (Three.js)
         function initHero3DStage() {
             const stage = document.getElementById('hero-3d-stage');
-            if (!stage || typeof THREE === 'undefined') return;
+            if (!stage) return;
+            if (typeof THREE === 'undefined') {
+                setTimeout(initHero3DStage, 150);
+                return;
+            }
+            if (stage.dataset.initialized === 'true') return;
+            stage.dataset.initialized = 'true';
+
+            const width = stage.clientWidth || 500;
+            const height = stage.clientHeight || 380;
 
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 100);
+            const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
             camera.position.set(0, 0.35, 13.2);
             camera.lookAt(0, 0, 0);
 
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            renderer.setSize(stage.clientWidth, stage.clientHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            } catch (err) {
+                return;
+            }
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            stage.innerHTML = '';
             stage.appendChild(renderer.domElement);
 
             const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
@@ -1736,9 +2288,11 @@
 
             window.addEventListener('resize', () => {
                 if (!stage) return;
-                camera.aspect = stage.clientWidth / stage.clientHeight;
+                const w = stage.clientWidth || 500;
+                const h = stage.clientHeight || 380;
+                camera.aspect = w / h;
                 camera.updateProjectionMatrix();
-                renderer.setSize(stage.clientWidth, stage.clientHeight);
+                renderer.setSize(w, h);
             });
 
             let clock = 0;
@@ -1764,11 +2318,10 @@
             animate();
         }
 
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHero3DStage);
+        } else {
+            initHero3DStage();
+        }
         window.addEventListener('load', initHero3DStage);
     </script>
-
-    <!-- Botpress Webchat Integration -->
-    <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2026/09/03/11/20260903111718-R8N17E0S.js" defer></script>
-</body>
-</html>
