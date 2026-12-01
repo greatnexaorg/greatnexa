@@ -156,7 +156,6 @@
         ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
     </style>
     <script>
-        // Apply saved theme immediately before render to prevent flash
         (function () {
             const savedTheme = localStorage.getItem('greatnexa_admin_theme');
             if (savedTheme === 'dark') {
@@ -277,7 +276,6 @@
                     <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Manage store inventory, live prices, promo codes &amp; deliveries.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <!-- Desktop 1-Click Theme Switcher -->
                     <button type="button" onclick="toggleAdminTheme()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl chip-btn font-semibold cursor-pointer shadow-2xs" title="Switch between Gemini Light & Dark Mode">
                         <span class="theme-toggle-label">🌙 Dark Mode</span>
                     </button>
@@ -359,7 +357,7 @@
                             <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Changes update Home &amp; Store pages immediately.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="seedDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer transition">
+                            <button type="button" id="btnSeedCatalog" onclick="seedDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer transition">
                                 ⚡ Load 10 Default Items
                             </button>
                             <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl chip-btn text-xs font-medium cursor-pointer">
@@ -433,34 +431,56 @@
                     </form>
                 </div>
 
-                <!-- Active Database Catalog Table (with Category-Scoped Bulk Price Controls) -->
+                <!-- Active Database Catalog Table (Manual % or ৳ Bulk + Single Price Adjuster) -->
                 <div class="card-shell rounded-2xl overflow-hidden">
-                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap justify-between items-center gap-3">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Active Website Products (<span id="catalog-count-label">0</span>)</h3>
-                            <p class="text-xs text-slate-500 dark:text-gray-400">Adjust price by category or item, toggle badge status, clone, edit, or remove.</p>
+                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Active Website Products (<span id="catalog-count-label">0</span>)</h3>
+                                <p class="text-xs text-slate-500 dark:text-gray-400">Filter by category, enter any custom % or fixed ৳ amount to increase/decrease prices, or edit each item directly.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="bulkPriceCategorySelect" onchange="renderProductsTable()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
+                                    <option value="all">All Categories</option>
+                                    <option value="subscriptions">AI Subscriptions</option>
+                                    <option value="n8n">n8n Automation</option>
+                                    <option value="pdf">PDF Books &amp; Playbooks</option>
+                                    <option value="tools">Web Tools &amp; Scripts</option>
+                                    <option value="courses">Live Courses</option>
+                                </select>
+                                <div class="relative">
+                                    <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="Search products..." class="field-input w-44 sm:w-48 rounded-xl pl-3 pr-7 py-1.5 text-xs">
+                                    <button type="button" onclick="clearCatalogFilters()" title="Reset Filter & Search" class="absolute inset-y-0 right-0 pr-2 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer">✕</button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <select id="bulkPriceCategorySelect" onchange="renderProductsTable()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
-                                <option value="all">All Categories</option>
-                                <option value="subscriptions">AI Subscriptions</option>
-                                <option value="n8n">n8n Automation</option>
-                                <option value="pdf">PDF Books &amp; Playbooks</option>
-                                <option value="tools">Web Tools &amp; Scripts</option>
-                                <option value="courses">Live Courses</option>
-                            </select>
-                            <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-1.5 rounded-xl chip-btn text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">-10%</button>
-                            <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-1.5 rounded-xl chip-btn text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">+10%</button>
-                            <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="Search products..." class="field-input w-full sm:w-48 rounded-xl px-3.5 py-1.5 text-xs">
+
+                        <!-- Manual Custom % or Fixed Amount Bar -->
+                        <div class="sub-surface border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold text-slate-700 dark:text-gray-300 px-1">🎚️ Manual Bulk Price Adjuster:</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <input type="number" id="manualBulkValue" value="10" min="1" step="any" placeholder="Enter value (e.g. 15)" class="field-input w-24 rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold">
+                                <select id="manualBulkUnit" class="field-input rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold">
+                                    <option value="pct">% (Percent)</option>
+                                    <option value="fixed">৳ / $ (Fixed)</option>
+                                </select>
+                                <button type="button" onclick="applyManualBulkPriceChange(-1)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-700 hover:text-white dark:text-rose-300 dark:hover:text-white border border-rose-200 dark:border-rose-500/30 font-semibold cursor-pointer transition">
+                                    ➖ Reduce
+                                </button>
+                                <button type="button" onclick="applyManualBulkPriceChange(1)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-500/15 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-emerald-200 dark:border-emerald-500/30 font-semibold cursor-pointer transition">
+                                    ➕ Increase
+                                </button>
+                            </div>
                         </div>
                     </div>
+
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[780px]">
+                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[820px]">
                             <thead class="table-head uppercase text-[11px] border-b">
                                 <tr>
                                     <th class="py-3 px-4">Product</th>
                                     <th class="py-3 px-4">Category &amp; Badge</th>
-                                    <th class="py-3 px-4">Price &amp; Quick Edit</th>
+                                    <th class="py-3 px-4">Live Price &amp; Custom Step</th>
                                     <th class="py-3 px-4">Page</th>
                                     <th class="py-3 px-4 text-center">Actions</th>
                                 </tr>
@@ -476,7 +496,7 @@
                 <div class="card-shell rounded-2xl overflow-hidden">
                     <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08]">
                         <h3 class="text-sm font-bold text-slate-900 dark:text-gray-200">Built-in Store &amp; Home Templates (10 Items)</h3>
-                        <p class="text-xs text-slate-500 dark:text-gray-400">Click "Load to Form" on any template to customize its price and publish.</p>
+                        <p class="text-xs text-slate-500 dark:text-gray-400">Click "Load to Form" on any template to customize its price and publish, or click "⚡ Load 10 Default Items" above to add all 10 at once.</p>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-slate-700 dark:text-gray-300">
@@ -842,7 +862,7 @@
             document.getElementById('admin-toast-icon').textContent = icon;
             box.classList.remove('hidden');
             box.classList.add('flex');
-            setTimeout(hideAdminToast, 3800);
+            setTimeout(hideAdminToast, 4000);
         }
 
         function hideAdminToast() {
@@ -965,8 +985,16 @@
         }
 
         // ==========================================
-        // 1. PRODUCTS, ADD/REMOVE & LIVE PRICE
+        // 1. PRODUCTS, ADD/REMOVE & MANUAL PRICE ADJUSTER
         // ==========================================
+        function clearCatalogFilters() {
+            const catEl = document.getElementById('bulkPriceCategorySelect');
+            const searchEl = document.getElementById('catalogSearchInput');
+            if (catEl) catEl.value = 'all';
+            if (searchEl) searchEl.value = '';
+            renderProductsTable();
+        }
+
         function renderWebsiteReferenceCatalog() {
             const tbody = document.getElementById('website-reference-tbody');
             if (!tbody) return;
@@ -1008,7 +1036,7 @@
             renderWebsiteReferenceCatalog();
 
             if (error) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-600 dark:text-amber-300">Database notice: ${error.message}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-600 dark:text-amber-300">Database error: ${error.message}</td></tr>`;
                 return;
             }
             allProducts = data || [];
@@ -1025,11 +1053,20 @@
             const items = allProducts.filter(p => {
                 if (catFilter !== 'all' && (p.category || '').toLowerCase() !== catFilter) return false;
                 if (!q) return true;
-                return `${p.title} ${p.category} ${p.price}`.toLowerCase().includes(q);
+                return `${p.title} ${p.category} ${p.price} ${p.subtitle || ''}`.toLowerCase().includes(q);
             });
 
             if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">No matching products found. Click "Load 10 Default Items" above or add one manually.</td></tr>`;
+                const isFiltered = allProducts.length > 0 && (catFilter !== 'all' || q !== '');
+                tbody.innerHTML = isFiltered
+                    ? `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
+                        No products match the current filter (${catFilter}${q ? ` / "${q}"` : ''}). 
+                        <button type="button" onclick="clearCatalogFilters()" class="ml-2 px-3 py-1 rounded-lg bg-[#1A73E8] text-white font-semibold cursor-pointer">Show All (${allProducts.length})</button>
+                       </td></tr>`
+                    : `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
+                        Your database catalog currently has 0 products. 
+                        <button type="button" onclick="seedDefaultCatalog()" class="ml-2 px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold cursor-pointer">⚡ Load 10 Default Items Now</button>
+                       </td></tr>`;
                 return;
             }
 
@@ -1050,10 +1087,10 @@
                         </td>
                         <td class="py-3 px-4 font-mono">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" onclick="adjustProductPrice(${p.id}, -50)" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">-50</button>
+                                <button type="button" onclick="adjustSingleProductByManualControls(${p.id}, -1)" title="Reduce using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">➖</button>
                                 <input type="text" id="quick-price-${p.id}" value="${p.price || ''}" class="field-input w-28 px-2.5 py-1 rounded-lg text-emerald-700 dark:text-emerald-300 font-semibold text-xs">
                                 <button type="button" onclick="saveQuickPrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save</button>
-                                <button type="button" onclick="adjustProductPrice(${p.id}, 50)" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">+50</button>
+                                <button type="button" onclick="adjustSingleProductByManualControls(${p.id}, 1)" title="Increase using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">➕</button>
                             </div>
                         </td>
                         <td class="py-3 px-4 font-mono uppercase text-slate-500 dark:text-gray-400">${p.page_target || 'both'}</td>
@@ -1067,11 +1104,81 @@
             }).join('');
         }
 
+        function computeAdjustedPriceString(rawPrice, amountVal, unit, direction) {
+            const str = String(rawPrice || '').trim();
+            const match = str.match(/([0-9,]+(?:\.[0-9]+)?)/);
+            if (!match) return null;
+            const currentVal = parseFloat(match[1].replace(/,/g, '')) || 0;
+            let nextVal = currentVal;
+            if (unit === 'pct') {
+                const factor = 1 + ((direction * amountVal) / 100);
+                nextVal = Math.max(1, Math.round(currentVal * factor));
+            } else {
+                nextVal = Math.max(0, Math.round(currentVal + (direction * amountVal)));
+            }
+            const formattedNum = match[1].includes(',') ? nextVal.toLocaleString('en-US') : String(nextVal);
+            return str.replace(match[1], formattedNum);
+        }
+
+        async function adjustSingleProductByManualControls(productId, direction) {
+            const inputEl = document.getElementById('quick-price-' + productId);
+            if (!inputEl) return;
+            const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
+            const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
+            if (!amountVal || amountVal <= 0) {
+                showAdminToast('Invalid Value', 'Enter a number greater than 0 in the Manual Bulk Price Adjuster.', '⚠️');
+                return;
+            }
+            const updatedStr = computeAdjustedPriceString(inputEl.value, amountVal, unit, direction);
+            if (!updatedStr) return;
+            inputEl.value = updatedStr;
+            await saveQuickPrice(productId);
+        }
+
+        async function applyManualBulkPriceChange(direction) {
+            if (!allProducts.length) {
+                showAdminToast('Catalog Empty', 'Click "Load 10 Default Items" first or add a product.', '⚠️');
+                return;
+            }
+            const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
+            const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
+            if (!amountVal || amountVal <= 0) {
+                showAdminToast('Invalid Value', 'Please enter a valid positive number (e.g. 15 or 100).', '⚠️');
+                return;
+            }
+
+            const catFilter = document.getElementById('bulkPriceCategorySelect')?.value || 'all';
+            const targets = allProducts.filter(p => catFilter === 'all' || (p.category || '').toLowerCase() === catFilter);
+            if (!targets.length) {
+                showAdminToast('No Items', `No products found in "${catFilter}" category.`, '⚠️');
+                return;
+            }
+
+            let updatedCount = 0;
+            for (const p of targets) {
+                const nextPriceStr = computeAdjustedPriceString(p.price, amountVal, unit, direction);
+                if (!nextPriceStr) continue;
+                const { error } = await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
+                if (!error) updatedCount++;
+            }
+
+            const sign = direction > 0 ? '+' : '-';
+            const unitLabel = unit === 'pct' ? '%' : ' fixed';
+            const scopeLabel = catFilter === 'all' ? 'all categories' : `"${catFilter}"`;
+            logAdminAction(`Adjusted ${updatedCount} item(s) in ${scopeLabel} by ${sign}${amountVal}${unitLabel}`);
+            showAdminToast('Prices Updated', `${updatedCount} item(s) in ${scopeLabel} changed by ${sign}${amountVal}${unitLabel}.`, '✓');
+            await loadProducts();
+        }
+
         async function cycleProductBadge(productId, currentBadge) {
             const states = ['IN STOCK', 'LIMITED SEATS', 'BEST SELLER', 'SOLD OUT'];
             const idx = states.indexOf(currentBadge.toUpperCase());
             const nextBadge = states[(idx + 1) % states.length];
-            await _supabase.from('products').update({ badge: nextBadge }).eq('id', productId);
+            const { error } = await _supabase.from('products').update({ badge: nextBadge }).eq('id', productId);
+            if (error) {
+                showAdminToast('Error', error.message, '⚠️');
+                return;
+            }
             logAdminAction(`Changed badge to "${nextBadge}" (ID #${productId})`);
             showAdminToast('Badge Updated', `Status set to ${nextBadge}`, '🏷️');
             loadProducts();
@@ -1083,46 +1190,12 @@
             const newPrice = inputEl.value.trim();
             if (!newPrice) return;
             const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', productId);
-            if (!error) {
-                logAdminAction(`Updated price of product #${productId} to ${newPrice}`);
-                showAdminToast('Price Updated', `New price "${newPrice}" saved.`, '✓');
-                loadProducts();
-            }
-        }
-
-        async function adjustProductPrice(productId, deltaAmount) {
-            const inputEl = document.getElementById('quick-price-' + productId);
-            if (!inputEl) return;
-            const raw = inputEl.value.trim();
-            const match = raw.match(/([0-9,]+(?:\.[0-9]+)?)/);
-            if (!match) return;
-            const currentNum = parseFloat(match[1].replace(/,/g, '')) || 0;
-            const updatedNum = Math.max(0, currentNum + deltaAmount);
-            const formattedNum = match[1].includes(',') ? updatedNum.toLocaleString('en-US') : String(updatedNum);
-            inputEl.value = raw.replace(match[1], formattedNum);
-            await saveQuickPrice(productId);
-        }
-
-        async function applyBulkDiscountToCatalog(pctDelta) {
-            if (!allProducts.length) return;
-            const catFilter = document.getElementById('bulkPriceCategorySelect')?.value || 'all';
-            const targets = allProducts.filter(p => catFilter === 'all' || (p.category || '').toLowerCase() === catFilter);
-            if (!targets.length) {
-                showAdminToast('No Items', `No products in "${catFilter}" category.`, '⚠️');
+            if (error) {
+                showAdminToast('Save Error', error.message, '⚠️');
                 return;
             }
-            const multiplier = 1 + (pctDelta / 100);
-            for (const p of targets) {
-                const match = String(p.price || '').match(/([0-9,]+(?:\.[0-9]+)?)/);
-                if (!match) continue;
-                const currentVal = parseFloat(match[1].replace(/,/g, '')) || 0;
-                const nextVal = Math.max(1, Math.round(currentVal * multiplier));
-                const nextPriceStr = String(p.price).replace(match[1], match[1].includes(',') ? nextVal.toLocaleString('en-US') : String(nextVal));
-                await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
-            }
-            const scopeLabel = catFilter === 'all' ? 'all categories' : `"${catFilter}"`;
-            logAdminAction(`Applied ${pctDelta > 0 ? '+' : ''}${pctDelta}% bulk price adjustment to ${scopeLabel}`);
-            showAdminToast('Bulk Updated', `${targets.length} item(s) in ${scopeLabel} adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '✓');
+            logAdminAction(`Updated price of product #${productId} to ${newPrice}`);
+            showAdminToast('Price Updated', `New price "${newPrice}" saved.`, '✓');
             loadProducts();
         }
 
@@ -1152,7 +1225,8 @@
                 logAdminAction(`${id ? 'Updated' : 'Added'} product: ${payload.title} (${payload.price})`);
                 showAdminToast('Saved', id ? 'Product updated.' : 'New product added.', '✓');
                 resetProductForm();
-                loadProducts();
+                clearCatalogFilters();
+                await loadProducts();
             }
         }
 
@@ -1178,7 +1252,7 @@
         async function cloneProduct(index) {
             const p = allProducts[index];
             if (!p) return;
-            await _supabase.from('products').insert([{
+            const { error } = await _supabase.from('products').insert([{
                 title: `${p.title} (Copy)`,
                 category: p.category || 'subscriptions',
                 page_target: p.page_target || 'both',
@@ -1190,6 +1264,10 @@
                 image_url: p.image_url || '',
                 action_label: p.action_label || 'Order Now'
             }]);
+            if (error) {
+                showAdminToast('Clone Error', error.message, '⚠️');
+                return;
+            }
             logAdminAction(`Cloned product: ${p.title}`);
             showAdminToast('Cloned', `${p.title} duplicated.`, '📋');
             loadProducts();
@@ -1203,19 +1281,35 @@
         }
 
         async function deleteProduct(id) {
-            await _supabase.from('products').delete().eq('id', id);
+            const { error } = await _supabase.from('products').delete().eq('id', id);
+            if (error) {
+                showAdminToast('Delete Error', error.message, '⚠️');
+                return;
+            }
             logAdminAction(`Deleted product ID #${id}`);
             showAdminToast('Removed', 'Product deleted.', '🗑️');
             loadProducts();
         }
 
         async function seedDefaultCatalog() {
-            const { error } = await _supabase.from('products').insert(DEFAULT_CATALOG_ITEMS);
-            if (!error) {
-                logAdminAction('Loaded 10 default store/home products');
-                showAdminToast('Synced', '10 catalog items added.', '✓');
-                loadProducts();
+            const btn = document.getElementById('btnSeedCatalog');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ Loading 10 Items...';
             }
+            const { error } = await _supabase.from('products').insert(DEFAULT_CATALOG_ITEMS);
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = '⚡ Load 10 Default Items';
+            }
+            if (error) {
+                showAdminToast('Database Error', error.message, '⚠️');
+                return;
+            }
+            clearCatalogFilters();
+            logAdminAction('Loaded 10 default store/home products');
+            showAdminToast('Synced', '10 catalog items added to database.', '✓');
+            await loadProducts();
         }
 
         // ==========================================
@@ -1301,6 +1395,8 @@
                 logAdminAction(`Added manual order: ${product} for ${name}`);
                 showAdminToast('Order Added', `${product} added for ${name}.`, '✓');
                 loadOrders();
+            } else {
+                showAdminToast('Order Error', error.message, '⚠️');
             }
         }
 
@@ -1576,7 +1672,6 @@
 
             let { error } = await _supabase.from('coupons').insert([payload]);
 
-            // Fallback if max_uses / expires_at columns have not been added in Supabase yet
             if (error && (error.message.includes('max_uses') || error.message.includes('expires_at') || error.message.includes('used_count'))) {
                 const fallbackRes = await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
                 error = fallbackRes.error;
