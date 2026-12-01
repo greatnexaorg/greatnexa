@@ -292,7 +292,6 @@
 
             <!-- 5 Upgraded KPI Cards (Icons, Soft Shadow & Accent Borders) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                <!-- Card 1: Total Orders -->
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-[#1A73E8] dark:border-l-indigo-500 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-slate-500 dark:text-gray-400 block text-[11px] font-semibold uppercase tracking-wide">Total Orders</span>
@@ -304,7 +303,6 @@
                     </div>
                 </div>
 
-                <!-- Card 2: Pending Review -->
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-amber-500 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-amber-700 dark:text-amber-400 block text-[11px] font-semibold uppercase tracking-wide">Pending Review</span>
@@ -316,7 +314,6 @@
                     </div>
                 </div>
 
-                <!-- Card 3: Live Products -->
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-emerald-500 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] font-semibold uppercase tracking-wide">Live Products</span>
@@ -328,7 +325,6 @@
                     </div>
                 </div>
 
-                <!-- Card 4: Approved Revenue -->
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-cyan-500 dark:border-l-sky-400 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-cyan-700 dark:text-sky-300 block text-[11px] font-semibold uppercase tracking-wide">Approved Revenue</span>
@@ -340,7 +336,6 @@
                     </div>
                 </div>
 
-                <!-- Card 5: Active Promos -->
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-purple-500 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-purple-700 dark:text-purple-300 block text-[11px] font-semibold uppercase tracking-wide">Active Promos</span>
@@ -438,17 +433,25 @@
                     </form>
                 </div>
 
-                <!-- Active Database Catalog Table -->
+                <!-- Active Database Catalog Table (with Category-Scoped Bulk Price Controls) -->
                 <div class="card-shell rounded-2xl overflow-hidden">
                     <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap justify-between items-center gap-3">
                         <div>
                             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Active Website Products (<span id="catalog-count-label">0</span>)</h3>
-                            <p class="text-xs text-slate-500 dark:text-gray-400">Adjust price directly, toggle badge status, clone, edit, or remove.</p>
+                            <p class="text-xs text-slate-500 dark:text-gray-400">Adjust price by category or item, toggle badge status, clone, edit, or remove.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-1.5 rounded-xl chip-btn text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">-10% All</button>
-                            <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-1.5 rounded-xl chip-btn text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">+10% All</button>
-                            <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="Search products..." class="field-input w-full sm:w-52 rounded-xl px-3.5 py-1.5 text-xs">
+                            <select id="bulkPriceCategorySelect" onchange="renderProductsTable()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
+                                <option value="all">All Categories</option>
+                                <option value="subscriptions">AI Subscriptions</option>
+                                <option value="n8n">n8n Automation</option>
+                                <option value="pdf">PDF Books &amp; Playbooks</option>
+                                <option value="tools">Web Tools &amp; Scripts</option>
+                                <option value="courses">Live Courses</option>
+                            </select>
+                            <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-1.5 rounded-xl chip-btn text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">-10%</button>
+                            <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-1.5 rounded-xl chip-btn text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">+10%</button>
+                            <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="Search products..." class="field-input w-full sm:w-48 rounded-xl px-3.5 py-1.5 text-xs">
                         </div>
                     </div>
                     <div class="overflow-x-auto">
@@ -561,32 +564,52 @@
                     </div>
                 </div>
 
+                <!-- n8n Auto-Delivery Webhook Configuration -->
+                <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-center gap-3 text-xs">
+                    <div class="shrink-0">
+                        <span class="font-bold text-slate-900 dark:text-white block">⚡ n8n Auto-Delivery Webhook</span>
+                        <span class="text-slate-500 dark:text-gray-400 text-[11px]">Trigger automated Email / WhatsApp / Telegram on approval</span>
+                    </div>
+                    <input type="url" id="n8nWebhookUrlInput" placeholder="https://your-n8n-instance/webhook/greatnexa-delivery" class="field-input flex-1 w-full font-mono rounded-xl px-3.5 py-2.5">
+                    <button type="button" onclick="saveN8nWebhookUrl()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhook</button>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- Promo Codes & Discount Manager -->
+                    <!-- Promo Codes & Discount Manager (with Max Uses & Expiry) -->
                     <div class="lg:col-span-6 card-shell p-5 rounded-2xl space-y-4 text-xs">
                         <div class="border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
                             <h3 class="text-sm font-bold text-slate-900 dark:text-white">🎟️ Promo Codes &amp; Discount Manager</h3>
-                            <p class="text-slate-500 dark:text-gray-400 mt-0.5">Add, pause/activate, or remove discount promo codes.</p>
+                            <p class="text-slate-500 dark:text-gray-400 mt-0.5">Set discount %, optional usage limit, and expiry date.</p>
                         </div>
 
-                        <form onsubmit="createMasterCoupon(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                            <input type="text" id="masterCouponCode" required placeholder="Promo Code (e.g. NEXA20)" class="field-input sm:col-span-6 rounded-xl px-3.5 py-2.5 uppercase font-mono">
-                            <input type="number" id="masterCouponPct" required min="1" max="100" placeholder="Discount %" class="field-input sm:col-span-3 rounded-xl px-3.5 py-2.5 font-mono">
-                            <button type="submit" class="sm:col-span-3 bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold rounded-xl py-2.5 cursor-pointer transition">+ Add Code</button>
+                        <form onsubmit="createMasterCoupon(event)" class="space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                <input type="text" id="masterCouponCode" required placeholder="Code (e.g. NEXA20)" class="field-input sm:col-span-5 rounded-xl px-3.5 py-2.5 uppercase font-mono">
+                                <input type="number" id="masterCouponPct" required min="1" max="100" placeholder="Disc %" class="field-input sm:col-span-3 rounded-xl px-3.5 py-2.5 font-mono">
+                                <input type="number" id="masterCouponMaxUses" min="1" placeholder="Max Uses" class="field-input sm:col-span-4 rounded-xl px-3.5 py-2.5 font-mono">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                                <div class="sm:col-span-8 flex items-center gap-2">
+                                    <span class="text-[11px] text-slate-500 dark:text-gray-400 shrink-0">Expires:</span>
+                                    <input type="datetime-local" id="masterCouponExpiry" class="field-input w-full rounded-xl px-3 py-2 font-mono text-[11px]">
+                                </div>
+                                <button type="submit" class="sm:col-span-4 bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold rounded-xl py-2.5 cursor-pointer transition">+ Add Code</button>
+                            </div>
                         </form>
 
                         <div class="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-white/[0.08]">
                             <table class="w-full text-left text-xs">
                                 <thead class="table-head uppercase text-[10px] border-b">
                                     <tr>
-                                        <th class="py-2.5 px-3.5">Promo Code</th>
-                                        <th class="py-2.5 px-3.5">Discount</th>
-                                        <th class="py-2.5 px-3.5">Status</th>
-                                        <th class="py-2.5 px-3.5 text-right">Actions</th>
+                                        <th class="py-2.5 px-3">Code</th>
+                                        <th class="py-2.5 px-3">Discount</th>
+                                        <th class="py-2.5 px-3">Usage &amp; Expiry</th>
+                                        <th class="py-2.5 px-3">Status</th>
+                                        <th class="py-2.5 px-3 text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="masterCouponsTbody" class="divide-y table-divider">
-                                    <tr><td colspan="4" class="py-4 text-center text-slate-500 dark:text-gray-400">Loading promo codes...</td></tr>
+                                    <tr><td colspan="5" class="py-4 text-center text-slate-500 dark:text-gray-400">Loading promo codes...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -688,7 +711,7 @@
         </main>
     </div>
 
-    <!-- Multi-Channel Delivery Modal -->
+    <!-- Multi-Channel Delivery Modal (with n8n Webhook Option) -->
     <div id="deliveryModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="card-shell w-full max-w-lg rounded-2xl p-6 relative space-y-4">
             <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 dark:text-gray-400 dark:hover:text-white text-lg font-bold cursor-pointer">&times;</button>
@@ -715,11 +738,15 @@
                     <span>🌐 Save &amp; Approve on Website Track Order Portal</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-whatsapp" checked class="rounded text-[#1A73E8]">
+                    <input type="checkbox" id="ch-n8n" checked class="rounded text-emerald-600">
+                    <span>⚡ Auto-Send via n8n Webhook (Email / WhatsApp / Bot)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                    <input type="checkbox" id="ch-whatsapp" class="rounded text-[#1A73E8]">
                     <span>💬 Open WhatsApp Direct Delivery Message</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-email" checked class="rounded text-[#1A73E8]">
+                    <input type="checkbox" id="ch-email" class="rounded text-[#1A73E8]">
                     <span>📧 Open Gmail Delivery Draft</span>
                 </label>
             </div>
@@ -744,6 +771,7 @@
         const SUPABASE_URL = 'https://esqhansnosejkqapuhoo.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_FypTC1KRVE66YBURyEhT9A_H3fKhzLM';
         const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const N8N_WEBHOOK_STORAGE_KEY = 'greatnexa_n8n_delivery_webhook';
 
         let allProducts = [];
         let allOrders = [];
@@ -868,6 +896,7 @@
                 if (sec) sec.classList.toggle('hidden', key !== tabName);
             });
             if (tabName === 'coupons_tools') {
+                loadN8nWebhookInput();
                 loadReviewsModeration();
                 loadMasterCoupons();
             } else if (tabName === 'renewals_logs') {
@@ -877,6 +906,7 @@
 
         async function checkAdminSession() {
             updateThemeToggleLabels();
+            loadN8nWebhookInput();
             try {
                 const { data: { session } } = await _supabase.auth.getSession();
                 if (session && session.user) {
@@ -990,10 +1020,16 @@
         function renderProductsTable() {
             const tbody = document.getElementById('admin-products-tbody');
             const q = (document.getElementById('catalogSearchInput')?.value || '').toLowerCase().trim();
-            const items = allProducts.filter(p => !q || `${p.title} ${p.category} ${p.price}`.toLowerCase().includes(q));
+            const catFilter = document.getElementById('bulkPriceCategorySelect')?.value || 'all';
+
+            const items = allProducts.filter(p => {
+                if (catFilter !== 'all' && (p.category || '').toLowerCase() !== catFilter) return false;
+                if (!q) return true;
+                return `${p.title} ${p.category} ${p.price}`.toLowerCase().includes(q);
+            });
 
             if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">No dynamic products yet. Click "Load 10 Default Items" above or add one manually.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">No matching products found. Click "Load 10 Default Items" above or add one manually.</td></tr>`;
                 return;
             }
 
@@ -1069,8 +1105,14 @@
 
         async function applyBulkDiscountToCatalog(pctDelta) {
             if (!allProducts.length) return;
+            const catFilter = document.getElementById('bulkPriceCategorySelect')?.value || 'all';
+            const targets = allProducts.filter(p => catFilter === 'all' || (p.category || '').toLowerCase() === catFilter);
+            if (!targets.length) {
+                showAdminToast('No Items', `No products in "${catFilter}" category.`, '⚠️');
+                return;
+            }
             const multiplier = 1 + (pctDelta / 100);
-            for (const p of allProducts) {
+            for (const p of targets) {
                 const match = String(p.price || '').match(/([0-9,]+(?:\.[0-9]+)?)/);
                 if (!match) continue;
                 const currentVal = parseFloat(match[1].replace(/,/g, '')) || 0;
@@ -1078,8 +1120,9 @@
                 const nextPriceStr = String(p.price).replace(match[1], match[1].includes(',') ? nextVal.toLocaleString('en-US') : String(nextVal));
                 await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
             }
-            logAdminAction(`Applied ${pctDelta > 0 ? '+' : ''}${pctDelta}% bulk price adjustment`);
-            showAdminToast('Bulk Updated', `All prices adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '✓');
+            const scopeLabel = catFilter === 'all' ? 'all categories' : `"${catFilter}"`;
+            logAdminAction(`Applied ${pctDelta > 0 ? '+' : ''}${pctDelta}% bulk price adjustment to ${scopeLabel}`);
+            showAdminToast('Bulk Updated', `${targets.length} item(s) in ${scopeLabel} adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '✓');
             loadProducts();
         }
 
@@ -1176,8 +1219,64 @@
         }
 
         // ==========================================
-        // 2. ORDERS, MANUAL ORDER & DELIVERY
+        // 2. ORDERS, MANUAL ORDER & DELIVERY (+ N8N)
         // ==========================================
+        function loadN8nWebhookInput() {
+            const input = document.getElementById('n8nWebhookUrlInput');
+            if (!input) return;
+            const saved = localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || '';
+            if (saved) input.value = saved;
+        }
+
+        function saveN8nWebhookUrl() {
+            const input = document.getElementById('n8nWebhookUrlInput');
+            if (!input) return;
+            const url = input.value.trim();
+            localStorage.setItem(N8N_WEBHOOK_STORAGE_KEY, url);
+            logAdminAction(url ? `Saved n8n webhook URL (${url})` : 'Cleared n8n webhook URL');
+            showAdminToast('Webhook Saved', url ? 'n8n auto-delivery endpoint saved.' : 'Webhook cleared.', '⚡');
+        }
+
+        async function triggerN8nDeliveryWebhook(order, deliveryData) {
+            const webhookUrl = (localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || document.getElementById('n8nWebhookUrlInput')?.value || '').trim();
+            if (!webhookUrl) {
+                showAdminToast('n8n Not Set', 'Add an n8n Webhook URL in Promo Codes & Tools first.', '⚠️');
+                return false;
+            }
+            const rawPhone = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
+            const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
+
+            const payload = {
+                event: 'order_delivered',
+                timestamp: new Date().toISOString(),
+                order_id: order.id,
+                customer_name: order.customer_name || 'Customer',
+                email: order.email || '',
+                phone: order.phone || '',
+                whatsapp: waPhone,
+                product_name: order.product_name || '',
+                price: order.price || '',
+                trx_id: order.trx_id || '',
+                status: 'approved',
+                delivery_data: deliveryData || ''
+            };
+
+            try {
+                const resp = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                logAdminAction(`Sent order #${order.id} payload to n8n webhook`);
+                return true;
+            } catch (err) {
+                logAdminAction(`n8n webhook failed for order #${order.id}: ${err.message}`);
+                showAdminToast('n8n Error', `Webhook failed: ${err.message}`, '⚠️');
+                return false;
+            }
+        }
+
         async function createManualOrderRecord(e) {
             e.preventDefault();
             const name = document.getElementById('mo-name').value.trim();
@@ -1348,6 +1447,9 @@
             if (document.getElementById('ch-website').checked) {
                 await _supabase.from('orders').update({ status: 'approved', delivery_data: creds }).eq('id', order.id);
             }
+            if (document.getElementById('ch-n8n').checked) {
+                await triggerN8nDeliveryWebhook(order, creds);
+            }
             if (document.getElementById('ch-email').checked && order.email) {
                 window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + order.product_name)}&body=${encodeURIComponent(creds || 'Your order has been approved.')}`, '_blank');
             }
@@ -1378,7 +1480,7 @@
         }
 
         // ==========================================
-        // 3. PROMO CODES, ANNOUNCEMENTS & REVIEWS
+        // 3. PROMO CODES (MAX USES & EXPIRY), BANNER & REVIEWS
         // ==========================================
         async function publishSiteAnnouncement() {
             const msg = document.getElementById('siteBannerInput').value.trim();
@@ -1396,48 +1498,100 @@
             showAdminToast('Disabled', 'Notice banner hidden.', '✓');
         }
 
+        function isCouponExpired(coupon) {
+            if (!coupon || !coupon.expires_at) return false;
+            return new Date(coupon.expires_at).getTime() < Date.now();
+        }
+
+        function isCouponLimitReached(coupon) {
+            if (!coupon || !coupon.max_uses) return false;
+            return (Number(coupon.used_count) || 0) >= Number(coupon.max_uses);
+        }
+
         async function loadMasterCoupons() {
             const tbody = document.getElementById('masterCouponsTbody');
             const { data } = await _supabase.from('coupons').select('*').order('created_at', { ascending: false });
             allCoupons = data || [];
-            document.getElementById('statActiveCoupons').textContent = String(allCoupons.filter(c => c.is_active).length);
+            const activeValidCount = allCoupons.filter(c => c.is_active && !isCouponExpired(c) && !isCouponLimitReached(c)).length;
+            document.getElementById('statActiveCoupons').textContent = String(activeValidCount);
 
             if (!tbody) return;
             if (allCoupons.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-slate-500 dark:text-gray-400">No promo codes yet. Add one above.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-500 dark:text-gray-400">No promo codes yet. Add one above.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = allCoupons.map(c => `
-                <tr class="row-hover">
-                    <td class="py-2.5 px-3.5 font-mono font-bold text-[#1A73E8] dark:text-indigo-300 click-copy" onclick="copyText('${c.code}')">${c.code}</td>
-                    <td class="py-2.5 px-3.5 font-mono text-slate-700 dark:text-gray-200">${c.discount_pct}% OFF</td>
-                    <td class="py-2.5 px-3.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.is_active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-slate-200 text-slate-600 dark:bg-gray-700 dark:text-gray-400'}">
-                            ${c.is_active ? 'ACTIVE' : 'PAUSED'}
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-3.5 text-right space-x-1.5">
-                        <button type="button" onclick="toggleCouponStatus(${c.id}, ${!c.is_active})" class="px-2.5 py-1 rounded-lg chip-btn font-medium cursor-pointer">
-                            ${c.is_active ? 'Pause' : 'Activate'}
-                        </button>
-                        <button type="button" onclick="deleteMasterCoupon(${c.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">
-                            Remove
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = allCoupons.map(c => {
+                const expired = isCouponExpired(c);
+                const maxed = isCouponLimitReached(c);
+                const used = Number(c.used_count) || 0;
+                const usageText = c.max_uses ? `${used}/${c.max_uses} uses` : `${used} uses`;
+                const expiryText = c.expires_at ? new Date(c.expires_at).toLocaleDateString() : 'No expiry';
+
+                let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 text-slate-600 dark:bg-gray-700 dark:text-gray-400">PAUSED</span>`;
+                if (expired) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">EXPIRED</span>`;
+                } else if (maxed) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">LIMIT REACHED</span>`;
+                } else if (c.is_active) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">ACTIVE</span>`;
+                }
+
+                return `
+                    <tr class="row-hover">
+                        <td class="py-2.5 px-3 font-mono font-bold text-[#1A73E8] dark:text-indigo-300 click-copy" onclick="copyText('${c.code}')">${c.code}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-700 dark:text-gray-200">${c.discount_pct}% OFF</td>
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500 dark:text-gray-400">
+                            <div>${usageText}</div>
+                            <div>${expiryText}</div>
+                        </td>
+                        <td class="py-2.5 px-3">${statusBadge}</td>
+                        <td class="py-2.5 px-3 text-right space-x-1">
+                            <button type="button" onclick="toggleCouponStatus(${c.id}, ${!c.is_active})" class="px-2.5 py-1 rounded-lg chip-btn font-medium cursor-pointer">
+                                ${c.is_active ? 'Pause' : 'Activate'}
+                            </button>
+                            <button type="button" onclick="deleteMasterCoupon(${c.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         async function createMasterCoupon(e) {
             e.preventDefault();
             const code = document.getElementById('masterCouponCode').value.trim().toUpperCase();
             const pct = parseFloat(document.getElementById('masterCouponPct').value);
-            const { error } = await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
+            const maxUsesRaw = document.getElementById('masterCouponMaxUses').value.trim();
+            const expiryRaw = document.getElementById('masterCouponExpiry').value;
+
+            const payload = {
+                code,
+                discount_pct: pct,
+                is_active: true,
+                used_count: 0,
+                max_uses: maxUsesRaw ? parseInt(maxUsesRaw, 10) : null,
+                expires_at: expiryRaw ? new Date(expiryRaw).toISOString() : null
+            };
+
+            let { error } = await _supabase.from('coupons').insert([payload]);
+
+            // Fallback if max_uses / expires_at columns have not been added in Supabase yet
+            if (error && (error.message.includes('max_uses') || error.message.includes('expires_at') || error.message.includes('used_count'))) {
+                const fallbackRes = await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
+                error = fallbackRes.error;
+                if (!error) {
+                    showAdminToast('Saved (Basic)', 'Add max_uses & expires_at columns in Supabase coupons table for full tracking.', 'ℹ️');
+                }
+            }
+
             if (error) {
                 showAdminToast('Error', error.message, '⚠️');
             } else {
                 document.getElementById('masterCouponCode').value = '';
                 document.getElementById('masterCouponPct').value = '';
+                document.getElementById('masterCouponMaxUses').value = '';
+                document.getElementById('masterCouponExpiry').value = '';
                 logAdminAction(`Created promo code ${code} (${pct}% OFF)`);
                 showAdminToast('Promo Added', `${code} (${pct}% OFF) created.`, '🎟️');
                 loadMasterCoupons();
