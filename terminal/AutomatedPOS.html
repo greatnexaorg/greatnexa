@@ -199,7 +199,7 @@
 </head>
 <body class="antialiased selection:bg-cyan-500 selection:text-white">
 
-  <!-- ADMIN PASSWORD AUTHENTICATION GATE (Exact match with admin.html security) -->
+  <!-- ADMIN PASSWORD AUTHENTICATION GATE -->
   <div id="admin-auth-gate" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#02040a]/95 backdrop-blur-xl text-white p-4">
     <div id="auth-gate-loading" class="text-center space-y-3">
       <div class="w-14 h-14 mx-auto bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-2xl animate-pulse">
@@ -219,7 +219,7 @@
       <form onsubmit="handlePosAdminLogin(event)" class="space-y-4 text-left">
         <div>
           <label class="block text-[11px] font-mono text-gray-400 mb-1">Admin Email</label>
-          <input type="email" id="posAdminEmail" required placeholder="admin@greatnexa.com"
+          <input type="email" id="posAdminEmail" required placeholder="greatnexaorg@gmail.com"
                  class="w-full text-xs font-mono bg-[#0b1324] border border-white/15 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500">
         </div>
         
@@ -243,8 +243,9 @@
       </form>
 
       <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-gray-400">
-        <a href="admin.html" class="text-cyan-400 hover:underline">← Admin Suite</a>
-        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="/admin.html" class="text-cyan-400 hover:underline">← Master Admin</a>
+        <a href="/terminal/admin.html" class="text-indigo-400 hover:underline">Terminal Admin</a>
+        <a href="/" class="hover:text-white">Home</a>
       </div>
     </div>
   </div>
@@ -300,6 +301,7 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">পেমেন্ট মাধ্যম</label>
           <select id="due-collect-method" onchange="toggleCustomInput(this.value, 'due-collect-method-custom')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
             <option value="Cash (নগদ)">Cash (নগদ)</option>
+            <option value="ShurjoPay">ShurjoPay Gateway</option>
             <option value="bKash">bKash</option>
             <option value="Nagad">Nagad</option>
             <option value="Islami Bank Cellfin">Islami Bank Cellfin</option>
@@ -690,8 +692,9 @@
           <span class="block text-[10px] text-cyan-400 font-medium leading-none">Enterprise POS &amp; ERP</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="switchTab('new-invoice')" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-extrabold shadow">+ নতুন বিল</button>
+      <div class="flex items-center gap-1.5">
+        <a href="/admin.html" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold shadow">Admin ↗</a>
+        <button onclick="switchTab('new-invoice')" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-extrabold shadow">+ বিল</button>
         <button onclick="toggleMobileSidebar()" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -714,6 +717,12 @@
         </div>
 
         <div class="p-4 space-y-2">
+          <!-- Master Admin প্যানেলে যাওয়ার ডিরেক্ট বাটন -->
+          <a href="/admin.html" class="w-full py-2 px-3.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 font-bold text-xs flex items-center justify-between transition">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-gauge-high"></i> Master Admin প্যানেলে যান</span>
+            <span>↗</span>
+          </a>
+
           <button onclick="switchTab('new-invoice')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-plus-circle"></i><span>নতুন বিল (New Bill)</span>
           </button>
@@ -767,8 +776,8 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <a href="admin.html" class="flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-400 py-2 rounded-xl border border-slate-800 transition">
-            <i class="fa-solid fa-shield-halved"></i><span>Admin Suite</span>
+          <a href="/admin.html" class="flex items-center justify-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-400 py-2 rounded-xl border border-slate-800 transition">
+            <i class="fa-solid fa-shield-halved"></i><span>Master Admin</span>
           </a>
           <button type="button" onclick="handlePosLogout()" class="flex items-center justify-center gap-1.5 text-xs font-bold bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white py-2 rounded-xl border border-rose-500/30 transition cursor-pointer">
             <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
@@ -787,6 +796,9 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">বিক্রি, ক্রয়মূল্য, খরচ, নিট লাভ, স্টক ভ্যালু ও ডেইলি ক্যাশ রেজিস্টার</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <a href="/admin.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Master Admin
+            </a>
             <select id="dashboard-period-filter" onchange="renderDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800">
               <option value="ALL">সব সময়ের হিসাব</option>
               <option value="TODAY">আজকের হিসাব</option>
@@ -809,7 +821,7 @@
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
             <p class="text-[11px] font-bold text-emerald-600 uppercase">নগদ ও পেমেন্ট আদায়</p>
             <h3 id="kpi-total-paid" class="text-xl font-extrabold text-emerald-600 mt-1">৳ 0</h3>
-            <p class="text-[11px] text-slate-500 mt-2">Cash, bKash, Bank &amp; Pay</p>
+            <p class="text-[11px] text-slate-500 mt-2">Cash, ShurjoPay &amp; Bank</p>
           </div>
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
             <p class="text-[11px] font-bold text-rose-600 uppercase">কাস্টমার বাকি</p>
@@ -1174,6 +1186,7 @@
                   <label class="block text-xs font-semibold text-slate-400 mb-1">পেমেন্ট মাধ্যম</label>
                   <select id="bill-pay-method" onchange="handlePaymentMethodChange()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold text-white">
                     <option value="Cash (নগদ)">Cash (নগদ)</option>
+                    <option value="ShurjoPay">ShurjoPay Gateway</option>
                     <option value="bKash">bKash (01870-978004)</option>
                     <option value="Nagad">Nagad (01870-978004)</option>
                     <option value="Islami Bank Cellfin">Islami Bank Cellfin</option>
@@ -1703,11 +1716,11 @@
         </div>
       </section>
 
-      <!-- TAB 9: SETTINGS & BACKUP -->
+      <!-- TAB 9: SETTINGS, GITHUB CLOUD ASSETS & BACKUP -->
       <section id="tab-settings" class="tab-section hidden space-y-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">প্রতিষ্ঠানের সেটিংস, লোগো, সিল ও ডেটা ব্যাকআপ</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ব্র্যান্ড তথ্য, অটো/আপলোড সিল ও স্বাক্ষর এবং সম্পূর্ণ অফলাইন ব্যাকআপ</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">প্রতিষ্ঠানের সেটিংস, GitHub ও ডিভাইস লোগো-সিল এবং ব্যাকআপ</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ব্র্যান্ড তথ্য, GitHub Cloud সিঙ্ক অথবা ডিভাইস থেকে লোগো, সিল ও স্বাক্ষর এবং ব্যাকআপ</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1755,46 +1768,76 @@
               <textarea id="set-terms" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
             </div>
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-              <i class="fa-solid fa-check-circle text-cyan-400 mr-1.5"></i> সেটিংস সেভ করুন
+              <i class="fa-solid fa-check-circle text-cyan-400 mr-1.5"></i> সেটিংস ও Cloud সিঙ্ক সেভ করুন
             </button>
           </form>
 
           <div class="lg:col-span-5 space-y-6">
             <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                 <h3 class="text-base font-bold text-slate-900">লোগো, সিল ও সাক্ষর</h3>
-                <label class="inline-flex items-center gap-2 text-xs font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-lg border border-cyan-200 cursor-pointer">
-                  <input type="checkbox" id="set-auto-seal-sign" onchange="toggleAutoSealSign(this.checked)" class="rounded text-cyan-600" />
-                  <span>অটো সিল ও সাক্ষর</span>
-                </label>
+                <div class="flex items-center gap-2">
+                  <!-- GitHub Cloud Assets Toggle Switch -->
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 cursor-pointer select-none" title="অন করলে সব ডিভাইসে GitHub URL থেকে লোগো, সিল ও স্বাক্ষর লোড হবে">
+                    <input type="checkbox" id="set-use-github-assets" onchange="toggleGithubAssetsMode(this.checked)" class="rounded text-indigo-600" />
+                    <i class="fa-brands fa-github"></i><span>GitHub সিঙ্ক</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-lg border border-cyan-200 cursor-pointer select-none">
+                    <input type="checkbox" id="set-auto-seal-sign" onchange="toggleAutoSealSign(this.checked)" class="rounded text-cyan-600" />
+                    <span>অটো সিল</span>
+                  </label>
+                </div>
               </div>
+
+              <!-- GitHub URLs Box (Shown when GitHub Sync Toggle is ON) -->
+              <div id="github-assets-url-box" class="hidden p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-indigo-950 flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub Raw Image URLs (সব ডিভাইসের জন্য)</span>
+                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Multi-Device Ready</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">GitHub Logo URL</label>
+                  <input type="url" id="set-gh-logo-url" oninput="updateGithubAssetUrl('githubLogoUrl', this.value)" placeholder="https://raw.githubusercontent.com/.../logo.png" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white font-mono text-[11px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">GitHub Seal (সিল) URL</label>
+                  <input type="url" id="set-gh-seal-url" oninput="updateGithubAssetUrl('githubSealUrl', this.value)" placeholder="https://raw.githubusercontent.com/.../seal.png" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white font-mono text-[11px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">GitHub Signature (স্বাক্ষর) URL</label>
+                  <input type="url" id="set-gh-sign-url" oninput="updateGithubAssetUrl('githubSignUrl', this.value)" placeholder="https://raw.githubusercontent.com/.../sign.png" class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white font-mono text-[11px]" />
+                </div>
+                <p class="text-[10.5px] text-indigo-800">টিপস: উপরের URL গুলো দিলে যেকোনো মোবাইল বা পিসি থেকে লগইন করলে অটোমেটিক সিল, স্বাক্ষর ও লোগো চলে আসবে।</p>
+              </div>
+
+              <!-- Device Upload Controls (Always Available) -->
               <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div id="settings-logo-preview" class="w-14 h-14 rounded-2xl bg-slate-950 p-1.5 flex items-center justify-center border border-cyan-500/40 shrink-0"></div>
                 <div class="space-y-1">
-                  <p class="text-xs font-bold">১. প্রতিষ্ঠানের লোগো</p>
+                  <p class="text-xs font-bold">১. প্রতিষ্ঠানের লোগো (Device / GitHub)</p>
                   <div class="flex gap-1.5">
-                    <label class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">আপলোড<input type="file" accept="image/*" onchange="handleAssetUpload(event, 'customLogoDataUrl', 'নতুন লোগো সেভ হয়েছে!')" class="hidden" /></label>
-                    <button type="button" onclick="resetAsset('customLogoDataUrl', 'ডিফল্ট GN লোগো রিস্টোর হয়েছে')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">ডিফল্ট GN</button>
+                    <label class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">ডিভাইস আপলোড<input type="file" accept="image/*" onchange="handleAssetUpload(event, 'customLogoDataUrl', 'নতুন লোগো সেভ হয়েছে!')" class="hidden" /></label>
+                    <button type="button" onclick="resetAsset('customLogoDataUrl', 'ডিফল্ট/GitHub লোগো রিস্টোর হয়েছে')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">রিসেট</button>
                   </div>
                 </div>
               </div>
               <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div id="settings-seal-preview" class="w-16 h-16 rounded-xl bg-slate-50 p-1 flex items-center justify-center border border-slate-200 shrink-0"></div>
                 <div class="space-y-1">
-                  <p class="text-xs font-bold">২. প্রতিষ্ঠানের সিল</p>
+                  <p class="text-xs font-bold">২. প্রতিষ্ঠানের সিল (Device / GitHub)</p>
                   <div class="flex gap-1.5">
                     <label class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer">সিল আপলোড<input type="file" accept="image/*" onchange="handleAssetUpload(event, 'customSealDataUrl', 'কাস্টম সিল সেভ হয়েছে!')" class="hidden" /></label>
-                    <button type="button" onclick="resetAsset('customSealDataUrl', 'অটো সিল সক্রিয়')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">অটো সিল</button>
+                    <button type="button" onclick="resetAsset('customSealDataUrl', 'সিল রিসেট হয়েছে')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">রিসেট</button>
                   </div>
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <div id="settings-sign-preview" class="w-24 h-14 rounded-xl bg-slate-50 p-1 flex items-center justify-center border border-slate-200 shrink-0"></div>
                 <div class="space-y-1">
-                  <p class="text-xs font-bold">৩. অনুমোদিত সাক্ষর</p>
+                  <p class="text-xs font-bold">৩. অনুমোদিত সাক্ষর (Device / GitHub)</p>
                   <div class="flex gap-1.5">
                     <label class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">সাক্ষর আপলোড<input type="file" accept="image/*" onchange="handleAssetUpload(event, 'customSignDataUrl', 'কাস্টম সাক্ষর সেভ হয়েছে!')" class="hidden" /></label>
-                    <button type="button" onclick="resetAsset('customSignDataUrl', 'অটো সাক্ষর সক্রিয়')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">অটো সাক্ষর</button>
+                    <button type="button" onclick="resetAsset('customSignDataUrl', 'সাক্ষর রিসেট হয়েছে')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">রিসেট</button>
                   </div>
                 </div>
               </div>
@@ -1838,9 +1881,10 @@
     `;
 
     const SUPABASE_URL = 'https://esqhansnosejkqapuhoo.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzcWhhbnNub3NlamtxYXB1aG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MDk0MDMsImV4cCI6MjEwMjI4NTQwM30.ePcRYy5_B193R4S1MXw3slF5amFseCv1sSCAUyH59ok';
+    const SUPABASE_ANON_KEY = 'sb_publishable_FypTC1KRVE66YBURyEhT9A_H3fKhzLM';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const STORAGE_KEY = 'greatnexa_erp_v3_state';
+    const MASTER_ADMIN_POS_BRIDGE_KEY = 'greatnexa_pos_inventory';
     let currentAdminUserEmail = '';
     let isSupabaseConnected = false;
 
@@ -1856,6 +1900,10 @@
         paymentInfo: 'bKash / Nagad: 01870-978004 | Islami Bank Cellfin: 01870-978004 | Binance Pay UID: 520327779',
         terms: '১. পেমেন্ট নিশ্চিত হওয়ার পর ডিজিটাল প্রোডাক্ট/সার্ভিস ডেলিভারি প্রদান করা হয়।\n২. ওয়ারেন্টি ও সাপোর্টের জন্য ইনভয়েস এবং সিরিয়াল নম্বর সংরক্ষণ করুন।',
         autoSealAndSign: true,
+        useGithubAssets: true,
+        githubLogoUrl: 'https://raw.githubusercontent.com/greatnexa/greatnexa.github.io/main/favicon.png',
+        githubSealUrl: 'https://raw.githubusercontent.com/greatnexa/greatnexa.github.io/main/assets/seal.png',
+        githubSignUrl: 'https://raw.githubusercontent.com/greatnexa/greatnexa.github.io/main/assets/signature.png',
         customLogoDataUrl: '',
         customSealDataUrl: '',
         customSignDataUrl: ''
@@ -1959,8 +2007,12 @@
     }
 
     function getLogoHTML() {
-      return appState.settings.customLogoDataUrl
-        ? `<img src="${appState.settings.customLogoDataUrl}" alt="Logo" class="w-full h-full object-contain rounded-lg" />`
+      const s = appState.settings;
+      if (s.useGithubAssets && s.githubLogoUrl && /^https?:\/\//i.test(s.githubLogoUrl.trim())) {
+        return `<img src="${escapeHTML(s.githubLogoUrl.trim())}" onerror="this.onerror=null;this.parentElement.innerHTML=DEFAULT_GN_LOGO_SVG" alt="Logo" class="w-full h-full object-contain rounded-lg" />`;
+      }
+      return s.customLogoDataUrl
+        ? `<img src="${s.customLogoDataUrl}" alt="Logo" class="w-full h-full object-contain rounded-lg" />`
         : DEFAULT_GN_LOGO_SVG;
     }
 
@@ -2004,6 +2056,9 @@
 
     function getSealHTML(dateStr) {
       const s = appState.settings;
+      if (s.useGithubAssets && s.githubSealUrl && /^https?:\/\//i.test(s.githubSealUrl.trim())) {
+        return `<img src="${escapeHTML(s.githubSealUrl.trim())}" onerror="this.style.display='none'" alt="Seal" class="w-20 h-20 object-contain" />`;
+      }
       if (s.customSealDataUrl) return `<img src="${s.customSealDataUrl}" alt="Seal" class="w-20 h-20 object-contain" />`;
       if (s.autoSealAndSign) return getAutoStampSVG(s.companyName, s.address, dateStr);
       return '';
@@ -2011,6 +2066,9 @@
 
     function getSignatureHTML() {
       const s = appState.settings;
+      if (s.useGithubAssets && s.githubSignUrl && /^https?:\/\//i.test(s.githubSignUrl.trim())) {
+        return `<img src="${escapeHTML(s.githubSignUrl.trim())}" onerror="this.style.display='none'" alt="Signature" class="h-12 max-w-full object-contain" />`;
+      }
       if (s.customSignDataUrl) return `<img src="${s.customSignDataUrl}" alt="Signature" class="h-12 max-w-full object-contain" />`;
       if (s.autoSealAndSign) return getAutoSignatureSVG(s.signatoryName);
       return '';
@@ -2143,7 +2201,7 @@
       const periodPurchases = appState.purchases.filter(p => filterByPeriod(p.date, period));
 
       let totalSales = 0, totalPaid = 0, totalDue = 0, grossProfit = 0, dueCount = 0;
-      const methodTotals = { 'Cash (নগদ)': 0, 'bKash': 0, 'Nagad': 0, 'Islami Bank Cellfin': 0, 'Binance Pay': 0, 'Bank Transfer': 0, 'Other Methods': 0 };
+      const methodTotals = { 'Cash (নগদ)': 0, 'ShurjoPay': 0, 'bKash': 0, 'Nagad': 0, 'Islami Bank Cellfin': 0, 'Binance Pay': 0, 'Bank Transfer': 0, 'Other Methods': 0 };
 
       activeInvoices.forEach(inv => {
         totalSales += Number(inv.grandTotal) || 0;
@@ -2233,7 +2291,6 @@
       }).join('');
     }
 
-    // POS BILLING
     function generateNextInvoiceNumber() {
       const year = new Date().getFullYear();
       let bump = appState.invoices.length + 1;
@@ -2590,7 +2647,6 @@
         };
         _supabase.from('pos_invoices').upsert([invoicePayload], { onConflict: 'invoice_no' }).then(({ error }) => {
           if (error) {
-            // Fallback without optional columns if SQL migration not run yet
             delete invoicePayload.client_whatsapp;
             delete invoicePayload.client_email;
             _supabase.from('pos_invoices').upsert([invoicePayload], { onConflict: 'invoice_no' }).then(({ error: err2 }) => {
@@ -2658,7 +2714,6 @@
       });
     }
 
-    // QUOTATIONS
     function renderQuotationsTab() {
       document.getElementById('quote-no').value = `QT-${new Date().getFullYear()}-${String(appState.quotations.length + 1).padStart(3, '0')}`;
       renderQuoteDraftList();
@@ -2732,7 +2787,6 @@
       showToast(`${q.quoteNo} কোটেশন বিলে রূপান্তর হয়েছে!`, 'success');
     }
 
-    // PRINT PAD
     function getInvoiceStatusInfo(inv) {
       if (inv._isQuote) return { code: 'Quote', label: 'QUOTATION', badgeClass: 'bg-cyan-100 text-cyan-800 border border-cyan-300' };
       if (inv.isReturned) return { code: 'Returned', label: 'RETURNED', badgeClass: 'bg-slate-200 text-slate-700' };
@@ -2882,7 +2936,6 @@
       document.getElementById('pad-pay-method').textContent = inv.paymentMethod;
       document.getElementById('pad-delivery-status-val').textContent = inv.deliveryStatus || 'Delivered';
 
-      // Ultra-simple, clean & fast-scannable QR payload (shows PAID if settled, or DUE amount if unpaid)
       const qrStatusText = (Number(inv.dueAmount) || 0) <= 0 ? 'PAID' : `DUE: ${inv.dueAmount}`;
       const qrPlainText = `${s.companyName} | ${inv.invoiceNo} | Total: ${inv.grandTotal} | ${qrStatusText}`;
       const baseHref = (window.location.href && window.location.href.startsWith('http'))
@@ -3076,7 +3129,7 @@
       if (!inv || !(inv.clientWhatsapp || '').trim() || Number(inv.dueAmount) <= 0) return;
       const rawPhone = String(inv.clientWhatsapp).replace(/[^0-9]/g, '');
       const waPhone = rawPhone.length >= 10 ? (rawPhone.startsWith('88') ? rawPhone : '88' + rawPhone) : '';
-      if (!waPhone) { showToast('সঠিক WhatsApp নম্বর দেওয়া নেই!', 'error'); return; }
+      if (!waPhone) { showToast('সঠিক WhatsApp নম্বর দেওয়া নেই!', 'error'); return; }
       const msg = buildInvoiceShareMessage(inv);
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -3103,7 +3156,6 @@
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // LEDGER, BAKI KHATA, ADVANCE & STATEMENT
     function setInvoiceFilter(filter) { currentInvoiceFilter = filter; renderInvoicesLedger(); }
 
     function renderInvoicesLedger() {
@@ -3299,7 +3351,6 @@
     function printCustomerStatement() { document.body.classList.add('printing-statement'); document.body.classList.remove('print-thermal', 'printing-sticker'); window.print(); }
     function closeStatementModal() { document.body.classList.remove('printing-statement'); document.getElementById('statement-print-modal').classList.add('hidden'); document.getElementById('statement-print-modal').classList.remove('flex'); }
 
-    // PURCHASES
     let userEditedSupplierPaid = false;
     function renderPurchasesTab() {
       document.getElementById('pur-voucher-no').value = `PUR-${new Date().getFullYear()}-${String(appState.purchases.length + 1).padStart(3, '0')}`;
@@ -3396,7 +3447,6 @@
       saveState(); closeSupplierDueModal(); renderPurchasesTab(); renderDashboard(); showToast('সাপ্লায়ার পেমেন্ট সেভ হয়েছে!', 'success');
     }
 
-    // WARRANTY VAULT
     function renderWarrantyVault() {
       const q = (document.getElementById('warranty-search-input').value || '').toLowerCase().trim();
       const rows = [];
@@ -3424,7 +3474,6 @@
         }).join('');
     }
 
-    // EXPENSES
     function renderExpensesTab() {
       document.getElementById('exp-date').value = new Date().toISOString().slice(0, 10);
       document.getElementById('expenses-tbody').innerHTML = appState.expenses.length === 0
@@ -3463,7 +3512,6 @@
       });
     }
 
-    // PRODUCTS, FREE DOWNLOAD & BARCODE STICKERS
     function toggleProductFreeFields(isFree) {
       if (isFree) { document.getElementById('prod-buy-price').value = 0; document.getElementById('prod-price').value = 0; document.getElementById('prod-category').value = 'Free Resource'; }
     }
@@ -3617,15 +3665,53 @@
       }).join('');
     }
 
-    // SETTINGS & BACKUP
     function populateSettingsForm() {
       const s = appState.settings;
-      document.getElementById('set-company-name').value = s.companyName; document.getElementById('set-tagline').value = s.tagline;
-      document.getElementById('set-signatory-name').value = s.signatoryName || ''; document.getElementById('set-phone').value = s.phone;
-      document.getElementById('set-email').value = s.email; document.getElementById('set-website').value = s.website;
-      document.getElementById('set-address').value = s.address; document.getElementById('set-payment-info').value = s.paymentInfo;
-      document.getElementById('set-terms').value = s.terms; document.getElementById('set-auto-seal-sign').checked = Boolean(s.autoSealAndSign);
+      document.getElementById('set-company-name').value = s.companyName;
+      document.getElementById('set-tagline').value = s.tagline;
+      document.getElementById('set-signatory-name').value = s.signatoryName || '';
+      document.getElementById('set-phone').value = s.phone;
+      document.getElementById('set-email').value = s.email;
+      document.getElementById('set-website').value = s.website;
+      document.getElementById('set-address').value = s.address;
+      document.getElementById('set-payment-info').value = s.paymentInfo;
+      document.getElementById('set-terms').value = s.terms;
+      document.getElementById('set-auto-seal-sign').checked = Boolean(s.autoSealAndSign);
+
+      const useGh = Boolean(s.useGithubAssets);
+      document.getElementById('set-use-github-assets').checked = useGh;
+      document.getElementById('github-assets-url-box').classList.toggle('hidden', !useGh);
+      document.getElementById('set-gh-logo-url').value = s.githubLogoUrl || '';
+      document.getElementById('set-gh-seal-url').value = s.githubSealUrl || '';
+      document.getElementById('set-gh-sign-url').value = s.githubSignUrl || '';
+
       renderAllLogosAndBranding();
+    }
+
+    function toggleGithubAssetsMode(enabled) {
+      appState.settings.useGithubAssets = Boolean(enabled);
+      document.getElementById('github-assets-url-box').classList.toggle('hidden', !enabled);
+      saveState();
+      renderAllLogosAndBranding();
+      syncSettingsToSupabase();
+      showToast(enabled ? 'GitHub Cloud লোগো-সিল সক্রিয় করা হয়েছে!' : 'ডিভাইস / লোকাল লোগো-সিল মোড সক্রিয়!', 'info');
+    }
+
+    function updateGithubAssetUrl(field, val) {
+      appState.settings[field] = String(val || '').trim();
+      saveState();
+      renderAllLogosAndBranding();
+    }
+
+    async function syncSettingsToSupabase() {
+      if (!isSupabaseConnected) return;
+      try {
+        await _supabase.from('pos_settings').upsert([{
+          id: 'main_brand_settings',
+          settings_json: appState.settings,
+          updated_at: new Date().toISOString()
+        }], { onConflict: 'id' });
+      } catch (_) {}
     }
 
     function handleSaveSettings(e) {
@@ -3640,17 +3726,49 @@
       appState.settings.paymentInfo = document.getElementById('set-payment-info').value.trim();
       appState.settings.terms = document.getElementById('set-terms').value.trim();
       appState.settings.autoSealAndSign = document.getElementById('set-auto-seal-sign').checked;
-      saveState(); renderAllLogosAndBranding(); showToast('সেটিংস সেভ হয়েছে!', 'success');
+      appState.settings.useGithubAssets = document.getElementById('set-use-github-assets').checked;
+      appState.settings.githubLogoUrl = document.getElementById('set-gh-logo-url').value.trim();
+      appState.settings.githubSealUrl = document.getElementById('set-gh-seal-url').value.trim();
+      appState.settings.githubSignUrl = document.getElementById('set-gh-sign-url').value.trim();
+
+      saveState();
+      renderAllLogosAndBranding();
+      syncSettingsToSupabase();
+      showToast('সেটিংস ও সব ডিভাইস সিঙ্ক সেভ হয়েছে!', 'success');
     }
 
-    function toggleAutoSealSign(en) { appState.settings.autoSealAndSign = Boolean(en); saveState(); renderAllLogosAndBranding(); }
+    function toggleAutoSealSign(en) {
+      appState.settings.autoSealAndSign = Boolean(en);
+      saveState();
+      renderAllLogosAndBranding();
+      syncSettingsToSupabase();
+    }
+
     function handleAssetUpload(e, field, msg) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { appState.settings[field] = ev.target.result; saveState(); renderAllLogosAndBranding(); showToast(msg, 'success'); };
+      r.onload = ev => {
+        appState.settings[field] = ev.target.result;
+        appState.settings.useGithubAssets = false;
+        const ghCb = document.getElementById('set-use-github-assets');
+        if (ghCb) ghCb.checked = false;
+        const ghBox = document.getElementById('github-assets-url-box');
+        if (ghBox) ghBox.classList.add('hidden');
+        saveState();
+        renderAllLogosAndBranding();
+        syncSettingsToSupabase();
+        showToast(msg, 'success');
+      };
       r.readAsDataURL(f);
     }
-    function resetAsset(field, msg) { appState.settings[field] = ''; saveState(); renderAllLogosAndBranding(); showToast(msg, 'info'); }
+
+    function resetAsset(field, msg) {
+      appState.settings[field] = '';
+      saveState();
+      renderAllLogosAndBranding();
+      syncSettingsToSupabase();
+      showToast(msg, 'info');
+    }
 
     function exportSalesCSV() {
       const headers = ['Invoice No', 'Date', 'Client', 'Phone', 'Grand Total', 'Paid', 'Due', 'EMI', 'Status'];
@@ -3685,7 +3803,6 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'AutomatedPOS.html'; a.click();
     }
 
-    // ADMIN ACCESS GUARD & SUPABASE SYNC (Matches admin.html security)
     function togglePosPasswordVisibility() {
       const inp = document.getElementById('posAdminPassword');
       const icon = document.getElementById('posEyeIcon');
@@ -3723,8 +3840,11 @@
 
     async function checkAdminRoleForUser(user) {
       if (!user) return false;
+      const emailLower = (user.email || '').toLowerCase();
+      if (emailLower === 'greatnexaorg@gmail.com' || emailLower === 'hridoykhan7581@gmail.com') {
+        return true;
+      }
       let isAuthorized = false;
-
       try {
         const { data: rpcIsAdmin, error: rpcErr } = await _supabase.rpc('is_admin');
         if (!rpcErr && rpcIsAdmin === true) {
@@ -3822,15 +3942,43 @@
       showPosAuthLogin();
     }
 
-    // Listen for logout in another tab (e.g., Admin Panel sign out)
     _supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT' || !session) {
         showPosAuthLogin();
       }
     });
 
+    function mergeMasterAdminPushedInventory() {
+      try {
+        const raw = localStorage.getItem(MASTER_ADMIN_POS_BRIDGE_KEY);
+        if (!raw) return;
+        const pushedList = JSON.parse(raw);
+        if (!Array.isArray(pushedList) || pushedList.length === 0) return;
+
+        pushedList.forEach(item => {
+          const exists = appState.products.some(p => (p.name || '').toLowerCase() === (item.name || '').toLowerCase());
+          if (!exists && item.name) {
+            appState.products.unshift({
+              id: item.id || ('pos-' + Date.now()),
+              name: item.name,
+              model: item.badge || 'WEB-ITEM',
+              category: item.category || 'Automation / Software',
+              buyPrice: 0,
+              price: Number(item.price) || 0,
+              stock: Number(item.stock) || 50,
+              warranty: 'Lifetime Access / Support',
+              isFree: Number(item.price) === 0,
+              downloadNote: 'Synced from Master Admin'
+            });
+          }
+        });
+      } catch (_) {}
+    }
+
     async function syncFromSupabase(showNotice = false) {
       const statusEl = document.getElementById('supabase-sync-status');
+      mergeMasterAdminPushedInventory();
+
       try {
         const { data: { session } } = await _supabase.auth.getSession();
         if (!session || !session.user) {
@@ -3844,6 +3992,14 @@
           statusEl.className = 'text-emerald-400 flex items-center gap-1.5 font-semibold';
           statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Supabase লাইভ';
         }
+
+        try {
+          const { data: setRow } = await _supabase.from('pos_settings').select('settings_json').eq('id', 'main_brand_settings').maybeSingle();
+          if (setRow && setRow.settings_json) {
+            appState.settings = { ...appState.settings, ...setRow.settings_json };
+            renderAllLogosAndBranding();
+          }
+        } catch (_) {}
 
         const { data: invRows } = await _supabase.from('pos_invoices').select('*').order('created_at', { ascending: false });
         if (Array.isArray(invRows) && invRows.length > 0) {
@@ -3874,6 +4030,7 @@
             isUnlimited: Number(p.stock) === -1 || Number(p.stock) >= 999999,
             warranty: p.warranty || 'No Warranty', isFree: Boolean(p.is_free), downloadNote: p.download_note || ''
           }));
+          mergeMasterAdminPushedInventory();
         }
 
         const { data: purRows } = await _supabase.from('pos_purchases').select('*').order('created_at', { ascending: false });
