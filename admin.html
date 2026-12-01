@@ -354,7 +354,7 @@
                     <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3.5">
                         <div>
                             <h3 id="product-form-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Add Product or Update Live Price</h3>
-                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Scans real website &amp; Supabase products—no fake items.</p>
+                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Reads from Supabase &amp; scans your website—no fake items.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" id="btnScanWebsiteSync" onclick="scanWebsiteAndSyncCatalog()" class="px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold shadow-sm cursor-pointer transition">
@@ -440,7 +440,7 @@
                                     Active Website Products (<span id="catalog-count-label">0</span>)
                                     <span id="catalog-source-tag" class="ml-2 text-[11px] font-mono font-normal text-[#1A73E8] dark:text-indigo-300">• Max 10 per slide</span>
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-gray-400">Shows exact products from Supabase (if present) or scanned from your website—never fake items.</p>
+                                <p class="text-xs text-slate-500 dark:text-gray-400">Shows exact products from Supabase (if present) or scanned from your website.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select id="bulkPriceCategorySelect" onchange="productSlidePage = 1; renderProductsTable()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
@@ -502,6 +502,28 @@
                             <span id="catalog-page-pills" class="flex items-center gap-1"></span>
                             <button type="button" id="btnNextSlide" onclick="changeProductSlide(1)" class="px-3 py-1.5 rounded-lg chip-btn font-semibold cursor-pointer">Next Slide ▶</button>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Built-in Website Templates (10 Items + Load to Form) -->
+                <div class="card-shell rounded-2xl overflow-hidden">
+                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08]">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-gray-200">Built-in Website Templates (10 Items)</h3>
+                        <p class="text-xs text-slate-500 dark:text-gray-400">Click "Load to Form" on any template to load its details into the form above and save.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-300">
+                            <thead class="table-head uppercase text-[11px] border-b">
+                                <tr>
+                                    <th class="py-2.5 px-4">Title</th>
+                                    <th class="py-2.5 px-4">Category</th>
+                                    <th class="py-2.5 px-4">Default Price</th>
+                                    <th class="py-2.5 px-4">Target</th>
+                                    <th class="py-2.5 px-4 text-center">Quick Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="website-reference-tbody" class="divide-y table-divider"></tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -778,6 +800,19 @@
         const POS_INVENTORY_STORAGE_KEY = 'greatnexa_pos_inventory';
         const MAX_PRODUCTS_PER_SLIDE = 10;
 
+        const WEBSITE_TEMPLATES_10 = [
+            { title: 'Gemini Advanced Pro 18 Month', category: 'subscriptions', page_target: 'store', price: '৳250', old_price: '৳650', badge: 'BEST SELLER', subtitle: 'AI Subscriptions', description: 'Shared or private premium access to Gemini Advanced Pro with full replacement warranty.', image_url: 'Google-Gemini-Logo.webp', action_label: 'Order Now' },
+            { title: 'ChatGPT Plus Pro (1 Month)', category: 'subscriptions', page_target: 'store', price: '৳490', old_price: '৳950', badge: 'AVAILABLE', subtitle: 'AI Subscriptions', description: 'Unlock GPT-4o, o1 reasoning, DALL-E and advanced data analysis with dedicated support.', image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80', action_label: 'Order Now' },
+            { title: 'Canva Pro Official Invite (1 Year)', category: 'subscriptions', page_target: 'store', price: '৳149', old_price: '৳500', badge: 'CREATOR PICK', subtitle: 'Creative Suite', description: 'Activate Canva Pro directly on your personal email for 1 full year.', image_url: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80', action_label: 'Order Now' },
+            { title: 'WhatsApp & FB AI Auto-Order Bot', category: 'n8n', page_target: 'both', price: '৳1,290', old_price: '৳2,500', badge: 'TOP N8N FLOW', subtitle: 'n8n JSON + Gemini AI', description: 'Replies to customer queries 24/7, extracts address & logs confirmed orders to Sheets.', image_url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+            { title: 'Telegram OCR Invoice & Bill Tracker', category: 'n8n', page_target: 'both', price: '৳990', old_price: '৳1,800', badge: 'VISION OCR', subtitle: 'Telegram + Gemini Vision', description: 'Snap any receipt or bKash slip in Telegram—AI extracts amount & logs into Sheets.', image_url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
+            { title: 'Industrial CAD & Vector Mastery PDF', category: 'pdf', page_target: 'both', price: '৳490', old_price: '৳990', badge: 'PDF HANDBOOK', subtitle: '120+ Pages Illustrated PDF', description: 'Complete manual for precision packaging dielines, vector workflows & CNC prep.', image_url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+            { title: 'AI Mastery & Prompt Engineering Vault', category: 'pdf', page_target: 'both', price: '৳390', old_price: '৳850', badge: '250+ PROMPTS', subtitle: 'PDF Playbook', description: 'Production system prompts for Gemini & ChatGPT to build autonomous agents & code.', image_url: 'ai_mastery.webp', action_label: 'Buy PDF' },
+            { title: 'Quant Momentum & ATR Risk Handbook', category: 'pdf', page_target: 'both', price: '৳590', old_price: '৳1,200', badge: 'QUANT PDF', subtitle: 'Strategy Manual', description: 'Exact mathematical risk formulas and multi-timeframe rules used in GreatNexa Terminal.', image_url: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
+            { title: 'Illustrator Packaging & Dieline Scripts', category: 'tools', page_target: 'both', price: '৳790', old_price: '৳1,500', badge: 'ILLUSTRATOR JSX', subtitle: 'Design Automation', description: 'Automate box dielines, dimension labels, and print registration marks in one click.', image_url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Script' },
+            { title: 'Laser Cutting & CNC Metal Design', category: 'courses', page_target: 'store', price: '৳4,999', old_price: '৳15,000', badge: 'LIVE BATCH 01', subtitle: 'Live Masterclass', description: 'AutoCAD, Illustrator & CypCut industrial metal cutting live batch (Booking ৳2,500).', image_url: 'Design_course.png', action_label: 'Book Seat' }
+        ];
+
         let allProducts = [];
         let allOrders = [];
         let allCoupons = [];
@@ -956,7 +991,7 @@
         }
 
         // ==========================================
-        // SCAN ACTUAL WEBSITE PAGES FOR REAL PRODUCTS
+        // SCAN WEBSITE PAGES FOR REAL PRODUCTS
         // ==========================================
         function inferCategoryFromText(text) {
             const t = text.toLowerCase();
@@ -1035,7 +1070,7 @@
                         }
                     }
                 } catch (_) {
-                    // Ignore route fetch errors if running standalone or offline
+                    // Ignore route fetch errors if standalone
                 }
             }
 
@@ -1093,8 +1128,43 @@
         }
 
         // ==========================================
-        // PRODUCTS, SLIDE (MAX 10/VIEW) & MANUAL PRICE
+        // PRODUCTS, SLIDE (MAX 10/VIEW) & LOAD TO FORM
         // ==========================================
+        function renderWebsiteReferenceCatalog() {
+            const tbody = document.getElementById('website-reference-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = WEBSITE_TEMPLATES_10.map((item, idx) => `
+                <tr class="row-hover">
+                    <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">${item.title}</td>
+                    <td class="py-2.5 px-4 font-mono text-[#1A73E8] dark:text-indigo-300 uppercase">${item.category}</td>
+                    <td class="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-300 font-semibold">${item.price} <span class="text-slate-400 dark:text-gray-500 line-through font-normal">${item.old_price || ''}</span></td>
+                    <td class="py-2.5 px-4 font-mono uppercase text-slate-500 dark:text-gray-400">${item.page_target}</td>
+                    <td class="py-2.5 px-4 text-center">
+                        <button type="button" onclick="loadTemplateIntoForm(${idx})" class="px-3 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer transition">Load to Form</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadTemplateIntoForm(idx) {
+            const p = WEBSITE_TEMPLATES_10[idx];
+            if (!p) return;
+            document.getElementById('prod-id').value = '';
+            document.getElementById('prod-title').value = p.title;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-old-price').value = p.old_price || '';
+            document.getElementById('prod-badge').value = p.badge || '';
+            document.getElementById('prod-subtitle').value = p.subtitle || '';
+            document.getElementById('prod-image').value = p.image_url || '';
+            document.getElementById('prod-page').value = p.page_target || 'both';
+            document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
+            document.getElementById('prod-desc').value = p.description || '';
+            document.getElementById('product-form-title').textContent = 'Loaded Template: ' + p.title;
+            document.getElementById('prod-submit-btn').textContent = 'Save Product';
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        }
+
         function clearCatalogFilters() {
             const catEl = document.getElementById('bulkPriceCategorySelect');
             const searchEl = document.getElementById('catalogSearchInput');
@@ -1115,6 +1185,7 @@
         }
 
         async function loadProducts() {
+            renderWebsiteReferenceCatalog();
             const tbody = document.getElementById('admin-products-tbody');
             const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
 
@@ -1127,8 +1198,8 @@
                 isUsingSupabaseProducts = false;
                 const scanned = await scanLiveWebsitePages();
                 allProducts = scanned;
-                document.getElementById('productSourceBadge').textContent = scanned.length ? 'Scanned from Website' : '0 Real Items Found';
-                document.getElementById('catalog-source-tag').textContent = scanned.length ? '• Website Scan • Max 10/slide' : '• No products in DB/Site';
+                document.getElementById('productSourceBadge').textContent = scanned.length ? 'Scanned from Website' : '0 Real Items in DB';
+                document.getElementById('catalog-source-tag').textContent = scanned.length ? '• Website Scan • Max 10/slide' : '• Max 10 per slide';
             }
 
             document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
@@ -1210,7 +1281,7 @@
                         <button type="button" onclick="clearCatalogFilters()" class="ml-2 px-3 py-1 rounded-lg bg-[#1A73E8] text-white font-semibold cursor-pointer">Show All (${allProducts.length})</button>
                        </td></tr>`
                     : `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
-                        No products found in Supabase or scanned from website yet. Add a product above or click <b>🔍 Scan Website &amp; Sync</b>.
+                        Supabase catalog is currently empty. Use <b>Load to Form</b> below or add a product above.
                        </td></tr>`;
                 return;
             }
