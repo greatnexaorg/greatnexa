@@ -213,7 +213,6 @@
         <!-- Left Clean Navigation Sidebar (#F0F4F9 in Gemini Light) -->
         <aside class="sidebar-shell w-full lg:w-64 border-b lg:border-b-0 lg:border-r p-4 sm:p-5 flex flex-col justify-between shrink-0">
             <div class="space-y-6">
-                <!-- Brand + Mobile Theme Toggle -->
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <img src="/favicon.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-gray-700 object-cover bg-white">
@@ -227,7 +226,6 @@
                     </button>
                 </div>
 
-                <!-- Primary Workspace Nav -->
                 <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs font-medium">
                     <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition">
                         <span>🏷️</span> Products &amp; Pricing
@@ -244,7 +242,6 @@
                     </button>
                 </nav>
 
-                <!-- External Suite Launchers -->
                 <div class="hidden lg:block pt-4 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2 text-xs">
                     <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400 px-2 block">Connected Apps</span>
                     <a href="/terminal/AutomatedPOS.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300 font-semibold transition">
@@ -258,7 +255,6 @@
                 </div>
             </div>
 
-            <!-- Sidebar Footer -->
             <div class="hidden lg:block pt-4 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2.5 text-xs">
                 <div class="px-2">
                     <span class="text-[10px] text-slate-500 dark:text-gray-400 block">Signed in as</span>
@@ -320,7 +316,7 @@
                     <div>
                         <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] font-semibold uppercase tracking-wide">Active Products</span>
                         <span id="statDynamicProducts" class="text-2xl font-bold text-emerald-600 dark:text-emerald-300 mt-1.5 block font-mono">0</span>
-                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Live catalog items</span>
+                        <span id="productSourceBadge" class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Supabase + Site</span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center text-lg shrink-0">
                         🏷️
@@ -358,14 +354,11 @@
                     <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3.5">
                         <div>
                             <h3 id="product-form-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Add Product or Update Live Price</h3>
-                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Changes update Home &amp; Store pages immediately.</p>
+                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Scans real website &amp; Supabase products—no fake items.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" id="btnSeedAll13" onclick="seedAllWebsiteAndPosCatalog()" class="px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold shadow-sm cursor-pointer transition">
-                                ⚡ Add All Website + POS Items (13)
-                            </button>
-                            <button type="button" id="btnSeedCatalog" onclick="seedDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer transition">
-                                + 10 Store Items
+                            <button type="button" id="btnScanWebsiteSync" onclick="scanWebsiteAndSyncCatalog()" class="px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold shadow-sm cursor-pointer transition">
+                                🔍 Scan Website &amp; Sync
                             </button>
                             <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl chip-btn text-xs font-medium cursor-pointer">
                                 Clear Form
@@ -378,7 +371,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Product / Course Title *</label>
-                                <input type="text" id="prod-title" required placeholder="e.g. Gemini Advanced Pro 18M" class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-title" required placeholder="Product title" class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Category *</label>
@@ -392,24 +385,24 @@
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Current Price *</label>
-                                <input type="text" id="prod-price" required placeholder="e.g. ৳490 / $5" class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-price" required placeholder="e.g. ৳490" class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Old / Regular Price</label>
-                                <input type="text" id="prod-old-price" placeholder="e.g. ৳990 / $12" class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-old-price" placeholder="e.g. ৳990" class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
 
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Stock / Badge Label</label>
-                                <input type="text" id="prod-badge" placeholder="e.g. IN STOCK / BEST SELLER" class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-badge" placeholder="e.g. IN STOCK" class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Subtitle / Tag</label>
-                                <input type="text" id="prod-subtitle" placeholder="e.g. 120+ Pages Illustrated PDF" class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-subtitle" placeholder="e.g. Digital Asset" class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Image Path or URL</label>
-                                <input type="text" id="prod-image" placeholder="Google-Gemini-Logo.webp or https://..." class="field-input w-full rounded-xl px-3.5 py-2.5">
+                                <input type="text" id="prod-image" placeholder="image.webp or https://..." class="field-input w-full rounded-xl px-3.5 py-2.5">
                             </div>
                             <div>
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Display Page &amp; Button</label>
@@ -438,16 +431,16 @@
                     </form>
                 </div>
 
-                <!-- Active Database Catalog Table (Capped at 10 Rows per Slide + Manual %/৳ Controls + 1-Click POS) -->
+                <!-- Active Catalog Table (Max 10 per Slide + Manual %/৳ Controls + 1-Click POS) -->
                 <div class="card-shell rounded-2xl overflow-hidden">
                     <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3">
                         <div class="flex flex-wrap justify-between items-center gap-3">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">
                                     Active Website Products (<span id="catalog-count-label">0</span>)
-                                    <span class="ml-2 text-[11px] font-mono font-normal text-[#1A73E8] dark:text-indigo-300">• Max 10 per slide</span>
+                                    <span id="catalog-source-tag" class="ml-2 text-[11px] font-mono font-normal text-[#1A73E8] dark:text-indigo-300">• Max 10 per slide</span>
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-gray-400">Use Slide controls when items exceed 10 so lower sections stay in place, or click <b>+ POS</b> to push to POS inventory.</p>
+                                <p class="text-xs text-slate-500 dark:text-gray-400">Shows exact products from Supabase (if present) or scanned from your website—never fake items.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select id="bulkPriceCategorySelect" onchange="productSlidePage = 1; renderProductsTable()" class="field-input rounded-xl px-3 py-1.5 text-xs font-medium">
@@ -467,7 +460,7 @@
 
                         <!-- Manual Custom % or Fixed Amount Bar -->
                         <div class="sub-surface border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span class="font-semibold text-slate-700 dark:text-gray-300 px-1">🎚️ Manual Bulk Price Adjuster:</span>
+                            <span class="font-semibold text-slate-700 dark:text-gray-300 px-1">🎚️ Manual Price Adjuster:</span>
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <input type="number" id="manualBulkValue" value="10" min="1" step="any" placeholder="Value (e.g. 15)" class="field-input w-24 rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold">
                                 <select id="manualBulkUnit" class="field-input rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold">
@@ -496,12 +489,12 @@
                                 </tr>
                             </thead>
                             <tbody id="admin-products-tbody" class="divide-y table-divider">
-                                <tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">Loading products...</td></tr>
+                                <tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">Scanning website &amp; loading products...</td></tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <!-- Slide / Pagination Footer (Keeps Box Compact at Max 10 Items) -->
+                    <!-- Slide / Pagination Footer (Max 10 per Slide) -->
                     <div id="catalog-slide-bar" class="px-4 sm:px-6 py-3 sub-surface border-t flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span id="catalog-slide-info" class="font-mono text-[11px] text-slate-600 dark:text-gray-300">Showing 0 of 0 (Slide 1 / 1)</span>
                         <div class="flex items-center gap-1.5">
@@ -509,28 +502,6 @@
                             <span id="catalog-page-pills" class="flex items-center gap-1"></span>
                             <button type="button" id="btnNextSlide" onclick="changeProductSlide(1)" class="px-3 py-1.5 rounded-lg chip-btn font-semibold cursor-pointer">Next Slide ▶</button>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Built-in Catalog Reference (13 Items: 10 Store/Home + 3 POS) -->
-                <div class="card-shell rounded-2xl overflow-hidden">
-                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08]">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-gray-200">Built-in Store, Home &amp; POS Templates (13 Items)</h3>
-                        <p class="text-xs text-slate-500 dark:text-gray-400">Click "Load to Form" on any item to customize, or use "⚡ Add All Website + POS Items (13)" above.</p>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-300">
-                            <thead class="table-head uppercase text-[11px] border-b">
-                                <tr>
-                                    <th class="py-2.5 px-4">Title</th>
-                                    <th class="py-2.5 px-4">Category</th>
-                                    <th class="py-2.5 px-4">Default Price</th>
-                                    <th class="py-2.5 px-4">Target</th>
-                                    <th class="py-2.5 px-4 text-center">Quick Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="website-reference-tbody" class="divide-y table-divider"></tbody>
-                        </table>
                     </div>
                 </div>
             </section>
@@ -596,7 +567,7 @@
                         <span class="font-bold text-slate-900 dark:text-white block">📢 Global Site Notice Banner</span>
                         <span class="text-slate-500 dark:text-gray-400 text-[11px]">Broadcast offer or notice live</span>
                     </div>
-                    <input type="text" id="siteBannerInput" placeholder="e.g. Eid Special: Use promo code NEXA20 for 20% OFF all n8n flows!" class="field-input flex-1 w-full rounded-xl px-3.5 py-2.5">
+                    <input type="text" id="siteBannerInput" placeholder="e.g. Special promo announcement..." class="field-input flex-1 w-full rounded-xl px-3.5 py-2.5">
                     <div class="flex gap-2 shrink-0 w-full sm:w-auto">
                         <button type="button" onclick="publishSiteAnnouncement()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold cursor-pointer">Publish</button>
                         <button type="button" onclick="disableSiteAnnouncement()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl chip-btn font-medium cursor-pointer">Disable</button>
@@ -621,7 +592,7 @@
 
                         <form onsubmit="createMasterCoupon(event)" class="space-y-2.5">
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                                <input type="text" id="masterCouponCode" required placeholder="Code (e.g. NEXA20)" class="field-input sm:col-span-5 rounded-xl px-3.5 py-2.5 uppercase font-mono">
+                                <input type="text" id="masterCouponCode" required placeholder="Code (e.g. SAVE20)" class="field-input sm:col-span-5 rounded-xl px-3.5 py-2.5 uppercase font-mono">
                                 <input type="number" id="masterCouponPct" required min="1" max="100" placeholder="Disc %" class="field-input sm:col-span-3 rounded-xl px-3.5 py-2.5 font-mono">
                                 <input type="number" id="masterCouponMaxUses" min="1" placeholder="Max Uses" class="field-input sm:col-span-4 rounded-xl px-3.5 py-2.5 font-mono">
                             </div>
@@ -754,13 +725,13 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <label class="block text-xs font-medium text-slate-700 dark:text-gray-300">Quick Templates:</label>
                     <div class="flex flex-wrap gap-1.5 text-[11px]">
-                        <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer">Gemini Pro</button>
-                        <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-emerald-600 hover:text-white font-medium cursor-pointer">PDF / n8n Link</button>
-                        <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-amber-600 hover:text-white font-medium cursor-pointer">Live Course</button>
+                        <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer">Subscription</button>
+                        <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-emerald-600 hover:text-white font-medium cursor-pointer">Digital Link</button>
+                        <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-amber-600 hover:text-white font-medium cursor-pointer">Course Seat</button>
                         <button type="button" onclick="applyDeliveryTemplate('agency')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-purple-600 hover:text-white font-medium cursor-pointer">Agency Quote</button>
                     </div>
                 </div>
-                <textarea id="deliveryCredentials" rows="4" placeholder="Email: user@gmail.com&#10;Pass: ******&#10;Download / Access Link: https://..." class="field-input w-full text-xs font-mono rounded-xl p-3"></textarea>
+                <textarea id="deliveryCredentials" rows="4" placeholder="Credentials / Download or Access Link..." class="field-input w-full text-xs font-mono rounded-xl p-3"></textarea>
             </div>
 
             <div class="sub-surface border p-3.5 rounded-xl space-y-2 text-xs">
@@ -771,7 +742,7 @@
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
                     <input type="checkbox" id="ch-n8n" checked class="rounded text-emerald-600">
-                    <span>⚡ Auto-Send via n8n Webhook (Email / WhatsApp / Bot)</span>
+                    <span>⚡ Auto-Send via n8n Webhook</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
                     <input type="checkbox" id="ch-whatsapp" class="rounded text-[#1A73E8]">
@@ -815,6 +786,7 @@
         let salesChartInstance = null;
         let activityLogs = [];
         let productSlidePage = 1;
+        let isUsingSupabaseProducts = false;
 
         function updateThemeToggleLabels() {
             const isDark = document.documentElement.classList.contains('dark');
@@ -836,27 +808,6 @@
             }
             showAdminToast('Theme Updated', willBeDark ? 'Switched to Dark Mode' : 'Switched to Gemini Soft Light', willBeDark ? '🌙' : '☀️');
         }
-
-        const DEFAULT_CATALOG_ITEMS = [
-            { title: 'Gemini Advanced Pro 18 Month', category: 'subscriptions', page_target: 'store', price: '৳250', old_price: '৳650', badge: 'BEST SELLER', subtitle: 'AI Subscriptions', description: 'Shared or private premium access to Gemini Advanced Pro with full replacement warranty.', image_url: 'Google-Gemini-Logo.webp', action_label: 'Order Now' },
-            { title: 'ChatGPT Plus Pro (1 Month)', category: 'subscriptions', page_target: 'store', price: '৳490', old_price: '৳950', badge: 'AVAILABLE', subtitle: 'AI Subscriptions', description: 'Unlock GPT-4o, o1 reasoning, DALL-E and advanced data analysis with dedicated support.', image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80', action_label: 'Order Now' },
-            { title: 'Canva Pro Official Invite (1 Year)', category: 'subscriptions', page_target: 'store', price: '৳149', old_price: '৳500', badge: 'CREATOR PICK', subtitle: 'Creative Suite', description: 'Activate Canva Pro directly on your personal email for 1 full year.', image_url: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80', action_label: 'Order Now' },
-            { title: 'WhatsApp & FB AI Auto-Order Bot', category: 'n8n', page_target: 'both', price: '৳1,290', old_price: '৳2,500', badge: 'TOP N8N FLOW', subtitle: 'n8n JSON + Gemini AI', description: 'Replies to customer queries 24/7, extracts address & logs confirmed orders to Sheets.', image_url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
-            { title: 'Telegram OCR Invoice & Bill Tracker', category: 'n8n', page_target: 'both', price: '৳990', old_price: '৳1,800', badge: 'VISION OCR', subtitle: 'Telegram + Gemini Vision', description: 'Snap any receipt or bKash slip in Telegram—AI extracts amount & logs into Sheets.', image_url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80', action_label: 'Get Flow' },
-            { title: 'Industrial CAD & Vector Mastery PDF', category: 'pdf', page_target: 'both', price: '৳490', old_price: '৳990', badge: 'PDF HANDBOOK', subtitle: '120+ Pages Illustrated PDF', description: 'Complete manual for precision packaging dielines, vector workflows & CNC prep.', image_url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
-            { title: 'AI Mastery & Prompt Engineering Vault', category: 'pdf', page_target: 'both', price: '৳390', old_price: '৳850', badge: '250+ PROMPTS', subtitle: 'PDF Playbook', description: 'Production system prompts for Gemini & ChatGPT to build autonomous agents & code.', image_url: 'ai_mastery.webp', action_label: 'Buy PDF' },
-            { title: 'Quant Momentum & ATR Risk Handbook', category: 'pdf', page_target: 'both', price: '৳590', old_price: '৳1,200', badge: 'QUANT PDF', subtitle: 'Strategy Manual', description: 'Exact mathematical risk formulas and multi-timeframe rules used in GreatNexa Terminal.', image_url: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80', action_label: 'Buy PDF' },
-            { title: 'Illustrator Packaging & Dieline Scripts', category: 'tools', page_target: 'both', price: '৳790', old_price: '৳1,500', badge: 'ILLUSTRATOR JSX', subtitle: 'Design Automation', description: 'Automate box dielines, dimension labels, and print registration marks in one click.', image_url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80', action_label: 'Buy Script' },
-            { title: 'Laser Cutting & CNC Metal Design', category: 'courses', page_target: 'store', price: '৳4,999', old_price: '৳15,000', badge: 'LIVE BATCH 01', subtitle: 'Live Masterclass', description: 'AutoCAD, Illustrator & CypCut industrial metal cutting live batch (Booking ৳2,500).', image_url: 'Design_course.png', action_label: 'Book Seat' }
-        ];
-
-        const POS_DEFAULT_ITEMS = [
-            { title: 'n8n Lead Capture & CRM Sync Pack', category: 'n8n', page_target: 'store', price: '৳850', old_price: '৳1,600', badge: 'POS READY', subtitle: 'n8n Workflow Pack', description: 'Automated lead routing to CRM, Sheets & instant WhatsApp/Email follow-up.', image_url: '', action_label: 'Order Now' },
-            { title: 'Smart POS Billing & Receipt Template', category: 'tools', page_target: 'store', price: '৳650', old_price: '৳1,200', badge: 'POS READY', subtitle: 'Billing & Inventory Tool', description: 'Fast thermal/A4 invoice generator with stock deduction & payment tracking.', image_url: '', action_label: 'Order Now' },
-            { title: 'Custom WordPress Agency Setup', category: 'tools', page_target: 'both', price: '৳3,500', old_price: '৳6,000', badge: 'AGENCY SERVICE', subtitle: 'Web Development', description: 'Complete responsive business site setup, speed optimization & essential integrations.', image_url: '', action_label: 'Book Now' }
-        ];
-
-        const ALL_WEBSITE_AND_POS_ITEMS = [...DEFAULT_CATALOG_ITEMS, ...POS_DEFAULT_ITEMS];
 
         function logAdminAction(actionText) {
             const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1005,6 +956,93 @@
         }
 
         // ==========================================
+        // SCAN ACTUAL WEBSITE PAGES FOR REAL PRODUCTS
+        // ==========================================
+        function inferCategoryFromText(text) {
+            const t = text.toLowerCase();
+            if (t.includes('n8n') || t.includes('bot') || t.includes('automation') || t.includes('ocr')) return 'n8n';
+            if (t.includes('pdf') || t.includes('handbook') || t.includes('playbook') || t.includes('book')) return 'pdf';
+            if (t.includes('course') || t.includes('batch') || t.includes('class')) return 'courses';
+            if (t.includes('script') || t.includes('tool') || t.includes('pos') || t.includes('wordpress')) return 'tools';
+            return 'subscriptions';
+        }
+
+        function extractProductsFromHtmlDoc(doc, pageSource) {
+            const found = [];
+            const seenTitles = new Set();
+
+            const cardSelectors = [
+                '[data-product]', '[data-sku]', '.product-card', '.store-card',
+                '.item-card', '.pricing-card', '.course-card', 'article'
+            ];
+            const candidates = Array.from(doc.querySelectorAll(cardSelectors.join(',')));
+
+            for (const el of candidates) {
+                const heading = el.querySelector('h1, h2, h3, h4, .product-title, .card-title');
+                const title = (el.getAttribute('data-title') || el.getAttribute('data-name') || (heading ? heading.textContent : '') || '').trim();
+                if (!title || title.length < 3 || title.length > 90) continue;
+
+                const normKey = title.toLowerCase();
+                if (seenTitles.has(normKey)) continue;
+
+                const fullText = (el.textContent || '').trim();
+                const priceMatch = fullText.match(/(৳\s*[0-9,]+(?:\.[0-9]+)?|\$\s*[0-9,]+(?:\.[0-9]+)?)/);
+                const price = (el.getAttribute('data-price') || (priceMatch ? priceMatch[1].replace(/\s+/g, '') : '')).trim();
+                if (!price) continue;
+
+                const descEl = el.querySelector('p');
+                const description = (descEl ? descEl.textContent : title).trim().slice(0, 180);
+                const imgEl = el.querySelector('img');
+                const imageUrl = (imgEl ? (imgEl.getAttribute('src') || '') : '').trim();
+
+                seenTitles.add(normKey);
+                found.push({
+                    title,
+                    category: (el.getAttribute('data-category') || inferCategoryFromText(`${title} ${description}`)),
+                    page_target: pageSource,
+                    price,
+                    old_price: '',
+                    badge: pageSource.toUpperCase(),
+                    subtitle: pageSource === 'pos' ? 'POS Inventory Item' : 'Website Item',
+                    description,
+                    image_url: imageUrl,
+                    action_label: 'Order Now'
+                });
+            }
+
+            return found;
+        }
+
+        async function scanLiveWebsitePages() {
+            const routes = ['/', '/store/', '/terminal/AutomatedPOS.html'];
+            const collected = [];
+            const seen = new Set();
+
+            for (const route of routes) {
+                try {
+                    const resp = await fetch(route, { cache: 'no-store' });
+                    if (!resp.ok) continue;
+                    const htmlText = await resp.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(htmlText, 'text/html');
+                    const pageTag = route.includes('POS') ? 'pos' : (route.includes('store') ? 'store' : 'home');
+                    const pageProducts = extractProductsFromHtmlDoc(doc, pageTag);
+                    for (const item of pageProducts) {
+                        const key = item.title.toLowerCase();
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            collected.push(item);
+                        }
+                    }
+                } catch (_) {
+                    // Ignore route fetch errors if running standalone or offline
+                }
+            }
+
+            return collected;
+        }
+
+        // ==========================================
         // 1-CLICK PUSH PRODUCT TO POS INVENTORY
         // ==========================================
         function parseNumericPrice(rawPrice) {
@@ -1033,7 +1071,7 @@
 
             const posEntry = {
                 id: existingIdx >= 0 ? posItems[existingIdx].id : ('pos_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-                source_product_id: p.id,
+                source_product_id: p.id || null,
                 name: p.title,
                 category: p.category || 'general',
                 price_label: p.price || '৳0',
@@ -1050,12 +1088,12 @@
             }
 
             localStorage.setItem(POS_INVENTORY_STORAGE_KEY, JSON.stringify(posItems));
-            logAdminAction(`Synced "${p.title}" (${p.price}) to POS inventory (Total POS items: ${posItems.length})`);
+            logAdminAction(`Synced "${p.title}" (${p.price}) to POS inventory`);
             showAdminToast('Added to POS', `"${p.title}" is now in POS inventory (${posItems.length} items).`, '🧾');
         }
 
         // ==========================================
-        // 2. PRODUCTS, SLIDE (MAX 10/VIEW) & MANUAL PRICE
+        // PRODUCTS, SLIDE (MAX 10/VIEW) & MANUAL PRICE
         // ==========================================
         function clearCatalogFilters() {
             const catEl = document.getElementById('bulkPriceCategorySelect');
@@ -1076,57 +1114,55 @@
             renderProductsTable();
         }
 
-        function renderWebsiteReferenceCatalog() {
-            const tbody = document.getElementById('website-reference-tbody');
-            if (!tbody) return;
-            tbody.innerHTML = ALL_WEBSITE_AND_POS_ITEMS.map((item, idx) => {
-                const isPosItem = idx >= DEFAULT_CATALOG_ITEMS.length;
-                return `
-                    <tr class="row-hover">
-                        <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">${item.title}</td>
-                        <td class="py-2.5 px-4 font-mono text-[#1A73E8] dark:text-indigo-300 uppercase">${item.category}</td>
-                        <td class="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-300 font-semibold">${item.price} <span class="text-slate-400 dark:text-gray-500 line-through font-normal">${item.old_price || ''}</span></td>
-                        <td class="py-2.5 px-4 font-mono uppercase ${isPosItem ? 'text-emerald-600 dark:text-emerald-300 font-semibold' : 'text-slate-500 dark:text-gray-400'}">${isPosItem ? 'POS + ' + item.page_target : item.page_target}</td>
-                        <td class="py-2.5 px-4 text-center">
-                            <button type="button" onclick="loadDefaultItemIntoForm(${idx})" class="px-3 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer transition">Load to Form</button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function loadDefaultItemIntoForm(idx) {
-            const p = ALL_WEBSITE_AND_POS_ITEMS[idx];
-            if (!p) return;
-            document.getElementById('prod-id').value = '';
-            document.getElementById('prod-title').value = p.title;
-            document.getElementById('prod-category').value = p.category;
-            document.getElementById('prod-price').value = p.price;
-            document.getElementById('prod-old-price').value = p.old_price || '';
-            document.getElementById('prod-badge').value = p.badge || '';
-            document.getElementById('prod-subtitle').value = p.subtitle || '';
-            document.getElementById('prod-image').value = p.image_url || '';
-            document.getElementById('prod-page').value = p.page_target || 'both';
-            document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
-            document.getElementById('prod-desc').value = p.description || '';
-            document.getElementById('product-form-title').textContent = 'Customizing: ' + p.title;
-            document.getElementById('prod-submit-btn').textContent = 'Publish Product';
-            window.scrollTo({ top: 150, behavior: 'smooth' });
-        }
-
         async function loadProducts() {
             const tbody = document.getElementById('admin-products-tbody');
             const { data, error } = await _supabase.from('products').select('*').order('created_at', { ascending: false });
-            renderWebsiteReferenceCatalog();
 
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-600 dark:text-amber-300">Database error: ${error.message}</td></tr>`;
-                return;
+            if (!error && Array.isArray(data) && data.length > 0) {
+                isUsingSupabaseProducts = true;
+                allProducts = data;
+                document.getElementById('productSourceBadge').textContent = 'From Supabase DB';
+                document.getElementById('catalog-source-tag').textContent = '• Supabase Live • Max 10/slide';
+            } else {
+                isUsingSupabaseProducts = false;
+                const scanned = await scanLiveWebsitePages();
+                allProducts = scanned;
+                document.getElementById('productSourceBadge').textContent = scanned.length ? 'Scanned from Website' : '0 Real Items Found';
+                document.getElementById('catalog-source-tag').textContent = scanned.length ? '• Website Scan • Max 10/slide' : '• No products in DB/Site';
             }
-            allProducts = data || [];
+
             document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
             document.getElementById('catalog-count-label').textContent = String(allProducts.length);
             renderProductsTable();
+        }
+
+        async function scanWebsiteAndSyncCatalog() {
+            const btn = document.getElementById('btnScanWebsiteSync');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '🔍 Scanning...';
+            }
+
+            const scanned = await scanLiveWebsitePages();
+            const { data: dbData } = await _supabase.from('products').select('*');
+            const existingTitles = new Set((dbData || []).map(x => (x.title || '').toLowerCase().trim()));
+            const newItems = scanned.filter(item => !existingTitles.has(item.title.toLowerCase().trim()));
+
+            let insertedCount = 0;
+            if (newItems.length > 0) {
+                const { error } = await insertProductsWithSchemaFallback(newItems);
+                if (!error) insertedCount = newItems.length;
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = '🔍 Scan Website & Sync';
+            }
+
+            clearCatalogFilters();
+            await loadProducts();
+            logAdminAction(`Scanned website (${scanned.length} found) & synced ${insertedCount} new item(s) to Supabase`);
+            showAdminToast('Website Scanned', `Found ${scanned.length} real website item(s); ${insertedCount} synced to Supabase.`, '🔍');
         }
 
         function renderProductsTable() {
@@ -1148,7 +1184,6 @@
             const endIdx = Math.min(totalFiltered, startIdx + MAX_PRODUCTS_PER_SLIDE);
             const slideItems = filtered.slice(startIdx, endIdx);
 
-            // Update Slide Controls
             const infoEl = document.getElementById('catalog-slide-info');
             const prevBtn = document.getElementById('btnPrevSlide');
             const nextBtn = document.getElementById('btnNextSlide');
@@ -1171,18 +1206,18 @@
                 const isFiltered = allProducts.length > 0 && (catFilter !== 'all' || q !== '');
                 tbody.innerHTML = isFiltered
                     ? `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
-                        No products match the current filter (${catFilter}${q ? ` / "${q}"` : ''}). 
+                        No products match the current filter. 
                         <button type="button" onclick="clearCatalogFilters()" class="ml-2 px-3 py-1 rounded-lg bg-[#1A73E8] text-white font-semibold cursor-pointer">Show All (${allProducts.length})</button>
                        </td></tr>`
                     : `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
-                        No active products in database yet. 
-                        <button type="button" onclick="seedAllWebsiteAndPosCatalog()" class="ml-2 px-3 py-1 rounded-lg bg-[#1A73E8] text-white font-semibold cursor-pointer">⚡ Add All 13 Items Now</button>
+                        No products found in Supabase or scanned from website yet. Add a product above or click <b>🔍 Scan Website &amp; Sync</b>.
                        </td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = slideItems.map(p => {
-                const realIdx = allProducts.findIndex(x => String(x.id) === String(p.id));
+            tbody.innerHTML = slideItems.map((p, sIdx) => {
+                const realIdx = allProducts.findIndex(x => (p.id && String(x.id) === String(p.id)) || x.title === p.title);
+                const rowKey = p.id ? String(p.id) : `scan_${startIdx + sIdx}`;
                 const badgeVal = p.badge || 'IN STOCK';
                 return `
                     <tr class="row-hover">
@@ -1192,16 +1227,16 @@
                         </td>
                         <td class="py-3 px-4 font-mono">
                             <span class="text-[#1A73E8] dark:text-indigo-300 uppercase block font-semibold">${p.category || 'general'}</span>
-                            <button type="button" onclick="cycleProductBadge(${p.id}, '${badgeVal.replace(/'/g, '')}')" class="mt-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-[10px] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-white/10 cursor-pointer" title="Click to toggle status badge">
+                            <button type="button" onclick="cycleProductBadge('${rowKey}', '${badgeVal.replace(/'/g, '')}')" class="mt-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-[10px] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-white/10 cursor-pointer" title="Click to toggle status badge">
                                 ${badgeVal} ↻
                             </button>
                         </td>
                         <td class="py-3 px-4 font-mono">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" onclick="adjustSingleProductByManualControls(${p.id}, -1)" title="Reduce using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">➖</button>
-                                <input type="text" id="quick-price-${p.id}" value="${p.price || ''}" class="field-input w-24 px-2.5 py-1 rounded-lg text-emerald-700 dark:text-emerald-300 font-semibold text-xs">
-                                <button type="button" onclick="saveQuickPrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save</button>
-                                <button type="button" onclick="adjustSingleProductByManualControls(${p.id}, 1)" title="Increase using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">➕</button>
+                                <button type="button" onclick="adjustSingleProductByManualControls('${rowKey}', -1)" title="Reduce using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">➖</button>
+                                <input type="text" id="quick-price-${rowKey}" value="${p.price || ''}" class="field-input w-24 px-2.5 py-1 rounded-lg text-emerald-700 dark:text-emerald-300 font-semibold text-xs">
+                                <button type="button" onclick="saveQuickPrice('${rowKey}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save</button>
+                                <button type="button" onclick="adjustSingleProductByManualControls('${rowKey}', 1)" title="Increase using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">➕</button>
                             </div>
                         </td>
                         <td class="py-3 px-4 font-mono uppercase text-slate-500 dark:text-gray-400">${p.page_target || 'both'}</td>
@@ -1210,7 +1245,7 @@
                                 <button type="button" onclick="pushProductToPosInventory(${realIdx})" title="Add this product to POS inventory" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-500/15 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-emerald-200 dark:border-emerald-500/30 font-semibold cursor-pointer transition">+ POS</button>
                                 <button type="button" onclick="editProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer">Edit</button>
                                 <button type="button" onclick="cloneProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg chip-btn font-medium cursor-pointer">Clone</button>
-                                <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">Remove</button>
+                                <button type="button" onclick="deleteProduct('${rowKey}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">Remove</button>
                             </div>
                         </td>
                     </tr>
@@ -1234,30 +1269,30 @@
             return str.replace(match[1], formattedNum);
         }
 
-        async function adjustSingleProductByManualControls(productId, direction) {
-            const inputEl = document.getElementById('quick-price-' + productId);
+        async function adjustSingleProductByManualControls(rowKey, direction) {
+            const inputEl = document.getElementById('quick-price-' + rowKey);
             if (!inputEl) return;
             const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
             const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
             if (!amountVal || amountVal <= 0) {
-                showAdminToast('Invalid Value', 'Enter a number greater than 0 in the Manual Bulk Price Adjuster.', '⚠️');
+                showAdminToast('Invalid Value', 'Enter a positive number in the Manual Price Adjuster.', '⚠️');
                 return;
             }
             const updatedStr = computeAdjustedPriceString(inputEl.value, amountVal, unit, direction);
             if (!updatedStr) return;
             inputEl.value = updatedStr;
-            await saveQuickPrice(productId);
+            await saveQuickPrice(rowKey);
         }
 
         async function applyManualBulkPriceChange(direction) {
             if (!allProducts.length) {
-                showAdminToast('Catalog Empty', 'Add products first using the Add All or + 10 Store Items button.', '⚠️');
+                showAdminToast('No Products', 'No products available to adjust.', '⚠️');
                 return;
             }
             const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
             const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
             if (!amountVal || amountVal <= 0) {
-                showAdminToast('Invalid Value', 'Please enter a valid positive number (e.g. 15 or 100).', '⚠️');
+                showAdminToast('Invalid Value', 'Enter a valid positive number (e.g. 15 or 100).', '⚠️');
                 return;
             }
 
@@ -1272,8 +1307,13 @@
             for (const p of targets) {
                 const nextPriceStr = computeAdjustedPriceString(p.price, amountVal, unit, direction);
                 if (!nextPriceStr) continue;
-                const { error } = await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
-                if (!error) updatedCount++;
+                if (p.id && isUsingSupabaseProducts) {
+                    const { error } = await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
+                    if (!error) updatedCount++;
+                } else {
+                    p.price = nextPriceStr;
+                    updatedCount++;
+                }
             }
 
             const sign = direction > 0 ? '+' : '-';
@@ -1281,36 +1321,56 @@
             const scopeLabel = catFilter === 'all' ? 'all categories' : `"${catFilter}"`;
             logAdminAction(`Adjusted ${updatedCount} item(s) in ${scopeLabel} by ${sign}${amountVal}${unitLabel}`);
             showAdminToast('Prices Updated', `${updatedCount} item(s) in ${scopeLabel} changed by ${sign}${amountVal}${unitLabel}.`, '✓');
-            await loadProducts();
+            if (isUsingSupabaseProducts) {
+                await loadProducts();
+            } else {
+                renderProductsTable();
+            }
         }
 
-        async function cycleProductBadge(productId, currentBadge) {
+        async function cycleProductBadge(rowKey, currentBadge) {
             const states = ['IN STOCK', 'LIMITED SEATS', 'BEST SELLER', 'SOLD OUT'];
             const idx = states.indexOf(currentBadge.toUpperCase());
             const nextBadge = states[(idx + 1) % states.length];
-            const { error } = await _supabase.from('products').update({ badge: nextBadge }).eq('id', productId);
-            if (error) {
-                showAdminToast('Error', error.message, '⚠️');
-                return;
+            const target = allProducts.find((x, i) => (x.id ? String(x.id) : `scan_${i}`) === String(rowKey));
+            if (!target) return;
+
+            if (target.id && isUsingSupabaseProducts) {
+                const { error } = await _supabase.from('products').update({ badge: nextBadge }).eq('id', target.id);
+                if (error) {
+                    showAdminToast('Error', error.message, '⚠️');
+                    return;
+                }
+                loadProducts();
+            } else {
+                target.badge = nextBadge;
+                renderProductsTable();
             }
-            logAdminAction(`Changed badge to "${nextBadge}" (ID #${productId})`);
+            logAdminAction(`Changed badge to "${nextBadge}" (${target.title})`);
             showAdminToast('Badge Updated', `Status set to ${nextBadge}`, '🏷️');
-            loadProducts();
         }
 
-        async function saveQuickPrice(productId) {
-            const inputEl = document.getElementById('quick-price-' + productId);
+        async function saveQuickPrice(rowKey) {
+            const inputEl = document.getElementById('quick-price-' + rowKey);
             if (!inputEl) return;
             const newPrice = inputEl.value.trim();
             if (!newPrice) return;
-            const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', productId);
-            if (error) {
-                showAdminToast('Save Error', error.message, '⚠️');
-                return;
+            const target = allProducts.find((x, i) => (x.id ? String(x.id) : `scan_${i}`) === String(rowKey));
+            if (!target) return;
+
+            if (target.id && isUsingSupabaseProducts) {
+                const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', target.id);
+                if (error) {
+                    showAdminToast('Save Error', error.message, '⚠️');
+                    return;
+                }
+                loadProducts();
+            } else {
+                target.price = newPrice;
+                renderProductsTable();
             }
-            logAdminAction(`Updated price of product #${productId} to ${newPrice}`);
+            logAdminAction(`Updated price of "${target.title}" to ${newPrice}`);
             showAdminToast('Price Updated', `New price "${newPrice}" saved.`, '✓');
-            loadProducts();
         }
 
         async function insertProductsWithSchemaFallback(itemsArray) {
@@ -1363,7 +1423,7 @@
         function editProduct(index) {
             const p = allProducts[index];
             if (!p) return;
-            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-id').value = p.id || '';
             document.getElementById('prod-title').value = p.title || '';
             document.getElementById('prod-category').value = p.category || 'subscriptions';
             document.getElementById('prod-price').value = p.price || '';
@@ -1375,7 +1435,7 @@
             document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
             document.getElementById('prod-desc').value = p.description || '';
             document.getElementById('product-form-title').textContent = 'Editing: ' + p.title;
-            document.getElementById('prod-submit-btn').textContent = 'Update Product';
+            document.getElementById('prod-submit-btn').textContent = p.id ? 'Update Product' : 'Save to Supabase';
             window.scrollTo({ top: 150, behavior: 'smooth' });
         }
 
@@ -1386,7 +1446,7 @@
                 title: `${p.title} (Copy)`,
                 category: p.category || 'subscriptions',
                 page_target: p.page_target || 'both',
-                price: p.price || '৳250',
+                price: p.price || '',
                 old_price: p.old_price || '',
                 badge: p.badge || '',
                 subtitle: p.subtitle || '',
@@ -1410,61 +1470,30 @@
             document.getElementById('prod-submit-btn').textContent = 'Save Product';
         }
 
-        async function deleteProduct(id) {
-            const { error } = await _supabase.from('products').delete().eq('id', id);
-            if (error) {
-                showAdminToast('Delete Error', error.message, '⚠️');
-                return;
-            }
-            logAdminAction(`Deleted product ID #${id}`);
-            showAdminToast('Removed', 'Product deleted.', '🗑️');
-            loadProducts();
-        }
+        async function deleteProduct(rowKey) {
+            const idx = allProducts.findIndex((x, i) => (x.id ? String(x.id) : `scan_${i}`) === String(rowKey));
+            if (idx < 0) return;
+            const target = allProducts[idx];
 
-        async function seedDefaultCatalog() {
-            const btn = document.getElementById('btnSeedCatalog');
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = '⏳ Loading...';
+            if (target.id && isUsingSupabaseProducts) {
+                const { error } = await _supabase.from('products').delete().eq('id', target.id);
+                if (error) {
+                    showAdminToast('Delete Error', error.message, '⚠️');
+                    return;
+                }
+                loadProducts();
+            } else {
+                allProducts.splice(idx, 1);
+                document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
+                document.getElementById('catalog-count-label').textContent = String(allProducts.length);
+                renderProductsTable();
             }
-            const { error } = await insertProductsWithSchemaFallback(DEFAULT_CATALOG_ITEMS);
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = '+ 10 Store Items';
-            }
-            if (error) {
-                showAdminToast('Database Error', error.message, '⚠️');
-                return;
-            }
-            clearCatalogFilters();
-            logAdminAction('Added 10 default store/home products');
-            showAdminToast('Synced', '10 catalog items added.', '✓');
-            await loadProducts();
-        }
-
-        async function seedAllWebsiteAndPosCatalog() {
-            const btn = document.getElementById('btnSeedAll13');
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = '⏳ Adding All 13...';
-            }
-            const { error } = await insertProductsWithSchemaFallback(ALL_WEBSITE_AND_POS_ITEMS);
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = '⚡ Add All Website + POS Items (13)';
-            }
-            if (error) {
-                showAdminToast('Database Error', error.message, '⚠️');
-                return;
-            }
-            clearCatalogFilters();
-            logAdminAction('Added all 13 Website + POS catalog items');
-            showAdminToast('All Added', '13 Website + POS products added to catalog.', '✓');
-            await loadProducts();
+            logAdminAction(`Removed product: ${target.title}`);
+            showAdminToast('Removed', 'Product removed.', '🗑️');
         }
 
         // ==========================================
-        // 3. ORDERS, MANUAL ORDER & DELIVERY (+ N8N)
+        // ORDERS, MANUAL ORDER & DELIVERY (+ N8N)
         // ==========================================
         function loadN8nWebhookInput() {
             const input = document.getElementById('n8nWebhookUrlInput');
@@ -1658,13 +1687,13 @@
             const item = activeOrderForDelivery.product_name || 'Digital Asset';
 
             if (type === 'gemini') {
-                box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: \n\nEnjoy full Pro access & 24/7 replacement support.`;
+                box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: `;
             } else if (type === 'digital_file') {
-                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nInstant Download Link:\nhttps://drive.google.com/...\n\nReply anytime on WhatsApp (+880 1870-978004) if you need help.`;
+                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nAccess / Download Link:\nhttps://...`;
             } else if (type === 'course') {
-                box.value = `Hello ${name},\nYour seat for ${item} is confirmed!\n\nPrivate Batch Group Link:\nhttps://...\nClass Schedule & Software Setup Guide included.`;
+                box.value = `Hello ${name},\nYour seat for ${item} is confirmed!\n\nBatch / Access Link:\nhttps://...`;
             } else if (type === 'agency') {
-                box.value = `Hello ${name},\nWe have reviewed your ${item} inquiry.\n\nEstimated Timeline: 3-5 Days\nQuotation & Scope: Ready for kickoff.\nLet's finalize details on WhatsApp (+880 1870-978004).`;
+                box.value = `Hello ${name},\nWe have reviewed your ${item} inquiry.\n\nScope & Timeline details ready.`;
             }
         }
 
@@ -1727,7 +1756,7 @@
         }
 
         // ==========================================
-        // 4. PROMO CODES, BANNER & REVIEWS
+        // PROMO CODES, BANNER & REVIEWS
         // ==========================================
         async function publishSiteAnnouncement() {
             const msg = document.getElementById('siteBannerInput').value.trim();
@@ -1882,7 +1911,7 @@
         }
 
         // ==========================================
-        // 5. RENEWAL SUBSCRIBERS TRACKER
+        // RENEWAL SUBSCRIBERS TRACKER
         // ==========================================
         function renderRenewalSubscribers() {
             const box = document.getElementById('renewal-subscribers-list');
