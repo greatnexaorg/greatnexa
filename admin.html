@@ -239,11 +239,15 @@
                         <span class="flex items-center gap-2.5"><span>📦</span> Live Orders &amp; Delivery</span>
                         <span id="badgeOrderCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-semibold">0</span>
                     </button>
+                    <button type="button" onclick="switchPrimaryTab('pos_overview', this)" id="ptab-pos_overview" class="nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
+                        <span class="flex items-center gap-2.5"><span>🧾</span> POS ERP &amp; Accounts</span>
+                        <span id="badgePosDueCount" class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-mono font-semibold">৳0</span>
+                    </button>
                     <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>🏷️</span> Products &amp; Pricing
+                        <span>🏷️</span> Products &amp; Auto-Vault
                     </button>
                     <button type="button" onclick="switchPrimaryTab('coupons_tools', this)" id="ptab-coupons_tools" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>💳</span> ShurjoPay, Promos &amp; Tools
+                        <span>💳</span> ShurjoPay, Auto-Mail &amp; WA
                     </button>
                     <button type="button" onclick="switchPrimaryTab('renewals_logs', this)" id="ptab-renewals_logs" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
                         <span>🔔</span> Renewals &amp; Activity Log
@@ -279,8 +283,8 @@
             <!-- Top Action Header + Live Notification Bell -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 id="workspace-page-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Live Orders &amp; Delivery Center</h2>
-                    <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Monitor incoming orders, ShurjoPay payments, tracking &amp; instant delivery.</p>
+                    <h2 id="workspace-page-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Live Orders &amp; Auto-Delivery Center</h2>
+                    <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Approve orders to trigger automatic Email &amp; WhatsApp delivery, plus live POS ERP sync.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <!-- Live Order Notification Bell -->
@@ -290,7 +294,6 @@
                             <span class="hidden sm:inline">Alerts</span>
                             <span id="newOrderBellBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold live-alert-pulse">0</span>
                         </button>
-                        <!-- Dropdown Drawer -->
                         <div id="notificationDrawer" class="hidden absolute right-0 mt-2 w-80 card-shell rounded-2xl p-3.5 z-40 shadow-xl border border-slate-200 dark:border-gray-700">
                             <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2 mb-2">
                                 <span class="font-bold text-slate-900 dark:text-white text-xs">Recent Order Alerts</span>
@@ -316,56 +319,88 @@
                 </div>
             </div>
 
-            <!-- 5 KPI Cards (Updated with ShurjoPay & Delivery Stats) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-[#1A73E8] dark:border-l-indigo-500 flex items-start justify-between gap-2.5">
+            <!-- 6 Unified KPI Cards (Store + ShurjoPay + POS ERP Live Data) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-[#1A73E8] dark:border-l-indigo-500 flex items-start justify-between gap-2">
                     <div>
-                        <span class="text-slate-500 dark:text-gray-400 block text-[11px] font-semibold uppercase tracking-wide">Total Orders</span>
-                        <span id="statTotalOrders" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5 block font-mono">0</span>
+                        <span class="text-slate-500 dark:text-gray-400 block text-[10px] font-semibold uppercase tracking-wide">Store Orders</span>
+                        <span id="statTotalOrders" class="text-xl font-bold text-slate-900 dark:text-white mt-1 block font-mono">0</span>
                         <span id="statDeliveredCount" class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 block font-medium">0 Delivered</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-indigo-500/15 border border-sky-200/80 dark:border-indigo-500/30 flex items-center justify-center text-lg shrink-0">📦</div>
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-indigo-500/15 border border-sky-200/80 dark:border-indigo-500/30 flex items-center justify-center text-base shrink-0">📦</div>
                 </div>
 
-                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-amber-500 flex items-start justify-between gap-2.5">
+                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-amber-500 flex items-start justify-between gap-2">
                     <div>
-                        <span class="text-amber-700 dark:text-amber-400 block text-[11px] font-semibold uppercase tracking-wide">Pending &amp; Processing</span>
-                        <span id="statPendingOrders" class="text-2xl font-bold text-amber-600 dark:text-amber-300 mt-1.5 block font-mono">0</span>
-                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Needs action</span>
+                        <span class="text-amber-700 dark:text-amber-400 block text-[10px] font-semibold uppercase tracking-wide">Pending Review</span>
+                        <span id="statPendingOrders" class="text-xl font-bold text-amber-600 dark:text-amber-300 mt-1 block font-mono">0</span>
+                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Needs approval</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 flex items-center justify-center text-lg shrink-0">⏳</div>
+                    <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 flex items-center justify-center text-base shrink-0">⏳</div>
                 </div>
 
-                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-emerald-500 flex items-start justify-between gap-2.5">
+                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-emerald-500 flex items-start justify-between gap-2">
                     <div>
-                        <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] font-semibold uppercase tracking-wide">ShurjoPay Verified</span>
-                        <span id="statShurjoPayPaid" class="text-2xl font-bold text-emerald-600 dark:text-emerald-300 mt-1.5 block font-mono">0</span>
-                        <span id="statUnpaidCount" class="text-[10px] text-rose-500 dark:text-rose-400 mt-0.5 block font-medium">0 Unpaid / Pending</span>
+                        <span class="text-emerald-700 dark:text-emerald-400 block text-[10px] font-semibold uppercase tracking-wide">ShurjoPay Paid</span>
+                        <span id="statShurjoPayPaid" class="text-xl font-bold text-emerald-600 dark:text-emerald-300 mt-1 block font-mono">0</span>
+                        <span id="statUnpaidCount" class="text-[10px] text-rose-500 dark:text-rose-400 mt-0.5 block font-medium">0 Unpaid</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center text-lg shrink-0">💳</div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center text-base shrink-0">💳</div>
                 </div>
 
-                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-cyan-500 dark:border-l-sky-400 flex items-start justify-between gap-2.5">
+                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-cyan-500 dark:border-l-sky-400 flex items-start justify-between gap-2">
                     <div>
-                        <span class="text-cyan-700 dark:text-sky-300 block text-[11px] font-semibold uppercase tracking-wide">Verified Revenue</span>
-                        <span id="statApprovedRevenueBdt" class="text-xl font-bold text-slate-900 dark:text-white mt-1.5 block font-mono">৳0</span>
-                        <span id="statApprovedRevenueUsd" class="text-[11px] text-slate-500 dark:text-gray-400 block font-mono mt-0.5">Est. $0</span>
+                        <span class="text-cyan-700 dark:text-sky-300 block text-[10px] font-semibold uppercase tracking-wide">Store Revenue</span>
+                        <span id="statApprovedRevenueBdt" class="text-lg font-bold text-slate-900 dark:text-white mt-1 block font-mono">৳0</span>
+                        <span id="statApprovedRevenueUsd" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono mt-0.5">Est. $0</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-sky-500/15 border border-cyan-200/80 dark:border-sky-500/30 flex items-center justify-center text-lg shrink-0">💰</div>
+                    <div class="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-sky-500/15 border border-cyan-200/80 dark:border-sky-500/30 flex items-center justify-center text-base shrink-0">💰</div>
                 </div>
 
-                <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-purple-500 flex items-start justify-between gap-2.5">
+                <!-- NEW: Live POS ERP Sales Card -->
+                <div onclick="switchPrimaryTab('pos_overview', document.getElementById('ptab-pos_overview'))" class="kpi-card cursor-pointer p-4 card-shell rounded-2xl border-l-4 border-l-teal-500 flex items-start justify-between gap-2" title="Click to view POS ERP Details">
                     <div>
-                        <span class="text-purple-700 dark:text-purple-300 block text-[11px] font-semibold uppercase tracking-wide">Active Products</span>
-                        <span id="statDynamicProducts" class="text-2xl font-bold text-purple-600 dark:text-purple-300 mt-1.5 block font-mono">0</span>
-                        <span id="productSourceBadge" class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Supabase + Site</span>
+                        <span class="text-teal-700 dark:text-teal-300 block text-[10px] font-semibold uppercase tracking-wide">POS ERP Sales</span>
+                        <span id="statPosTotalSales" class="text-lg font-bold text-teal-600 dark:text-teal-300 mt-1 block font-mono">৳0</span>
+                        <span id="statPosTodaySales" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono mt-0.5">Today: ৳0</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/15 border border-purple-200/80 dark:border-purple-500/30 flex items-center justify-center text-lg shrink-0">🏷️</div>
+                    <div class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-500/15 border border-teal-200/80 dark:border-teal-500/30 flex items-center justify-center text-base shrink-0">🧾</div>
+                </div>
+
+                <!-- NEW: Live POS Customer Due Card -->
+                <div onclick="switchPrimaryTab('pos_overview', document.getElementById('ptab-pos_overview'))" class="kpi-card cursor-pointer p-4 card-shell rounded-2xl border-l-4 border-l-rose-500 flex items-start justify-between gap-2" title="Click to view POS Customer Dues">
+                    <div>
+                        <span class="text-rose-700 dark:text-rose-300 block text-[10px] font-semibold uppercase tracking-wide">POS Client Due</span>
+                        <span id="statPosTotalDue" class="text-lg font-bold text-rose-600 dark:text-rose-300 mt-1 block font-mono">৳0</span>
+                        <span id="statPosInvoiceCount" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono mt-0.5">0 POS Bills</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200/80 dark:border-rose-500/30 flex items-center justify-center text-base shrink-0">📒</div>
                 </div>
             </div>
 
-            <!-- TAB 1 (DEFAULT): LIVE ORDERS, SHURJOPAY VERIFICATION & DELIVERY SYSTEM -->
+            <!-- TAB 1 (DEFAULT): LIVE ORDERS, SHURJOPAY VERIFICATION & AUTO-DELIVERY SYSTEM -->
             <section id="panel-orders" class="space-y-5">
+                <!-- Auto-Delivery Engine Status Banner -->
+                <div class="card-shell p-4 rounded-2xl border-l-4 border-l-emerald-500 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg shrink-0">⚡</div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white">Auto-Delivery Engine (Email + WhatsApp)</span>
+                                <span id="autoDeliveryModeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">ACTIVE</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-gray-400 mt-0.5">When you approve an order, credentials/links are saved to Track Order Portal &amp; auto-dispatched via Email &amp; WhatsApp.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sub-surface border cursor-pointer font-semibold">
+                            <input type="checkbox" id="toggleAutoDispatchOnApprove" checked onchange="saveAutoDeliveryPrefs()" class="rounded text-emerald-600">
+                            <span>Auto-Send Email &amp; WA on Approve</span>
+                        </label>
+                        <button type="button" onclick="switchPrimaryTab('coupons_tools', document.getElementById('ptab-coupons_tools'))" class="px-3 py-1.5 rounded-xl chip-btn font-semibold cursor-pointer">⚙️ Configure</button>
+                    </div>
+                </div>
+
                 <!-- Manual / Phone / ShurjoPay Order Entry -->
                 <div class="card-shell p-4 sm:p-5 rounded-2xl">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -408,14 +443,14 @@
                             <span class="font-semibold text-slate-700 dark:text-gray-200"><span id="selectedOrdersCount">0</span> order(s) selected</span>
                             <div class="flex flex-wrap gap-1.5">
                                 <button type="button" onclick="bulkUpdateOrders('paid')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">💳 Mark Paid</button>
-                                <button type="button" onclick="bulkUpdateOrders('delivered')" class="px-3 py-1 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold cursor-pointer">🚚 Mark Delivered</button>
+                                <button type="button" onclick="bulkUpdateOrders('delivered')" class="px-3 py-1 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold cursor-pointer">⚡ Approve &amp; Auto-Deliver</button>
                                 <button type="button" onclick="bulkDeleteOrders()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer">🗑️ Delete Selected</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[1040px]">
+                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[1080px]">
                             <thead class="table-head uppercase text-[11px] border-b">
                                 <tr>
                                     <th class="py-3.5 px-3 text-center w-8">
@@ -425,8 +460,8 @@
                                     <th class="py-3.5 px-3">Customer &amp; Contact</th>
                                     <th class="py-3.5 px-3">Product / Service</th>
                                     <th class="py-3.5 px-3">Payment &amp; ShurjoPay</th>
-                                    <th class="py-3.5 px-3">Delivery &amp; Tracking</th>
-                                    <th class="py-3.5 px-3 text-center">Actions &amp; Invoice</th>
+                                    <th class="py-3.5 px-3">Delivery &amp; Auto-Log</th>
+                                    <th class="py-3.5 px-3 text-center">Approve &amp; Auto-Deliver</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-orders-tbody" class="divide-y table-divider">
@@ -437,13 +472,75 @@
                 </div>
             </section>
 
-            <!-- TAB 2: PRODUCTS -->
+            <!-- NEW TAB: POS ERP & ACCOUNTS LIVE OVERVIEW -->
+            <section id="panel-pos_overview" class="hidden space-y-5">
+                <div class="card-shell p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-teal-500">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">🧾 POS ERP Live Financial &amp; Invoice Sync</h3>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Live summary synced directly from Supabase <code class="font-mono">pos_invoices</code>, <code class="font-mono">pos_expenses</code> &amp; <code class="font-mono">pos_products</code>.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <button type="button" onclick="loadPosErpSummary()" class="px-3.5 py-2 rounded-xl chip-btn font-semibold cursor-pointer">↻ Refresh POS Data</button>
+                        <a href="/terminal/AutomatedPOS.html" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm transition">Open Full POS App ↗</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+                    <div class="card-shell p-4 rounded-2xl">
+                        <span class="text-slate-500 dark:text-gray-400 font-semibold uppercase text-[10px]">Total POS Sales</span>
+                        <span id="posOverviewTotalSales" class="text-xl font-bold text-slate-900 dark:text-white font-mono block mt-1">৳0</span>
+                        <span id="posOverviewPaidAmount" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono block mt-0.5">Collected: ৳0</span>
+                    </div>
+                    <div class="card-shell p-4 rounded-2xl">
+                        <span class="text-slate-500 dark:text-gray-400 font-semibold uppercase text-[10px]">POS Customer Due</span>
+                        <span id="posOverviewTotalDue" class="text-xl font-bold text-rose-600 dark:text-rose-400 font-mono block mt-1">৳0</span>
+                        <span id="posOverviewDueBills" class="text-[11px] text-slate-500 dark:text-gray-400 block mt-0.5">0 invoices with due</span>
+                    </div>
+                    <div class="card-shell p-4 rounded-2xl">
+                        <span class="text-slate-500 dark:text-gray-400 font-semibold uppercase text-[10px]">POS Operating Expenses</span>
+                        <span id="posOverviewTotalExp" class="text-xl font-bold text-amber-600 dark:text-amber-400 font-mono block mt-1">৳0</span>
+                        <span id="posOverviewExpCount" class="text-[11px] text-slate-500 dark:text-gray-400 block mt-0.5">0 expense entries</span>
+                    </div>
+                    <div class="card-shell p-4 rounded-2xl">
+                        <span class="text-slate-500 dark:text-gray-400 font-semibold uppercase text-[10px]">POS Estimated Net Profit</span>
+                        <span id="posOverviewNetProfit" class="text-xl font-bold text-[#1A73E8] dark:text-indigo-300 font-mono block mt-1">৳0</span>
+                        <span class="text-[11px] text-slate-500 dark:text-gray-400 block mt-0.5">Sales - Cost - Expenses</span>
+                    </div>
+                </div>
+
+                <div class="card-shell rounded-2xl overflow-hidden">
+                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Recent POS Invoices &amp; Customer Dues</h4>
+                        <input type="text" id="posInvoiceSearchInput" onkeyup="renderPosInvoicesTable()" placeholder="Search POS Invoice #, client, phone..." class="field-input w-full sm:w-64 rounded-xl px-3 py-1.5 text-xs">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[780px]">
+                            <thead class="table-head uppercase text-[11px] border-b">
+                                <tr>
+                                    <th class="py-3 px-4">Invoice #</th>
+                                    <th class="py-3 px-4">Date</th>
+                                    <th class="py-3 px-4">Client &amp; Phone</th>
+                                    <th class="py-3 px-4 text-right">Grand Total</th>
+                                    <th class="py-3 px-4 text-right">Paid</th>
+                                    <th class="py-3 px-4 text-right">Due</th>
+                                    <th class="py-3 px-4 text-center">Status / Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-pos-invoices-tbody" class="divide-y table-divider">
+                                <tr><td colspan="7" class="py-6 text-center text-slate-500 dark:text-gray-400">Loading POS invoices...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PRODUCTS & AUTO-DELIVERY VAULT -->
             <section id="panel-products" class="hidden space-y-5">
                 <div class="card-shell p-5 sm:p-6 rounded-2xl space-y-4">
                     <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3.5">
                         <div>
-                            <h3 id="product-form-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Add Product or Update Live Price</h3>
-                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Reads from Supabase &amp; scans your website—no fake items.</p>
+                            <h3 id="product-form-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Add Product, Live Price &amp; Auto-Delivery Payload</h3>
+                            <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Set default delivery link/credentials per product so approvals auto-fill &amp; send instantly.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" id="btnScanWebsiteSync" onclick="scanWebsiteAndSyncCatalog()" class="px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold shadow-sm cursor-pointer transition">
@@ -507,9 +604,13 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
-                            <div class="sm:col-span-9">
+                            <div class="sm:col-span-5">
                                 <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Short Description *</label>
                                 <input type="text" id="prod-desc" required placeholder="Summary of features, delivery, and access..." class="field-input w-full rounded-xl px-3.5 py-2.5">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-emerald-700 dark:text-emerald-300 font-semibold mb-1">⚡ Auto-Delivery Link / Template (Optional)</label>
+                                <input type="text" id="prod-auto-delivery" placeholder="https://drive.google.com/... or Access Instructions" class="field-input w-full font-mono rounded-xl px-3.5 py-2.5">
                             </div>
                             <div class="sm:col-span-3">
                                 <button type="submit" id="prod-submit-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm transition cursor-pointer">
@@ -568,7 +669,7 @@
                         <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[900px]">
                             <thead class="table-head uppercase text-[11px] border-b">
                                 <tr>
-                                    <th class="py-3 px-4">Product</th>
+                                    <th class="py-3 px-4">Product &amp; Auto-Vault</th>
                                     <th class="py-3 px-4">Category &amp; Badge</th>
                                     <th class="py-3 px-4">Live Price &amp; Custom Step</th>
                                     <th class="py-3 px-4">Page</th>
@@ -592,7 +693,7 @@
                 </div>
             </section>
 
-            <!-- TAB 3: SHURJOPAY GATEWAY, PROMO CODES, ANNOUNCEMENTS & ANALYTICS -->
+            <!-- TAB 3: SHURJOPAY GATEWAY, AUTO-DELIVERY WEBHOOK, PROMO CODES & ANALYTICS -->
             <section id="panel-coupons_tools" class="hidden space-y-5">
                 <!-- ShurjoPay Payment Gateway Setup Card -->
                 <div class="card-shell p-5 rounded-2xl space-y-4 text-xs border-l-4 border-l-emerald-500">
@@ -633,8 +734,20 @@
                     </form>
                 </div>
 
-                <!-- Global Notice & n8n Webhook -->
+                <!-- Automated Email + WhatsApp Delivery Webhook & Global Notice -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-3 text-xs border-l-4 border-l-[#1A73E8]">
+                        <div>
+                            <span class="font-bold text-slate-900 dark:text-white block">⚡ Automated Email &amp; WhatsApp Delivery Webhook (n8n / API)</span>
+                            <span class="text-slate-500 dark:text-gray-400 text-[11px]">Automatically sends Email &amp; WhatsApp message when an order is approved.</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="n8nWebhookUrlInput" placeholder="https://your-n8n-instance/webhook/greatnexa-delivery" class="field-input flex-1 font-mono rounded-xl px-3.5 py-2.5">
+                            <button type="button" onclick="saveN8nWebhookUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhook</button>
+                            <button type="button" onclick="testAutoDeliveryWebhook()" class="px-3.5 py-2.5 rounded-xl chip-btn font-semibold cursor-pointer">Test</button>
+                        </div>
+                    </div>
+
                     <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-3 text-xs">
                         <div>
                             <span class="font-bold text-slate-900 dark:text-white block">📢 Global Site Notice Banner</span>
@@ -644,17 +757,6 @@
                             <input type="text" id="siteBannerInput" placeholder="e.g. Special promo announcement..." class="field-input flex-1 rounded-xl px-3.5 py-2.5">
                             <button type="button" onclick="publishSiteAnnouncement()" class="px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold cursor-pointer">Publish</button>
                             <button type="button" onclick="disableSiteAnnouncement()" class="px-3.5 py-2.5 rounded-xl chip-btn font-medium cursor-pointer">Disable</button>
-                        </div>
-                    </div>
-
-                    <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-3 text-xs">
-                        <div>
-                            <span class="font-bold text-slate-900 dark:text-white block">⚡ n8n Auto-Delivery Webhook</span>
-                            <span class="text-slate-500 dark:text-gray-400 text-[11px]">Trigger automated Email / WhatsApp / Telegram on delivery</span>
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="url" id="n8nWebhookUrlInput" placeholder="https://your-n8n-instance/webhook/greatnexa-delivery" class="field-input flex-1 font-mono rounded-xl px-3.5 py-2.5">
-                            <button type="button" onclick="saveN8nWebhookUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhook</button>
                         </div>
                     </div>
                 </div>
@@ -788,12 +890,12 @@
         </main>
     </div>
 
-    <!-- Advanced Multi-Channel Delivery & Payment Verification Modal -->
+    <!-- Advanced Multi-Channel Auto-Delivery & Payment Verification Modal -->
     <div id="deliveryModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
         <div class="card-shell w-full max-w-xl rounded-2xl p-6 relative space-y-4 my-auto">
             <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 dark:text-gray-400 dark:hover:text-white text-lg font-bold cursor-pointer">&times;</button>
             <div>
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Order Fulfillment, Payment &amp; Delivery</h3>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Approve &amp; Auto-Deliver (Email + WhatsApp + Portal)</h3>
                 <p id="modalCustomerInfo" class="text-xs text-[#1A73E8] dark:text-indigo-300 font-mono mt-0.5"></p>
             </div>
 
@@ -811,17 +913,17 @@
                 <div>
                     <label class="block text-slate-700 dark:text-gray-300 font-semibold mb-1">Delivery Stage</label>
                     <select id="modalDeliveryStage" class="field-input w-full rounded-lg px-2.5 py-2 font-semibold">
-                        <option value="pending">⏳ Pending</option>
+                        <option value="delivered">✅ Approved &amp; Delivered</option>
                         <option value="processing">⚙️ Processing</option>
                         <option value="shipped">🚚 Shipped / Dispatched</option>
-                        <option value="delivered">✅ Delivered / Approved</option>
+                        <option value="pending">⏳ Pending</option>
                         <option value="rejected">✕ Cancelled / Rejected</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-slate-700 dark:text-gray-300 font-semibold mb-1">Delivery Method / Courier</label>
                     <select id="modalCourierName" class="field-input w-full rounded-lg px-2.5 py-2">
-                        <option value="Digital Instant">⚡ Digital Instant</option>
+                        <option value="Digital Instant">⚡ Digital Instant (Email+WA)</option>
                         <option value="Steadfast Courier">🚚 Steadfast Courier</option>
                         <option value="Pathao Courier">🛵 Pathao Courier</option>
                         <option value="RedX">📦 RedX Delivery</option>
@@ -830,19 +932,20 @@
                 </div>
             </div>
 
-            <!-- Tracking ID Input -->
+            <!-- Tracking ID / License Key Input -->
             <div class="text-xs">
-                <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Tracking Number / Consignment ID (Optional)</label>
-                <input type="text" id="modalTrackingNumber" placeholder="e.g. SF-9482710 or Digital License Key" class="field-input w-full font-mono rounded-xl px-3 py-2">
+                <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">License Key / Tracking Number / Access Code (Optional)</label>
+                <input type="text" id="modalTrackingNumber" placeholder="e.g. GNX-PRO-2026-KEY or SF-9482710" class="field-input w-full font-mono rounded-xl px-3 py-2">
             </div>
             
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <label class="block text-xs font-medium text-slate-700 dark:text-gray-300">Delivery Message / Credentials:</label>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-gray-300">Delivery Payload (Auto-Sent to Email &amp; WhatsApp):</label>
                     <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <button type="button" onclick="applyDeliveryTemplate('vault')" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-semibold cursor-pointer">⚡ Product Vault</button>
                         <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer">Subscription</button>
                         <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-emerald-600 hover:text-white font-medium cursor-pointer">Digital Link</button>
-                        <button type="button" onclick="applyDeliveryTemplate('courier')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-sky-600 hover:text-white font-medium cursor-pointer">Courier Tracking</button>
+                        <button type="button" onclick="applyDeliveryTemplate('courier')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-sky-600 hover:text-white font-medium cursor-pointer">Courier</button>
                         <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-amber-600 hover:text-white font-medium cursor-pointer">Course Seat</button>
                     </div>
                 </div>
@@ -850,41 +953,41 @@
             </div>
 
             <div class="sub-surface border p-3 rounded-xl space-y-2 text-xs">
-                <p class="font-semibold text-slate-800 dark:text-gray-200">Notification Channels:</p>
+                <p class="font-semibold text-slate-800 dark:text-gray-200">Automated &amp; Direct Delivery Channels:</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
                         <input type="checkbox" id="ch-website" checked class="rounded text-[#1A73E8]">
-                        <span>🌐 Update Track Order Portal</span>
+                        <span>🌐 Save on Track Order Portal</span>
                     </label>
-                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                    <label class="flex items-center gap-2 cursor-pointer text-emerald-700 dark:text-emerald-300 font-semibold">
                         <input type="checkbox" id="ch-n8n" checked class="rounded text-emerald-600">
-                        <span>⚡ Trigger n8n Webhook</span>
+                        <span>⚡ Auto-Send Mail &amp; WA (Webhook)</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
                         <input type="checkbox" id="ch-whatsapp" class="rounded text-[#1A73E8]">
-                        <span>💬 Send via WhatsApp</span>
+                        <span>💬 Also Open WhatsApp Web</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
                         <input type="checkbox" id="ch-email" class="rounded text-[#1A73E8]">
-                        <span>📧 Send via Gmail Draft</span>
+                        <span>📧 Also Open Gmail Draft</span>
                     </label>
                 </div>
             </div>
 
             <button type="button" onclick="confirmOrderDelivery()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl transition cursor-pointer shadow-sm">
-                Save Status &amp; Deliver Order
+                ✅ Approve &amp; Auto-Deliver Now
             </button>
         </div>
     </div>
 
-    <!-- Order Invoice Modal -->
+    <!-- Order Invoice / Digital Delivery Pass Modal -->
     <div id="invoiceModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="card-shell w-full max-w-md rounded-2xl p-6 relative space-y-4">
             <button type="button" onclick="closeInvoiceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 dark:text-gray-400 dark:hover:text-white text-lg font-bold cursor-pointer">&times;</button>
             <div id="invoicePrintArea" class="space-y-3 text-xs">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 pb-3">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white">GreatNexa Invoice</h3>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">GreatNexa Delivery Receipt</h3>
                         <span id="invOrderId" class="font-mono text-slate-500 dark:text-gray-400"></span>
                     </div>
                     <span id="invPaymentBadge" class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold"></span>
@@ -908,7 +1011,7 @@
                         <span id="invProduct"></span>
                         <span id="invPrice" class="font-mono"></span>
                     </div>
-                    <div class="mt-2 p-2.5 rounded-xl sub-surface border font-mono text-[11px] text-slate-600 dark:text-gray-300" id="invDeliveryNote"></div>
+                    <div class="mt-2 p-2.5 rounded-xl sub-surface border font-mono text-[11px] text-slate-600 dark:text-gray-300 whitespace-pre-wrap" id="invDeliveryNote"></div>
                 </div>
             </div>
             <div class="flex gap-2">
@@ -936,10 +1039,14 @@
         const POS_INVENTORY_STORAGE_KEY = 'greatnexa_pos_inventory';
         const SHURJOPAY_CFG_KEY = 'greatnexa_shurjopay_cfg';
         const ORDER_META_KEY = 'greatnexa_order_ext_meta';
+        const PRODUCT_VAULT_KEY = 'greatnexa_product_auto_vault';
+        const AUTO_DELIVER_PREF_KEY = 'greatnexa_auto_deliver_on_approve';
         const MAX_PRODUCTS_PER_SLIDE = 10;
 
         let allProducts = [];
         let allOrders = [];
+        let allPosInvoices = [];
+        let allPosExpenses = [];
         let allCoupons = [];
         let selectedOrderIds = new Set();
         let orderSubFilter = 'all';
@@ -969,13 +1076,54 @@
             return fallback;
         }
 
-        /* Extended Metadata Helper (Works even before adding new columns to Supabase) */
-        function getOrderExtMetaMap() {
-            try {
-                return JSON.parse(localStorage.getItem(ORDER_META_KEY) || '{}');
-            } catch (_) {
-                return {};
+        /* Product Auto-Delivery Vault Helpers */
+        function getProductVaultMap() {
+            try { return JSON.parse(localStorage.getItem(PRODUCT_VAULT_KEY) || '{}'); } catch (_) { return {}; }
+        }
+
+        function setProductVaultEntry(title, payloadText) {
+            if (!title) return;
+            const map = getProductVaultMap();
+            map[title.toLowerCase().trim()] = String(payloadText || '').trim();
+            localStorage.setItem(PRODUCT_VAULT_KEY, JSON.stringify(map));
+        }
+
+        function getAutoPayloadForProduct(productTitle) {
+            const key = String(productTitle || '').toLowerCase().trim();
+            const vault = getProductVaultMap();
+            if (vault[key]) return vault[key];
+            const matchedProd = allProducts.find(p => (p.title || '').toLowerCase().trim() === key || key.includes((p.title || '').toLowerCase().trim()));
+            if (matchedProd && matchedProd.auto_delivery_payload) return matchedProd.auto_delivery_payload;
+            return '';
+        }
+
+        /* Auto-Delivery Preference */
+        function loadAutoDeliveryPrefs() {
+            const saved = localStorage.getItem(AUTO_DELIVER_PREF_KEY);
+            const isEnabled = saved === null ? true : saved === 'true';
+            const cb = document.getElementById('toggleAutoDispatchOnApprove');
+            const badge = document.getElementById('autoDeliveryModeBadge');
+            if (cb) cb.checked = isEnabled;
+            if (badge) {
+                badge.textContent = isEnabled ? 'ACTIVE' : 'MANUAL ONLY';
+                badge.className = isEnabled
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300';
             }
+            return isEnabled;
+        }
+
+        function saveAutoDeliveryPrefs() {
+            const cb = document.getElementById('toggleAutoDispatchOnApprove');
+            const isEnabled = cb ? cb.checked : true;
+            localStorage.setItem(AUTO_DELIVER_PREF_KEY, String(isEnabled));
+            loadAutoDeliveryPrefs();
+            showAdminToast('Auto-Delivery Updated', isEnabled ? 'Approving orders will auto-trigger Email & WhatsApp delivery.' : 'Manual dispatch mode enabled.', '⚡');
+        }
+
+        /* Extended Order Metadata Helper */
+        function getOrderExtMetaMap() {
+            try { return JSON.parse(localStorage.getItem(ORDER_META_KEY) || '{}'); } catch (_) { return {}; }
         }
 
         function setOrderExtMeta(orderId, patch) {
@@ -993,7 +1141,8 @@
             const delivery_stage = o.delivery_stage || meta.delivery_stage || (o.status === 'approved' ? 'delivered' : (o.status || 'pending'));
             const courier_name = o.courier_name || meta.courier_name || 'Digital Instant';
             const tracking_number = o.tracking_number || meta.tracking_number || '';
-            return { ...o, payment_method, payment_status, delivery_stage, courier_name, tracking_number };
+            const auto_dispatched_at = meta.auto_dispatched_at || '';
+            return { ...o, payment_method, payment_status, delivery_stage, courier_name, tracking_number, auto_dispatched_at };
         }
 
         /* Sound & Live Order Notifications */
@@ -1168,19 +1317,22 @@
                 btnEl.className = 'nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition';
             }
             const titles = {
-                orders: 'Live Orders & Delivery Center',
-                products: 'Products & Dynamic Pricing',
-                coupons_tools: 'ShurjoPay, Promo Codes & Analytics',
+                orders: 'Live Orders & Auto-Delivery Center',
+                pos_overview: 'POS ERP Sales, Customer Dues & Expenses',
+                products: 'Products, Pricing & Auto-Delivery Vault',
+                coupons_tools: 'ShurjoPay, Auto-Delivery Webhook & Promos',
                 renewals_logs: 'Subscription Renewals & Activity Log'
             };
             const titleEl = document.getElementById('workspace-page-title');
             if (titleEl && titles[tabName]) titleEl.textContent = titles[tabName];
 
-            ['products', 'orders', 'coupons_tools', 'renewals_logs'].forEach(key => {
+            ['products', 'orders', 'pos_overview', 'coupons_tools', 'renewals_logs'].forEach(key => {
                 const sec = document.getElementById('panel-' + key);
                 if (sec) sec.classList.toggle('hidden', key !== tabName);
             });
-            if (tabName === 'coupons_tools') {
+            if (tabName === 'pos_overview') {
+                loadPosErpSummary();
+            } else if (tabName === 'coupons_tools') {
                 loadShurjoPaySettings();
                 loadN8nWebhookInput();
                 loadReviewsModeration();
@@ -1201,6 +1353,7 @@
 
         async function checkAdminSession() {
             updateThemeToggleLabels();
+            loadAutoDeliveryPrefs();
             loadShurjoPaySettings();
             loadN8nWebhookInput();
 
@@ -1259,9 +1412,116 @@
             await Promise.all([
                 loadOrders(),
                 loadProducts(),
+                loadPosErpSummary(),
                 loadMasterCoupons(),
                 loadReviewsModeration()
             ]);
+        }
+
+        /* POS ERP Live Summary Loader (Syncs pos_invoices & pos_expenses to Master Admin) */
+        async function loadPosErpSummary() {
+            try {
+                const [{ data: invData }, { data: expData }] = await Promise.all([
+                    _supabase.from('pos_invoices').select('*').order('created_at', { ascending: false }),
+                    _supabase.from('pos_expenses').select('*').order('created_at', { ascending: false })
+                ]);
+
+                allPosInvoices = Array.isArray(invData) ? invData : [];
+                allPosExpenses = Array.isArray(expData) ? expData : [];
+
+                const todayStr = new Date().toISOString().slice(0, 10);
+                let totalSales = 0;
+                let totalPaid = 0;
+                let totalDue = 0;
+                let todaySales = 0;
+                let dueBillsCount = 0;
+                let totalCost = 0;
+
+                allPosInvoices.filter(i => !i.is_returned).forEach(inv => {
+                    const grand = Number(inv.grand_total) || 0;
+                    const paid = Number(inv.paid_amount) || 0;
+                    const due = Number(inv.due_amount) || 0;
+                    totalSales += grand;
+                    totalPaid += paid;
+                    totalDue += due;
+                    if (due > 0) dueBillsCount++;
+                    if (inv.invoice_date === todayStr) todaySales += grand;
+
+                    if (Array.isArray(inv.items)) {
+                        inv.items.forEach(it => {
+                            totalCost += (Number(it.buyPrice) || 0) * (Number(it.qty) || 1);
+                        });
+                    }
+                });
+
+                const totalExpenses = allPosExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+                const estNetProfit = totalSales - totalCost - totalExpenses;
+
+                // Update Top KPI Cards
+                document.getElementById('statPosTotalSales').textContent = '৳' + totalSales.toLocaleString('en-US');
+                document.getElementById('statPosTodaySales').textContent = 'Today: ৳' + todaySales.toLocaleString('en-US');
+                document.getElementById('statPosTotalDue').textContent = '৳' + totalDue.toLocaleString('en-US');
+                document.getElementById('statPosInvoiceCount').textContent = `${allPosInvoices.length} POS Bills`;
+                const sideBadge = document.getElementById('badgePosDueCount');
+                if (sideBadge) sideBadge.textContent = '৳' + totalDue.toLocaleString('en-US');
+
+                // Update POS Overview Tab Cards
+                document.getElementById('posOverviewTotalSales').textContent = '৳' + totalSales.toLocaleString('en-US');
+                document.getElementById('posOverviewPaidAmount').textContent = 'Collected: ৳' + totalPaid.toLocaleString('en-US');
+                document.getElementById('posOverviewTotalDue').textContent = '৳' + totalDue.toLocaleString('en-US');
+                document.getElementById('posOverviewDueBills').textContent = `${dueBillsCount} invoice(s) with due`;
+                document.getElementById('posOverviewTotalExp').textContent = '৳' + totalExpenses.toLocaleString('en-US');
+                document.getElementById('posOverviewExpCount').textContent = `${allPosExpenses.length} expense entries`;
+                document.getElementById('posOverviewNetProfit').textContent = '৳' + estNetProfit.toLocaleString('en-US');
+
+                renderPosInvoicesTable();
+            } catch (err) {
+                console.error('POS Sync Error:', err);
+            }
+        }
+
+        function renderPosInvoicesTable() {
+            const tbody = document.getElementById('admin-pos-invoices-tbody');
+            if (!tbody) return;
+            const q = (document.getElementById('posInvoiceSearchInput')?.value || '').toLowerCase().trim();
+            const filtered = allPosInvoices.filter(inv => {
+                if (!q) return true;
+                return `${inv.invoice_no || ''} ${inv.client_name || ''} ${inv.client_phone || ''}`.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500 dark:text-gray-400">No POS invoices found in Supabase yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.slice(0, 25).map(inv => {
+                const due = Number(inv.due_amount) || 0;
+                const isPaid = due <= 0;
+                const rawPhone = String(inv.client_phone || '').replace(/[^0-9]/g, '');
+                const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
+                const dueMsg = encodeURIComponent(`Assalamu Alaikum ${inv.client_name || ''}, reminder from GreatNexa: Invoice ${inv.invoice_no} has a due balance of ৳${due}.`);
+
+                return `
+                    <tr class="row-hover">
+                        <td class="py-3 px-4 font-mono font-bold text-[#1A73E8] dark:text-indigo-300">${escapeHtml(inv.invoice_no)}</td>
+                        <td class="py-3 px-4 text-slate-500 dark:text-gray-400 font-mono">${escapeHtml(inv.invoice_date || '')}</td>
+                        <td class="py-3 px-4">
+                            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(inv.client_name || 'Client')}</div>
+                            <div class="font-mono text-[11px] text-slate-500 dark:text-gray-400">${escapeHtml(inv.client_phone || '')}</div>
+                        </td>
+                        <td class="py-3 px-4 text-right font-mono font-bold">৳${(Number(inv.grand_total) || 0).toLocaleString('en-US')}</td>
+                        <td class="py-3 px-4 text-right font-mono text-emerald-600 dark:text-emerald-400 font-semibold">৳${(Number(inv.paid_amount) || 0).toLocaleString('en-US')}</td>
+                        <td class="py-3 px-4 text-right font-mono font-bold ${due > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'}">৳${due.toLocaleString('en-US')}</td>
+                        <td class="py-3 px-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'}">${isPaid ? 'PAID' : 'DUE'}</span>
+                                ${due > 0 && waPhone ? `<a href="${escapeHtml(sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${dueMsg}`))}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg chip-btn text-emerald-700 dark:text-emerald-300 font-semibold">WA Remind</a>` : ''}
+                                <a href="/terminal/AutomatedPOS.html" class="px-2 py-1 rounded-lg chip-btn font-semibold">POS ↗</a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         /* ShurjoPay Config & Payment Verification */
@@ -1318,8 +1578,8 @@
                     if (resp.ok) {
                         const result = await resp.json();
                         if (result.sp_code === 1000 || result.status === 'paid') {
-                            await persistOrderUpdates(order.id, { payment_status: 'paid', status: 'approved' });
-                            showAdminToast('ShurjoPay Verified', `Transaction ${order.trx_id} confirmed PAID!`, '💳');
+                            await approveAndAutoDeliverOrder(order.id);
+                            showAdminToast('ShurjoPay Verified & Delivered', `Transaction ${order.trx_id} confirmed PAID & auto-delivered!`, '⚡');
                             return;
                         }
                     }
@@ -1332,7 +1592,7 @@
             showAdminToast('Payment Updated', `Order #${order.id} marked as ${nextPay.toUpperCase()}.`, '💳');
         }
 
-        /* Orders & Delivery CRUD */
+        /* Orders & Auto-Delivery System */
         async function persistOrderUpdates(orderId, updates) {
             setOrderExtMeta(orderId, updates);
             const dbPayload = {};
@@ -1354,6 +1614,57 @@
                 }
             }
             await loadOrders();
+        }
+
+        function buildStandardAutoDeliveryMessage(order, customCreds = '') {
+            if (customCreds && customCreds.trim()) return customCreds.trim();
+            const vaultPayload = getAutoPayloadForProduct(order.product_name);
+            const name = order.customer_name || 'Valued Customer';
+            const prod = order.product_name || 'Digital Product';
+            if (vaultPayload) {
+                return `Assalamu Alaikum ${name},\nYour GreatNexa order #${order.id} (${prod}) is APPROVED & DELIVERED!\n\nAccess / Credentials:\n${vaultPayload}\n\nThank you for choosing GreatNexa!`;
+            }
+            return `Assalamu Alaikum ${name},\nYour GreatNexa order #${order.id} (${prod}) has been APPROVED & DELIVERED!\nYou can view your order details anytime on our Track Order portal.\n\nThank you for choosing GreatNexa!`;
+        }
+
+        /* 1-Click Instant Approve + Auto-Deliver via Email & WhatsApp */
+        async function approveAndAutoDeliverOrder(orderId) {
+            const order = allOrders.find(x => String(x.id) === String(orderId));
+            if (!order) return;
+
+            const finalDeliveryText = buildStandardAutoDeliveryMessage(order, order.delivery_data);
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            await persistOrderUpdates(order.id, {
+                status: 'approved',
+                payment_status: 'paid',
+                delivery_stage: 'delivered',
+                delivery_data: finalDeliveryText,
+                auto_dispatched_at: `Auto-Sent ${nowTime}`
+            });
+
+            const autoEnabled = loadAutoDeliveryPrefs();
+            if (autoEnabled) {
+                const webhookSent = await triggerN8nDeliveryWebhook({ ...order, delivery_stage: 'delivered' }, finalDeliveryText);
+                if (!webhookSent) {
+                    // Fallback: Automatically open Gmail & WhatsApp if webhook URL is not configured yet
+                    openDirectEmailAndWhatsappFallback(order, finalDeliveryText);
+                }
+            }
+
+            logAdminAction(`⚡ Approved & Auto-Delivered Order #${order.id} (${order.product_name})`);
+            showAdminToast('⚡ Approved & Auto-Delivered', `Order #${order.id} approved & dispatched to Email & WhatsApp.`, '⚡');
+        }
+
+        function openDirectEmailAndWhatsappFallback(order, deliveryText) {
+            const rawPhone = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
+            const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
+            if (waPhone) {
+                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(deliveryText)}`, '_blank', 'noopener,noreferrer');
+            }
+            if (order.email) {
+                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + order.product_name + ' (Order #' + order.id + ')')}&body=${encodeURIComponent(deliveryText)}`, '_blank', 'noopener,noreferrer');
+            }
         }
 
         async function createManualOrderRecord(e) {
@@ -1404,7 +1715,7 @@
             document.getElementById('statPendingOrders').textContent = String(allOrders.filter(o => o.delivery_stage === 'pending' || o.delivery_stage === 'processing').length);
             document.getElementById('statDeliveredCount').textContent = `${allOrders.filter(o => o.delivery_stage === 'delivered' || o.status === 'approved').length} Delivered`;
             document.getElementById('statShurjoPayPaid').textContent = String(allOrders.filter(o => o.payment_status === 'paid').length);
-            document.getElementById('statUnpaidCount').textContent = `${allOrders.filter(o => o.payment_status !== 'paid').length} Unpaid / Pending`;
+            document.getElementById('statUnpaidCount').textContent = `${allOrders.filter(o => o.payment_status !== 'paid').length} Unpaid`;
 
             updateRevenueKpis();
             renderOrdersTable();
@@ -1467,7 +1778,7 @@
                 if (actionType === 'paid') {
                     await persistOrderUpdates(id, { payment_status: 'paid' });
                 } else if (actionType === 'delivered') {
-                    await persistOrderUpdates(id, { status: 'approved', delivery_stage: 'delivered', payment_status: 'paid' });
+                    await approveAndAutoDeliverOrder(id);
                 }
             }
             logAdminAction(`Bulk updated ${selectedOrderIds.size} orders (${actionType})`);
@@ -1516,7 +1827,9 @@
 
                 const rawPhone = (o.whatsapp || o.phone || '').replace(/[^0-9]/g, '');
                 const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
-                const waUrl = sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${o.customer_name || ''}! GreatNexa Order #${o.id} (${o.product_name}) update:\nStatus: ${stage.toUpperCase()}\n${o.tracking_number ? 'Tracking: ' + o.tracking_number + '\n' : ''}${o.delivery_data || ''}`)}`);
+                const deliveryMsg = buildStandardAutoDeliveryMessage(o, o.delivery_data);
+                const waUrl = sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${encodeURIComponent(deliveryMsg)}`);
+                const mailUrl = o.email ? sanitizeExternalUrl(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(o.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + o.product_name)}&body=${encodeURIComponent(deliveryMsg)}`) : '#';
 
                 let stageBadgeClass = 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300';
                 if (isDelivered) stageBadgeClass = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300';
@@ -1555,14 +1868,17 @@
                                 ${escapeHtml(stage)}
                             </span>
                             <div class="text-[11px] text-slate-500 dark:text-gray-400 mt-1">${escapeHtml(o.courier_name)} ${o.tracking_number ? `• <span class="font-mono text-[#1A73E8] dark:text-indigo-300">${escapeHtml(o.tracking_number)}</span>` : ''}</div>
+                            ${o.auto_dispatched_at ? `<span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 block mt-0.5">⚡ ${escapeHtml(o.auto_dispatched_at)}</span>` : ''}
                         </td>
                         <td class="py-3 px-3 text-center">
                             <div class="flex items-center justify-center gap-1 flex-wrap">
-                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isDelivered ? 'chip-btn font-medium' : 'bg-emerald-600 text-white font-semibold'} cursor-pointer">
-                                    ${isDelivered ? 'Manage' : 'Deliver'}
+                                ${!isDelivered ? `<button type="button" onclick="approveAndAutoDeliverOrder(${Number(o.id)})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer shadow-2xs" title="1-Click Approve & Auto-Send Email + WhatsApp">⚡ Approve</button>` : ''}
+                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg chip-btn font-medium cursor-pointer" title="Edit Credentials / Tracking">
+                                    ${isDelivered ? 'Edit' : 'Custom'}
                                 </button>
-                                <button type="button" onclick="openInvoiceModal(${realIdx})" class="px-2 py-1.5 rounded-lg chip-btn font-semibold cursor-pointer" title="View / Print Invoice">🧾</button>
-                                <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
+                                <button type="button" onclick="openInvoiceModal(${realIdx})" class="px-2 py-1.5 rounded-lg chip-btn font-semibold cursor-pointer" title="View / Print Delivery Receipt">🧾</button>
+                                <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold" title="Send via WhatsApp">WA</a>
+                                ${o.email ? `<a href="${escapeHtml(mailUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-[#1A73E8] dark:text-indigo-300 hover:bg-[#1A73E8] hover:text-white font-semibold" title="Send via Email">Mail</a>` : ''}
                                 <button type="button" onclick="deleteOrderRecord(${Number(o.id)})" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer" title="Delete">🗑️</button>
                             </div>
                         </td>
@@ -1578,7 +1894,12 @@
             const item = activeOrderForDelivery.product_name || 'Digital Asset';
             const track = document.getElementById('modalTrackingNumber')?.value.trim() || '';
 
-            if (type === 'gemini') {
+            if (type === 'vault') {
+                const vaultMsg = getAutoPayloadForProduct(item);
+                box.value = vaultMsg
+                    ? `Hello ${name},\nYour ${item} order is approved!\n\n${vaultMsg}`
+                    : `Hello ${name},\nYour ${item} order is approved & ready!\n\nAccess Link / Key: ${track || 'Attached'}`;
+            } else if (type === 'gemini') {
                 box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: `;
             } else if (type === 'digital_file') {
                 box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nAccess / Download Link:\nhttps://...`;
@@ -1598,7 +1919,10 @@
             document.getElementById('modalDeliveryStage').value = order.delivery_stage === 'pending' ? 'delivered' : (order.delivery_stage || 'delivered');
             document.getElementById('modalCourierName').value = order.courier_name || 'Digital Instant';
             document.getElementById('modalTrackingNumber').value = order.tracking_number || '';
-            document.getElementById('deliveryCredentials').value = order.delivery_data || '';
+
+            // Auto-fill from Product Vault if delivery_data is currently empty
+            const defaultText = order.delivery_data || buildStandardAutoDeliveryMessage(order, '');
+            document.getElementById('deliveryCredentials').value = defaultText;
 
             const modal = document.getElementById('deliveryModal');
             modal.classList.remove('hidden');
@@ -1622,6 +1946,7 @@
             const tracking = document.getElementById('modalTrackingNumber').value.trim();
 
             const mappedMainStatus = (delStage === 'delivered' || delStage === 'shipped') ? 'approved' : (delStage === 'rejected' ? 'rejected' : 'pending');
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
             if (document.getElementById('ch-website').checked) {
                 await persistOrderUpdates(order.id, {
@@ -1630,7 +1955,8 @@
                     payment_status: payStatus,
                     delivery_stage: delStage,
                     courier_name: courier,
-                    tracking_number: tracking
+                    tracking_number: tracking,
+                    auto_dispatched_at: mappedMainStatus === 'approved' ? `Delivered ${nowTime}` : ''
                 });
             }
             if (document.getElementById('ch-n8n').checked) {
@@ -1645,8 +1971,8 @@
                 window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello! Your GreatNexa order #${order.id} (${order.product_name}) is ${delStage.toUpperCase()}:\n${tracking ? 'Tracking: ' + tracking + '\n' : ''}\n${creds || 'Delivered'}`)}`, '_blank', 'noopener,noreferrer');
             }
 
-            logAdminAction(`Updated Order #${order.id} -> Payment: ${payStatus.toUpperCase()}, Delivery: ${delStage.toUpperCase()}`);
-            showAdminToast('Order Updated', `Order #${order.id} saved (${delStage.toUpperCase()}).`, '✓');
+            logAdminAction(`Approved & Delivered Order #${order.id} (${order.product_name})`);
+            showAdminToast('Delivered & Sent', `Order #${order.id} approved & delivered.`, '✅');
             closeDeliveryModal();
         }
 
@@ -1654,7 +1980,7 @@
         function openInvoiceModal(orderIndex) {
             const o = allOrders[orderIndex];
             if (!o) return;
-            document.getElementById('invOrderId').textContent = `Invoice #GNX-${o.id}`;
+            document.getElementById('invOrderId').textContent = `Receipt #GNX-${o.id}`;
             const badge = document.getElementById('invPaymentBadge');
             const isPaid = o.payment_status === 'paid';
             badge.textContent = isPaid ? 'PAID' : 'UNPAID';
@@ -1667,7 +1993,7 @@
             document.getElementById('invDate').textContent = o.created_at ? new Date(o.created_at).toLocaleString() : '';
             document.getElementById('invProduct').textContent = o.product_name || '';
             document.getElementById('invPrice').textContent = o.price || '';
-            document.getElementById('invDeliveryNote').textContent = `Delivery: ${o.courier_name} (${(o.delivery_stage || 'pending').toUpperCase()})${o.tracking_number ? ' | Tracking: ' + o.tracking_number : ''}\n${o.delivery_data || ''}`;
+            document.getElementById('invDeliveryNote').textContent = `Delivery: ${o.courier_name} (${(o.delivery_stage || 'pending').toUpperCase()})${o.tracking_number ? ' | Key/Tracking: ' + o.tracking_number : ''}\n\n${o.delivery_data || ''}`;
 
             const modal = document.getElementById('invoiceModal');
             modal.classList.remove('hidden');
@@ -1821,6 +2147,7 @@
             document.getElementById('prod-page').value = p.page_target || 'both';
             document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
             document.getElementById('prod-desc').value = p.description || '';
+            document.getElementById('prod-auto-delivery').value = getAutoPayloadForProduct(p.title) || p.auto_delivery_payload || '';
             document.getElementById('product-form-title').textContent = 'Loaded to Form: ' + p.title;
             document.getElementById('prod-submit-btn').textContent = p.id ? 'Update Product' : 'Save Product';
             window.scrollTo({ top: 150, behavior: 'smooth' });
@@ -1852,17 +2179,14 @@
             if (!error && Array.isArray(data) && data.length > 0) {
                 isUsingSupabaseProducts = true;
                 allProducts = data;
-                document.getElementById('productSourceBadge').textContent = 'From Supabase DB';
                 document.getElementById('catalog-source-tag').textContent = '• Supabase Live • Max 10/slide';
             } else {
                 isUsingSupabaseProducts = false;
                 const scanned = await scanLiveWebsitePages();
                 allProducts = scanned;
-                document.getElementById('productSourceBadge').textContent = scanned.length ? 'Scanned from Website' : '0 Real Items Found';
                 document.getElementById('catalog-source-tag').textContent = scanned.length ? '• Website Scan • Max 10/slide' : '• No products in DB/Site';
             }
 
-            document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
             document.getElementById('catalog-count-label').textContent = String(allProducts.length);
             renderProductsTable();
         }
@@ -1936,10 +2260,14 @@
                 const realIdx = allProducts.findIndex(x => (p.id && String(x.id) === String(p.id)) || x.title === p.title);
                 const rowKey = p.id ? String(p.id) : `scan_${startIdx + sIdx}`;
                 const badgeVal = p.badge || 'IN STOCK';
+                const hasAutoVault = Boolean(getAutoPayloadForProduct(p.title));
                 return `
                     <tr class="row-hover">
                         <td class="py-3 px-4">
-                            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(p.title)}</div>
+                            <div class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                <span>${escapeHtml(p.title)}</span>
+                                ${hasAutoVault ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-[9px] font-mono font-bold" title="Auto-Delivery Payload Configured">⚡ AUTO</span>` : ''}
+                            </div>
                             <div class="text-[11px] text-slate-500 dark:text-gray-400">${escapeHtml(p.subtitle || '')}</div>
                         </td>
                         <td class="py-3 px-4 font-mono">
@@ -2077,8 +2405,15 @@
         async function handleSaveProduct(e) {
             e.preventDefault();
             const id = document.getElementById('prod-id').value;
+            const titleVal = document.getElementById('prod-title').value.trim();
+            const autoDeliveryPayload = document.getElementById('prod-auto-delivery').value.trim();
+
+            if (autoDeliveryPayload) {
+                setProductVaultEntry(titleVal, autoDeliveryPayload);
+            }
+
             const payload = {
-                title: document.getElementById('prod-title').value.trim(),
+                title: titleVal,
                 category: document.getElementById('prod-category').value,
                 price: document.getElementById('prod-price').value.trim(),
                 old_price: document.getElementById('prod-old-price').value.trim(),
@@ -2097,7 +2432,7 @@
             if (res.error) {
                 showAdminToast('Error', res.error.message, '⚠️');
             } else {
-                showAdminToast('Saved', id ? 'Product updated.' : 'New product added.', '✓');
+                showAdminToast('Saved', id ? 'Product & Auto-Delivery updated.' : 'New product added.', '✓');
                 resetProductForm();
                 clearCatalogFilters();
                 await loadProducts();
@@ -2126,7 +2461,7 @@
         function resetProductForm() {
             document.getElementById('product-crud-form').reset();
             document.getElementById('prod-id').value = '';
-            document.getElementById('product-form-title').textContent = 'Add Product or Update Live Price';
+            document.getElementById('product-form-title').textContent = 'Add Product, Live Price & Auto-Delivery Payload';
             document.getElementById('prod-submit-btn').textContent = 'Save Product';
         }
 
@@ -2144,7 +2479,7 @@
             showAdminToast('Removed', 'Product removed.', '🗑️');
         }
 
-        /* n8n, Announcements, Coupons, Reviews & Charts */
+        /* n8n Auto-Delivery Webhook (Email + WhatsApp) */
         function loadN8nWebhookInput() {
             const input = document.getElementById('n8nWebhookUrlInput');
             if (input) input.value = localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || '';
@@ -2153,7 +2488,27 @@
         function saveN8nWebhookUrl() {
             const url = (document.getElementById('n8nWebhookUrlInput')?.value || '').trim();
             localStorage.setItem(N8N_WEBHOOK_STORAGE_KEY, url);
-            showAdminToast('Webhook Saved', url ? 'n8n auto-delivery endpoint saved.' : 'Webhook cleared.', '⚡');
+            logAdminAction(`Saved Auto-Delivery Webhook (${url || 'cleared'})`);
+            showAdminToast('Webhook Saved', url ? 'Auto Email & WhatsApp delivery endpoint saved.' : 'Webhook cleared.', '⚡');
+        }
+
+        async function testAutoDeliveryWebhook() {
+            const url = (localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || document.getElementById('n8nWebhookUrlInput')?.value || '').trim();
+            if (!url) {
+                showAdminToast('Webhook Empty', 'Paste your n8n / API Webhook URL first.', '⚠️');
+                return;
+            }
+            const ok = await triggerN8nDeliveryWebhook({
+                id: 'TEST-101',
+                customer_name: 'Test Customer',
+                email: 'greatnexaorg@gmail.com',
+                phone: '01870978004',
+                whatsapp: '8801870978004',
+                product_name: 'Test Auto-Delivery Item',
+                price: '৳490',
+                trx_id: 'SP-TEST-999'
+            }, 'Test Auto-Delivery Payload from GreatNexa Admin');
+            if (ok) showAdminToast('Test Sent', 'Webhook triggered successfully!', '✅');
         }
 
         async function triggerN8nDeliveryWebhook(order, deliveryData) {
@@ -2163,11 +2518,12 @@
             const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
 
             try {
-                await fetch(webhookUrl, {
+                const resp = await fetch(webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        event: 'order_delivered',
+                        event: 'order_approved_auto_deliver',
+                        channels: ['email', 'whatsapp', 'portal'],
                         timestamp: new Date().toISOString(),
                         order_id: order.id,
                         customer_name: order.customer_name || 'Customer',
@@ -2177,13 +2533,13 @@
                         product_name: order.product_name || '',
                         price: order.price || '',
                         trx_id: order.trx_id || '',
-                        courier_name: order.courier_name || '',
+                        courier_name: order.courier_name || 'Digital Instant',
                         tracking_number: order.tracking_number || '',
                         delivery_stage: order.delivery_stage || 'delivered',
                         delivery_data: deliveryData || ''
                     })
                 });
-                return true;
+                return resp.ok;
             } catch (_) {
                 return false;
             }
@@ -2358,7 +2714,7 @@
             URL.revokeObjectURL(url);
         }
 
-        /* Realtime Subscription with Instant New Order Alert */
+        /* Realtime Subscription for Store Orders & POS ERP */
         function subscribeRealtime() {
             if (realtimeChannel) return;
             const badge = document.getElementById('realtimeStatusBadge');
@@ -2372,6 +2728,8 @@
                 })
                 .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, () => loadOrders())
                 .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'orders' }, () => loadOrders())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'pos_invoices' }, () => loadPosErpSummary())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'pos_expenses' }, () => loadPosErpSummary())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadProducts())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'coupons' }, () => loadMasterCoupons())
                 .subscribe(status => {
