@@ -234,23 +234,23 @@
                     </button>
                 </div>
 
-                <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs font-medium">
-                    <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition">
-                        <span class="flex items-center gap-2.5"><span>📦</span> Live Orders &amp; Delivery</span>
-                        <span id="badgeOrderCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-semibold">0</span>
+                <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 text-xs font-medium">
+                    <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition text-left">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="w-4 text-center shrink-0">📦</span><span class="truncate">Live Orders &amp; Delivery</span></span>
+                        <span id="badgeOrderCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-semibold shrink-0">0</span>
                     </button>
-                    <button type="button" onclick="switchPrimaryTab('pos_overview', this)" id="ptab-pos_overview" class="nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span class="flex items-center gap-2.5"><span>🧾</span> POS ERP &amp; Accounts</span>
-                        <span id="badgePosDueCount" class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-mono font-semibold">৳0</span>
+                    <button type="button" onclick="switchPrimaryTab('pos_overview', this)" id="ptab-pos_overview" class="nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition text-left">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="w-4 text-center shrink-0">🧾</span><span class="truncate">POS ERP &amp; Accounts</span></span>
+                        <span id="badgePosDueCount" class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-mono font-semibold shrink-0">৳0</span>
                     </button>
-                    <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>🏷️</span> Products &amp; Auto-Vault
+                    <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition text-left">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="w-4 text-center shrink-0">🏷️</span><span class="truncate">Products &amp; Auto-Vault</span></span>
                     </button>
-                    <button type="button" onclick="switchPrimaryTab('coupons_tools', this)" id="ptab-coupons_tools" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>💳</span> ShurjoPay, Auto-Mail &amp; WA
+                    <button type="button" onclick="switchPrimaryTab('coupons_tools', this)" id="ptab-coupons_tools" class="nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition text-left">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="w-4 text-center shrink-0">💳</span><span class="truncate">ShurjoPay, Auto-Mail &amp; WA</span></span>
                     </button>
-                    <button type="button" onclick="switchPrimaryTab('renewals_logs', this)" id="ptab-renewals_logs" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>🔔</span> Renewals &amp; Activity Log
+                    <button type="button" onclick="switchPrimaryTab('renewals_logs', this)" id="ptab-renewals_logs" class="nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition text-left">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="w-4 text-center shrink-0">🔔</span><span class="truncate">Renewals &amp; Activity Log</span></span>
                     </button>
                 </nav>
 
@@ -1311,10 +1311,10 @@
 
         function switchPrimaryTab(tabName, btnEl) {
             document.querySelectorAll('.nav-side-btn').forEach(b => {
-                b.className = 'nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition';
+                b.className = 'nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition text-left';
             });
             if (btnEl) {
-                btnEl.className = 'nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition';
+                btnEl.className = 'nav-side-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition text-left';
             }
             const titles = {
                 orders: 'Live Orders & Auto-Delivery Center',
