@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreatNexa Master Admin | Home &amp; Store Control Center</title>
+    <title>GreatNexa Master Admin | Workspace</title>
     <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -13,14 +16,18 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
                     colors: {
-                        obsidian: '#060911',
-                        surfaceDark: '#0D1322',
-                        brandBlue: '#2563EB',
-                        brandBlueHover: '#1D4ED8',
-                        brandCyan: '#38BDF8',
-                        brandEmerald: '#10B981',
-                        brandAmber: '#F59E0B',
+                        canvas: '#0F172A',
+                        cardBg: '#1E293B',
+                        cardSub: '#162032',
+                        borderSoft: 'rgba(148, 163, 184, 0.16)',
+                        accentIndigo: '#6366F1',
+                        accentTeal: '#14B8A6',
+                        accentAmber: '#D97706',
                     }
                 }
             }
@@ -28,170 +35,178 @@
     </script>
     <style>
         body {
-            background-color: #060911;
-            color: #F8FAFC;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-image:
-                radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+            background-color: #0F172A;
+            color: #E2E8F0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        .glass-panel {
-            background: rgba(13, 19, 34, 0.88);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+        .soft-card {
+            background-color: #1E293B;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.45);
         }
-        .click-copy { cursor: pointer; transition: opacity 0.2s; }
-        .click-copy:hover { opacity: 0.8; text-decoration: underline dotted; }
+        .soft-input {
+            background-color: #0F172A;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #F1F5F9;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .soft-input:focus {
+            outline: none;
+            border-color: #818CF8;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .click-copy { cursor: pointer; transition: color 0.15s ease; }
+        .click-copy:hover { color: #A5B4FC; text-decoration: underline dotted; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #060911; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
     </style>
 </head>
 <body class="min-h-screen p-4 sm:p-6">
 
     <!-- Admin Login Modal -->
-    <div id="adminAuthModal" class="fixed inset-0 bg-[#060911]/95 backdrop-blur-xl flex items-center justify-center z-50 p-4">
-        <div class="glass-panel w-full max-w-sm rounded-3xl p-6 sm:p-8 text-center relative">
-            <img src="/favicon.png" onerror="this.style.display='none'" alt="GreatNexa" class="w-14 h-14 mx-auto mb-4 rounded-2xl border border-sky-400/40 shadow-lg">
-            <h2 class="text-xl font-extrabold text-white mb-1">GreatNexa Master Admin</h2>
-            <p class="text-xs text-slate-400 mb-6">Home &amp; Store Dynamic Control Gateway</p>
+    <div id="adminAuthModal" class="fixed inset-0 bg-[#0F172A]/95 backdrop-blur-md flex items-center justify-center z-50 p-4">
+        <div class="soft-card w-full max-w-sm rounded-2xl p-6 sm:p-8 text-center">
+            <img src="/favicon.png" onerror="this.style.display='none'" alt="GreatNexa" class="w-12 h-12 mx-auto mb-4 rounded-xl border border-slate-600/50">
+            <h2 class="text-lg font-bold text-slate-100">GreatNexa Admin Workspace</h2>
+            <p class="text-xs text-slate-400 mt-1 mb-6">Sign in to manage products, promo codes &amp; orders</p>
 
             <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
                 <div>
-                    <label class="block text-[11px] font-mono text-slate-400 mb-1">Admin Email</label>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Admin Email</label>
                     <input type="email" id="adminEmail" required placeholder="greatnexaorg@gmail.com"
-                           class="w-full text-xs font-mono bg-[#080D1A] border border-white/15 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-brandCyan">
+                           class="soft-input w-full text-xs font-mono rounded-xl px-3.5 py-2.5">
                 </div>
                 
                 <div>
-                    <label class="block text-[11px] font-mono text-slate-400 mb-1">Secure Password</label>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
                     <div class="relative">
                         <input type="password" id="adminPassword" required placeholder="••••••••••••"
-                               class="w-full text-xs font-mono bg-[#080D1A] border border-white/15 text-white rounded-xl pl-4 pr-10 py-3 focus:outline-none focus:border-brandCyan">
+                               class="soft-input w-full text-xs font-mono rounded-xl pl-3.5 pr-10 py-2.5">
                         <button type="button" onclick="togglePasswordVisibility()" 
-                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white cursor-pointer">
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer">
                             <span id="eyeIcon">👁️</span>
                         </button>
                     </div>
                 </div>
                 
-                <div id="loginError" class="text-rose-400 text-xs hidden font-medium leading-relaxed"></div>
+                <div id="loginError" class="text-rose-300 bg-rose-950/50 border border-rose-800/50 rounded-lg p-2.5 text-xs hidden"></div>
 
-                <button type="submit" id="btnAdminLogin" class="w-full py-3 bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs rounded-xl shadow-lg transition cursor-pointer font-mono">
-                    Verify &amp; Unlock Admin
+                <button type="submit" id="btnAdminLogin" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition cursor-pointer">
+                    Sign In to Workspace
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Main Admin Content -->
-    <div id="adminMainContent" class="hidden max-w-7xl mx-auto space-y-6">
+    <!-- Main Admin Dashboard -->
+    <div id="adminMainContent" class="hidden max-w-7xl mx-auto space-y-5">
         
         <!-- Top Header -->
-        <header class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <img src="/favicon.png" onerror="this.style.display='none'" alt="Logo" class="w-10 h-10 rounded-xl border border-sky-400/40 object-cover">
+        <header class="soft-card rounded-2xl p-4 sm:px-6 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3.5">
+                <img src="/favicon.png" onerror="this.style.display='none'" alt="Logo" class="w-10 h-10 rounded-xl border border-slate-600/50 object-cover">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-xl font-extrabold text-white">GreatNexa Master Admin</h1>
-                        <span class="px-2 py-0.5 bg-emerald-500/20 text-brandEmerald border border-emerald-500/30 rounded-full text-[10px] font-mono font-bold">● REALTIME SYNC</span>
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-100">GreatNexa Master Admin</h1>
+                        <span class="px-2.5 py-0.5 bg-teal-500/15 text-teal-300 border border-teal-500/30 rounded-full text-[11px] font-medium">● Live Sync</span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-0.5">Signed in: <span id="adminSessionEmail" class="text-brandCyan font-mono"></span> • Role: <span id="adminRoleBadge" class="text-amber-400 font-bold">Admin</span></p>
+                    <p class="text-xs text-slate-400 mt-0.5">Account: <span id="adminSessionEmail" class="text-slate-200 font-mono"></span></p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <a href="/" target="_blank" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold rounded-xl transition">🏠 Home</a>
-                <a href="/store/" target="_blank" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold rounded-xl transition">🛍️ Store</a>
-                <a href="/terminal/" target="_blank" class="px-3 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold rounded-xl transition">📈 Terminal</a>
-                <button type="button" onclick="exportOrdersCSV()" class="px-3 py-2 bg-indigo-500/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-bold rounded-xl transition cursor-pointer">📥 CSV</button>
-                <button type="button" onclick="loadAllAdminData()" class="px-3.5 py-2 bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold rounded-xl transition cursor-pointer">↻ Refresh</button>
-                <button type="button" onclick="handleAdminLogout()" class="px-3 py-2 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold rounded-xl transition cursor-pointer">Logout</button>
+                <a href="/" target="_blank" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium rounded-xl transition">🏠 Home</a>
+                <a href="/store/" target="_blank" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium rounded-xl transition">🛍️ Store</a>
+                <a href="/terminal/" target="_blank" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-teal-300 text-xs font-medium rounded-xl transition">📈 Terminal</a>
+                <button type="button" onclick="exportOrdersCSV()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium rounded-xl transition cursor-pointer">📥 Export CSV</button>
+                <button type="button" onclick="loadAllAdminData()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition cursor-pointer">↻ Refresh</button>
+                <button type="button" onclick="handleAdminLogout()" class="px-3 py-2 bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/25 text-xs font-medium rounded-xl transition cursor-pointer">Logout</button>
             </div>
         </header>
 
-        <!-- 5 KPI Overview Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 font-mono text-xs">
-            <div class="p-4 glass-panel rounded-2xl">
-                <span class="text-slate-400 block text-[10px]">TOTAL ORDERS &amp; INQUIRIES</span>
-                <span id="statTotalOrders" class="text-2xl font-extrabold text-white mt-1 block">0</span>
+        <!-- 5 Soft KPI Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+            <div class="p-4 soft-card rounded-2xl">
+                <span class="text-slate-400 block text-[11px] font-medium">Total Orders</span>
+                <span id="statTotalOrders" class="text-2xl font-bold text-slate-100 mt-1 block font-mono">0</span>
             </div>
-            <div class="p-4 glass-panel rounded-2xl border-amber-500/30">
-                <span class="text-amber-400 block text-[10px]">PENDING VERIFICATION</span>
-                <span id="statPendingOrders" class="text-2xl font-extrabold text-amber-300 mt-1 block">0</span>
+            <div class="p-4 soft-card rounded-2xl">
+                <span class="text-amber-400 block text-[11px] font-medium">Pending Review</span>
+                <span id="statPendingOrders" class="text-2xl font-bold text-amber-300 mt-1 block font-mono">0</span>
             </div>
-            <div class="p-4 glass-panel rounded-2xl border-emerald-500/30">
-                <span class="text-brandEmerald block text-[10px]">DYNAMIC PRODUCTS</span>
-                <span id="statDynamicProducts" class="text-2xl font-extrabold text-brandEmerald mt-1 block">0</span>
+            <div class="p-4 soft-card rounded-2xl">
+                <span class="text-teal-400 block text-[11px] font-medium">Live Products</span>
+                <span id="statDynamicProducts" class="text-2xl font-bold text-teal-300 mt-1 block font-mono">0</span>
             </div>
-            <div class="p-4 glass-panel rounded-2xl border-cyan-500/30">
-                <span class="text-brandCyan block text-[10px]">APPROVED REVENUE</span>
-                <span id="statApprovedRevenueBdt" class="text-xl font-extrabold text-brandEmerald mt-1 block">৳0</span>
-                <span id="statApprovedRevenueUsd" class="text-[10px] text-slate-400 block">Est. $0</span>
+            <div class="p-4 soft-card rounded-2xl">
+                <span class="text-indigo-300 block text-[11px] font-medium">Approved Revenue</span>
+                <span id="statApprovedRevenueBdt" class="text-xl font-bold text-slate-100 mt-1 block font-mono">৳0</span>
+                <span id="statApprovedRevenueUsd" class="text-[11px] text-slate-400 block font-mono">Est. $0</span>
             </div>
-            <div class="p-4 glass-panel rounded-2xl border-purple-500/30">
-                <span class="text-purple-400 block text-[10px]">ACTIVE COUPONS</span>
-                <span id="statActiveCoupons" class="text-2xl font-extrabold text-purple-300 mt-1 block">0</span>
+            <div class="p-4 soft-card rounded-2xl">
+                <span class="text-purple-300 block text-[11px] font-medium">Promo Codes</span>
+                <span id="statActiveCoupons" class="text-2xl font-bold text-purple-300 mt-1 block font-mono">0</span>
             </div>
         </div>
 
-        <!-- Primary Navigation Bar (All in One Clean Row) -->
-        <div class="glass-panel p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2.5 rounded-xl bg-brandBlue text-white font-extrabold cursor-pointer">
-                    🏷️ Dynamic Products &amp; Prices
+        <!-- Clean Navigation Bar -->
+        <div class="soft-card p-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="px-4 py-2 rounded-xl bg-indigo-600 text-white cursor-pointer transition">
+                    🏷️ Products &amp; Pricing
                 </button>
-                <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                    📦 Store &amp; Agency Orders (<span id="badgeOrderCount">0</span>)
+                <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="px-4 py-2 rounded-xl bg-transparent text-slate-300 hover:bg-slate-800 cursor-pointer transition">
+                    📦 Orders &amp; Delivery (<span id="badgeOrderCount">0</span>)
                 </button>
-                <button type="button" onclick="switchPrimaryTab('delivery_desk', this)" id="ptab-delivery_desk" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                    ⚡ Coupons, Delivery &amp; Analytics
+                <button type="button" onclick="switchPrimaryTab('coupons_tools', this)" id="ptab-coupons_tools" class="px-4 py-2 rounded-xl bg-transparent text-slate-300 hover:bg-slate-800 cursor-pointer transition">
+                    🎟️ Promo Codes, Reviews &amp; Analytics
                 </button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <a href="/terminal/AutomatedPOS.html" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 font-extrabold transition">
+                <a href="/terminal/AutomatedPOS.html" class="px-3.5 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/30 text-teal-300 font-semibold transition">
                     🧾 Open POS App ↗
                 </a>
-                <a href="/terminal/admin.html" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-lg shadow-indigo-600/25 transition">
+                <a href="/terminal/admin.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-indigo-300 font-semibold transition">
                     🛡️ Terminal Admin ↗
                 </a>
             </div>
         </div>
 
         <!-- =========================================================
-             TAB 1: DYNAMIC PRODUCTS & LIVE PRICE MANAGER
+             TAB 1: PRODUCTS, ADD/REMOVE & LIVE PRICE MANAGER
         ========================================================== -->
-        <section id="panel-products" class="space-y-6">
+        <section id="panel-products" class="space-y-5">
             <!-- Add / Edit Product Form -->
-            <div class="glass-panel p-5 sm:p-6 rounded-2xl space-y-4">
-                <div class="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-3">
+            <div class="soft-card p-5 sm:p-6 rounded-2xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-700/70 pb-3.5">
                     <div>
-                        <h2 id="product-form-title" class="text-base font-extrabold text-white">Add Product or Update Price Live</h2>
-                        <p class="text-xs text-slate-400">Changes save directly to Supabase and update Home &amp; Store pages dynamically.</p>
+                        <h2 id="product-form-title" class="text-sm sm:text-base font-bold text-slate-100">Add New Product or Update Price</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Changes update Home &amp; Store pages immediately.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="seedDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold cursor-pointer">
-                            ⚡ Seed All 10 Catalog Items
+                        <button type="button" onclick="seedDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold cursor-pointer transition">
+                            ⚡ Load 10 Default Items
                         </button>
-                        <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer">
-                            Reset Form
+                        <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium cursor-pointer transition">
+                            Clear Form
                         </button>
                     </div>
                 </div>
 
-                <form id="product-crud-form" onsubmit="handleSaveProduct(event)" class="space-y-3 text-xs">
+                <form id="product-crud-form" onsubmit="handleSaveProduct(event)" class="space-y-3.5 text-xs">
                     <input type="hidden" id="prod-id">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                         <div>
-                            <label class="block text-slate-400 mb-1">Product / Course Title *</label>
-                            <input type="text" id="prod-title" required placeholder="e.g. Gemini Advanced Pro 18M" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Product / Course Title *</label>
+                            <input type="text" id="prod-title" required placeholder="e.g. Gemini Advanced Pro 18M" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Category *</label>
-                            <select id="prod-category" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Category *</label>
+                            <select id="prod-category" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                                 <option value="subscriptions">AI Subscriptions</option>
                                 <option value="n8n">n8n Automation</option>
                                 <option value="pdf">PDF Books &amp; Playbooks</option>
@@ -200,46 +215,46 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Current Price *</label>
-                            <input type="text" id="prod-price" required placeholder="e.g. ৳490 / $5" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Current Price *</label>
+                            <input type="text" id="prod-price" required placeholder="e.g. ৳490 / $5" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Old / Regular Price</label>
-                            <input type="text" id="prod-old-price" placeholder="e.g. ৳990 / $12" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Old / Regular Price</label>
+                            <input type="text" id="prod-old-price" placeholder="e.g. ৳990 / $12" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
 
                         <div>
-                            <label class="block text-slate-400 mb-1">Badge Label</label>
-                            <input type="text" id="prod-badge" placeholder="e.g. BEST SELLER" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Badge Label</label>
+                            <input type="text" id="prod-badge" placeholder="e.g. BEST SELLER" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Subtitle / Tag</label>
-                            <input type="text" id="prod-subtitle" placeholder="e.g. 120+ Pages Illustrated PDF" class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Subtitle / Tag</label>
+                            <input type="text" id="prod-subtitle" placeholder="e.g. 120+ Pages Illustrated PDF" class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Image Path or URL</label>
-                            <input type="text" id="prod-image" placeholder="Google-Gemini-Logo.webp or https://..." class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Image Path or URL</label>
+                            <input type="text" id="prod-image" placeholder="Google-Gemini-Logo.webp or https://..." class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-slate-400 mb-1">Show On &amp; CTA Text</label>
+                            <label class="block text-slate-300 font-medium mb-1">Display Page &amp; Button</label>
                             <div class="grid grid-cols-2 gap-1.5">
-                                <select id="prod-page" class="bg-[#080D1A] border border-white/15 rounded-xl px-2 py-2.5 text-white">
+                                <select id="prod-page" class="soft-input rounded-xl px-2 py-2.5">
                                     <option value="both">Home + Store</option>
                                     <option value="store">Store Only</option>
                                     <option value="home">Home Only</option>
                                 </select>
-                                <input type="text" id="prod-btn-label" value="Order Now" class="bg-[#080D1A] border border-white/15 rounded-xl px-2.5 py-2.5 text-white">
+                                <input type="text" id="prod-btn-label" value="Order Now" class="soft-input rounded-xl px-2.5 py-2.5">
                             </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
                         <div class="sm:col-span-9">
-                            <label class="block text-slate-400 mb-1">Description *</label>
-                            <input type="text" id="prod-desc" required placeholder="Short summary of features, delivery, and access..." class="w-full bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brandCyan">
+                            <label class="block text-slate-300 font-medium mb-1">Short Description *</label>
+                            <input type="text" id="prod-desc" required placeholder="Summary of features, delivery, and access..." class="soft-input w-full rounded-xl px-3.5 py-2.5">
                         </div>
                         <div class="sm:col-span-3">
-                            <button type="submit" id="prod-submit-btn" class="w-full py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold transition cursor-pointer">
+                            <button type="submit" id="prod-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold transition cursor-pointer">
                                 Save Product
                             </button>
                         </div>
@@ -248,81 +263,95 @@
             </div>
 
             <!-- Active Database Catalog Table -->
-            <div class="glass-panel rounded-2xl overflow-hidden">
-                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
+            <div class="soft-card rounded-2xl overflow-hidden">
+                <div class="p-4 sm:px-6 border-b border-slate-700/70 flex flex-wrap justify-between items-center gap-3">
                     <div>
-                        <h3 class="text-sm font-extrabold text-white">Active Database Catalog (<span id="catalog-count-label">0</span>)</h3>
-                        <p class="text-[11px] text-slate-400">Adjust price directly (-৳50 / +৳50), apply bulk discount, clone, or remove.</p>
+                        <h3 class="text-sm font-bold text-slate-100">Active Website Products (<span id="catalog-count-label">0</span>)</h3>
+                        <p class="text-xs text-slate-400">Adjust price directly, clone, edit, or remove items.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">-10% All Prices</button>
-                        <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold cursor-pointer">+10% All Prices</button>
-                        <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="🔍 Filter catalog items..." class="w-full sm:w-56 bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brandCyan">
+                        <button type="button" onclick="applyBulkDiscountToCatalog(-10)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-teal-300 text-xs font-semibold cursor-pointer">-10% All</button>
+                        <button type="button" onclick="applyBulkDiscountToCatalog(10)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold cursor-pointer">+10% All</button>
+                        <input type="text" id="catalogSearchInput" onkeyup="renderProductsTable()" placeholder="Search products..." class="soft-input w-full sm:w-56 rounded-xl px-3.5 py-1.5 text-xs">
                     </div>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-200">
-                        <thead class="bg-white/[0.03] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10">
+                        <thead class="bg-slate-900/60 text-slate-400 uppercase text-[11px] border-b border-slate-700/70">
                             <tr>
                                 <th class="py-3 px-4">Product</th>
                                 <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Price &amp; Quick Adjust</th>
-                                <th class="py-3 px-4">Target</th>
+                                <th class="py-3 px-4">Price &amp; Quick Edit</th>
+                                <th class="py-3 px-4">Page</th>
                                 <th class="py-3 px-4 text-center">Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-products-tbody" class="divide-y divide-white/5">
+                        <tbody id="admin-products-tbody" class="divide-y divide-slate-700/50">
                             <tr><td colspan="5" class="py-6 text-center text-slate-400">Loading products...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- Website Built-in Catalog Reference (Always visible so you see all website items) -->
-            <div class="glass-panel rounded-2xl overflow-hidden">
-                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
-                    <div>
-                        <h3 class="text-sm font-extrabold text-brandCyan">Website Default Catalog Reference (10 Items)</h3>
-                        <p class="text-[11px] text-slate-400">Click "Load to Form" on any built-in item to customize its price and publish to Supabase.</p>
-                    </div>
+            <!-- Built-in Catalog Reference -->
+            <div class="soft-card rounded-2xl overflow-hidden">
+                <div class="p-4 sm:px-6 border-b border-slate-700/70">
+                    <h3 class="text-sm font-bold text-slate-200">Built-in Store &amp; Home Templates (10 Items)</h3>
+                    <p class="text-xs text-slate-400">Click "Load to Form" on any template to customize its price and publish.</p>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-300">
-                        <thead class="bg-white/[0.03] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10">
+                        <thead class="bg-slate-900/60 text-slate-400 uppercase text-[11px] border-b border-slate-700/70">
                             <tr>
-                                <th class="py-3 px-4">Title</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Default Price</th>
-                                <th class="py-3 px-4">Page</th>
-                                <th class="py-3 px-4 text-center">Quick Action</th>
+                                <th class="py-2.5 px-4">Title</th>
+                                <th class="py-2.5 px-4">Category</th>
+                                <th class="py-2.5 px-4">Default Price</th>
+                                <th class="py-2.5 px-4">Target</th>
+                                <th class="py-2.5 px-4 text-center">Quick Action</th>
                             </tr>
                         </thead>
-                        <tbody id="website-reference-tbody" class="divide-y divide-white/5"></tbody>
+                        <tbody id="website-reference-tbody" class="divide-y divide-slate-700/50"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
         <!-- =========================================================
-             TAB 2: STORE ORDERS & AGENCY INQUIRIES
+             TAB 2: ORDERS, MANUAL ORDER ENTRY & DELIVERY
         ========================================================== -->
-        <section id="panel-orders" class="hidden space-y-4">
-            <div class="glass-panel rounded-2xl overflow-hidden">
-                <div class="p-4 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
-                    <div class="flex flex-wrap gap-2 text-xs font-bold">
-                        <button type="button" onclick="setOrderSubFilter('all', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-brandBlue text-white cursor-pointer">All</button>
-                        <button type="button" onclick="setOrderSubFilter('pending', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Pending</button>
-                        <button type="button" onclick="setOrderSubFilter('store', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Store &amp; Courses</button>
-                        <button type="button" onclick="setOrderSubFilter('agency', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer">Agency Inquiries</button>
+        <section id="panel-orders" class="hidden space-y-5">
+            <!-- Quick Manual Order Entry Bar -->
+            <div class="soft-card p-4 sm:p-5 rounded-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">+ Record Direct WhatsApp / Phone Order</h3>
+                    <span class="text-[11px] text-slate-400">Adds order directly to Track Order database</span>
+                </div>
+                <form onsubmit="createManualOrderRecord(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs">
+                    <input type="text" id="mo-name" required placeholder="Customer Name" class="soft-input rounded-xl px-3 py-2">
+                    <input type="text" id="mo-phone" required placeholder="Phone / WhatsApp" class="soft-input rounded-xl px-3 py-2">
+                    <input type="text" id="mo-product" required placeholder="Product / Course" class="soft-input rounded-xl px-3 py-2">
+                    <input type="text" id="mo-price" required placeholder="Price (e.g. ৳250)" class="soft-input rounded-xl px-3 py-2">
+                    <input type="text" id="mo-trx" required placeholder="TrxID / Ref" class="soft-input rounded-xl px-3 py-2">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl py-2 cursor-pointer transition">Add Order</button>
+                </form>
+            </div>
+
+            <div class="soft-card rounded-2xl overflow-hidden">
+                <div class="p-4 sm:px-6 border-b border-slate-700/70 flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                        <button type="button" onclick="setOrderSubFilter('all', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white cursor-pointer">All</button>
+                        <button type="button" onclick="setOrderSubFilter('pending', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">Pending</button>
+                        <button type="button" onclick="setOrderSubFilter('store', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">Store &amp; Courses</button>
+                        <button type="button" onclick="setOrderSubFilter('agency', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">Agency Inquiries</button>
                     </div>
-                    <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="🔍 Search email, phone, TrxID..." class="w-full sm:w-72 bg-[#080D1A] border border-white/15 rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-brandCyan">
+                    <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="Search email, phone, TrxID..." class="soft-input w-full sm:w-72 rounded-xl px-3.5 py-2 text-xs">
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-200 min-w-[860px]">
-                        <thead class="bg-white/[0.03] text-slate-400 font-mono uppercase text-[10px] border-b border-white/10">
+                        <thead class="bg-slate-900/60 text-slate-400 uppercase text-[11px] border-b border-slate-700/70">
                             <tr>
-                                <th class="py-3.5 px-4">Date &amp; Source</th>
+                                <th class="py-3.5 px-4">Date &amp; Type</th>
                                 <th class="py-3.5 px-4">Customer &amp; City</th>
                                 <th class="py-3.5 px-4">Product / Service</th>
                                 <th class="py-3.5 px-4">Price</th>
@@ -332,7 +361,7 @@
                                 <th class="py-3.5 px-4 text-center">Delivery &amp; Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-orders-tbody" class="divide-y divide-white/5">
+                        <tbody id="admin-orders-tbody" class="divide-y divide-slate-700/50">
                             <tr><td colspan="8" class="py-6 text-center text-slate-400">Loading orders...</td></tr>
                         </tbody>
                     </table>
@@ -341,77 +370,96 @@
         </section>
 
         <!-- =========================================================
-             TAB 3: COUPONS, DELIVERY HELPER, REVIEWS & ANALYTICS
+             TAB 3: PROMO CODES, REVIEWS & ANALYTICS
         ========================================================== -->
-        <section id="panel-delivery_desk" class="hidden space-y-6">
+        <section id="panel-coupons_tools" class="hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Revenue Chart -->
-                <div class="lg:col-span-7 glass-panel p-5 rounded-2xl flex flex-col justify-between">
-                    <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-xs font-bold text-brandCyan font-mono uppercase">📊 Store &amp; Agency Orders Growth</h3>
-                        <span class="text-[10px] text-brandEmerald font-mono">Live Database Feed</span>
+                <!-- Promo Codes & Discount Manager (Add / Toggle / Remove) -->
+                <div class="lg:col-span-6 soft-card p-5 rounded-2xl space-y-4 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-100">🎟️ Promo Codes &amp; Discount Manager</h3>
+                            <p class="text-slate-400 mt-0.5">Add, pause/activate, or remove discount promo codes.</p>
+                        </div>
                     </div>
-                    <div class="h-60 relative w-full">
-                        <canvas id="adminSalesChart"></canvas>
+
+                    <form onsubmit="createMasterCoupon(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input type="text" id="masterCouponCode" required placeholder="Promo Code (e.g. NEXA20)" class="soft-input sm:col-span-6 rounded-xl px-3.5 py-2.5 uppercase font-mono">
+                        <input type="number" id="masterCouponPct" required min="1" max="100" placeholder="Discount %" class="soft-input sm:col-span-3 rounded-xl px-3.5 py-2.5 font-mono">
+                        <button type="submit" class="sm:col-span-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl py-2.5 cursor-pointer transition">+ Add Code</button>
+                    </form>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-700/70">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/60 text-slate-400 uppercase text-[10px] border-b border-slate-700/70">
+                                <tr>
+                                    <th class="py-2.5 px-3.5">Promo Code</th>
+                                    <th class="py-2.5 px-3.5">Discount</th>
+                                    <th class="py-2.5 px-3.5">Status</th>
+                                    <th class="py-2.5 px-3.5 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="masterCouponsTbody" class="divide-y divide-slate-700/50">
+                                <tr><td colspan="4" class="py-4 text-center text-slate-400">Loading promo codes...</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- Discount Coupons Manager -->
-                <div class="lg:col-span-5 glass-panel p-5 rounded-2xl space-y-3 text-xs font-mono">
-                    <h3 class="font-bold text-purple-400 uppercase">🎟️ Discount &amp; Promo Coupons</h3>
-                    <form onsubmit="createMasterCoupon(event)" class="flex gap-2">
-                        <input type="text" id="masterCouponCode" required placeholder="CODE20" class="w-1/2 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-brandCyan">
-                        <input type="number" id="masterCouponPct" required min="1" max="100" placeholder="% Off" class="w-1/4 bg-[#080D1A] border border-white/15 text-white rounded-xl px-3 py-2 focus:outline-none focus:border-brandCyan">
-                        <button type="submit" class="w-1/4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl px-2 py-2 cursor-pointer">+ Add</button>
-                    </form>
-                    <div id="masterCouponsList" class="space-y-1.5 max-h-44 overflow-y-auto pt-1">
-                        <p class="text-slate-500">Loading coupons...</p>
+                <!-- Orders Growth Chart -->
+                <div class="lg:col-span-6 soft-card p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-bold text-slate-100">📊 Orders &amp; Inquiries Trend</h3>
+                        <span class="text-xs text-teal-400 font-medium">Realtime Feed</span>
+                    </div>
+                    <div class="h-60 relative w-full">
+                        <canvas id="adminSalesChart"></canvas>
                     </div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <!-- Customer Reviews Moderation -->
-                <div class="lg:col-span-7 glass-panel p-5 rounded-2xl space-y-3 text-xs">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-amber-400 font-mono uppercase">⭐ Store Reviews Moderation</h3>
-                        <button type="button" onclick="loadReviewsModeration()" class="text-brandCyan hover:underline cursor-pointer">↻ Reload</button>
+                <div class="lg:col-span-7 soft-card p-5 rounded-2xl space-y-3 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
+                        <h3 class="text-sm font-bold text-slate-100">⭐ Customer Reviews Moderation</h3>
+                        <button type="button" onclick="loadReviewsModeration()" class="text-indigo-300 hover:underline cursor-pointer">↻ Reload</button>
                     </div>
-                    <div id="admin-reviews-list" class="space-y-2 max-h-56 overflow-y-auto">
-                        <p class="text-slate-500">Loading customer reviews...</p>
+                    <div id="admin-reviews-list" class="space-y-2.5 max-h-60 overflow-y-auto">
+                        <p class="text-slate-400">Loading customer reviews...</p>
                     </div>
                 </div>
 
-                <!-- Payment Gateways Quick Copy -->
-                <div class="lg:col-span-5 glass-panel p-5 rounded-2xl space-y-3 text-xs font-mono">
-                    <h3 class="font-bold text-white uppercase">💳 Active Payment Gateways</h3>
-                    <div class="p-3 rounded-xl bg-[#080D1A] border border-white/10 flex justify-between items-center">
+                <!-- Payment Accounts Quick Copy -->
+                <div class="lg:col-span-5 soft-card p-5 rounded-2xl space-y-3 text-xs">
+                    <h3 class="text-sm font-bold text-slate-100 border-b border-slate-700/70 pb-2.5">💳 Payment Accounts (1-Click Copy)</h3>
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex justify-between items-center">
                         <div>
-                            <span class="text-slate-400 text-[10px] block">bKash / Nagad Personal</span>
-                            <span class="text-brandEmerald font-bold text-sm">01870978004</span>
+                            <span class="text-slate-400 text-[11px] block">bKash / Nagad Personal</span>
+                            <span class="text-teal-300 font-bold text-sm font-mono">01870978004</span>
                         </div>
-                        <button type="button" onclick="copyText('01870978004')" class="px-3 py-1 rounded-lg bg-emerald-600/25 text-emerald-300 font-bold cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyText('01870978004')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer">Copy</button>
                     </div>
-                    <div class="p-3 rounded-xl bg-[#080D1A] border border-white/10 flex justify-between items-center">
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex justify-between items-center">
                         <div>
-                            <span class="text-slate-400 text-[10px] block">Binance Pay UID</span>
-                            <span class="text-brandCyan font-bold text-sm">520327779</span>
+                            <span class="text-slate-400 text-[11px] block">Binance Pay UID</span>
+                            <span class="text-indigo-300 font-bold text-sm font-mono">520327779</span>
                         </div>
-                        <button type="button" onclick="copyText('520327779')" class="px-3 py-1 rounded-lg bg-blue-600/25 text-brandCyan font-bold cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyText('520327779')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer">Copy</button>
                     </div>
-                    <div class="p-3 rounded-xl bg-[#080D1A] border border-white/10 flex justify-between items-center gap-2">
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex justify-between items-center gap-2">
                         <div class="truncate">
-                            <span class="text-slate-400 text-[10px] block">USDT BEP20</span>
-                            <span class="text-slate-200 text-[11px]">0x833f26cb028d148588cc7165d991ff01c8d63c26</span>
+                            <span class="text-slate-400 text-[11px] block">USDT BEP20</span>
+                            <span class="text-slate-200 text-[11px] font-mono">0x833f26cb028d148588cc7165d991ff01c8d63c26</span>
                         </div>
-                        <button type="button" onclick="copyText('0x833f26cb028d148588cc7165d991ff01c8d63c26')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-bold shrink-0 cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyText('0x833f26cb028d148588cc7165d991ff01c8d63c26')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold shrink-0 cursor-pointer">Copy</button>
                     </div>
-                    <div class="p-3 rounded-xl bg-[#080D1A] border border-white/10 flex justify-between items-center gap-2">
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex justify-between items-center gap-2">
                         <div class="truncate">
-                            <span class="text-slate-400 text-[10px] block">USDT TRC20</span>
-                            <span class="text-slate-200 text-[11px]">TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf</span>
+                            <span class="text-slate-400 text-[11px] block">USDT TRC20</span>
+                            <span class="text-slate-200 text-[11px] font-mono">TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf</span>
                         </div>
-                        <button type="button" onclick="copyText('TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-bold shrink-0 cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyText('TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold shrink-0 cursor-pointer">Copy</button>
                     </div>
                 </div>
             </div>
@@ -420,52 +468,52 @@
     </div>
 
     <!-- Multi-Channel Delivery Modal -->
-    <div id="deliveryModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-        <div class="glass-panel w-full max-w-lg rounded-2xl p-6 relative space-y-4">
+    <div id="deliveryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="soft-card w-full max-w-lg rounded-2xl p-6 relative space-y-4">
             <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold cursor-pointer">&times;</button>
-            <h3 class="text-lg font-extrabold text-white">Approve &amp; Multi-Channel Deliver</h3>
-            <p id="modalCustomerInfo" class="text-xs text-brandCyan font-mono"></p>
+            <h3 class="text-base font-bold text-slate-100">Approve &amp; Multi-Channel Deliver</h3>
+            <p id="modalCustomerInfo" class="text-xs text-indigo-300 font-mono"></p>
             
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <label class="block text-xs font-mono text-slate-300">Quick Delivery Templates:</label>
-                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
-                        <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2 py-1 rounded bg-blue-600/25 hover:bg-blue-600 text-brandCyan hover:text-white font-bold cursor-pointer">Gemini Pro</button>
-                        <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2 py-1 rounded bg-emerald-600/25 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold cursor-pointer">PDF / n8n Link</button>
-                        <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2 py-1 rounded bg-amber-600/25 hover:bg-amber-600 text-amber-300 hover:text-white font-bold cursor-pointer">Live Course</button>
-                        <button type="button" onclick="applyDeliveryTemplate('agency')" class="px-2 py-1 rounded bg-purple-600/25 hover:bg-purple-600 text-purple-300 hover:text-white font-bold cursor-pointer">Agency Quote</button>
+                    <label class="block text-xs font-medium text-slate-300">Quick Templates:</label>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white font-medium cursor-pointer">Gemini Pro</button>
+                        <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-teal-600 text-slate-200 hover:text-white font-medium cursor-pointer">PDF / n8n Link</button>
+                        <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 text-slate-200 hover:text-white font-medium cursor-pointer">Live Course</button>
+                        <button type="button" onclick="applyDeliveryTemplate('agency')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-purple-600 text-slate-200 hover:text-white font-medium cursor-pointer">Agency Quote</button>
                     </div>
                 </div>
-                <textarea id="deliveryCredentials" rows="4" placeholder="Email: user@gmail.com&#10;Pass: ******&#10;Download / Access Link: https://..." class="w-full bg-[#080D1A] border border-white/15 text-white text-xs font-mono rounded-xl p-3 focus:outline-none focus:border-brandEmerald"></textarea>
+                <textarea id="deliveryCredentials" rows="4" placeholder="Email: user@gmail.com&#10;Pass: ******&#10;Download / Access Link: https://..." class="soft-input w-full text-xs font-mono rounded-xl p-3"></textarea>
             </div>
 
-            <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl space-y-2 text-xs">
-                <p class="font-bold text-slate-200">Delivery Channels:</p>
+            <div class="bg-slate-900/60 border border-slate-700/70 p-3.5 rounded-xl space-y-2 text-xs">
+                <p class="font-semibold text-slate-200">Delivery Channels:</p>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-300">
-                    <input type="checkbox" id="ch-website" checked class="rounded text-brandEmerald">
+                    <input type="checkbox" id="ch-website" checked class="rounded text-indigo-500">
                     <span>🌐 Save &amp; Approve on Website Track Order Portal</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-300">
-                    <input type="checkbox" id="ch-whatsapp" checked class="rounded text-brandEmerald">
+                    <input type="checkbox" id="ch-whatsapp" checked class="rounded text-indigo-500">
                     <span>💬 Open WhatsApp Direct Delivery Message</span>
                 </label>
                 <label class="flex items-center gap-2 cursor-pointer text-slate-300">
-                    <input type="checkbox" id="ch-email" checked class="rounded text-brandEmerald">
+                    <input type="checkbox" id="ch-email" checked class="rounded text-indigo-500">
                     <span>📧 Open Gmail Delivery Draft</span>
                 </label>
             </div>
 
-            <button type="button" onclick="confirmOrderDelivery()" class="w-full py-3 bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-xl shadow-lg transition cursor-pointer font-mono">
-                🚀 Confirm, Save &amp; Deliver
+            <button type="button" onclick="confirmOrderDelivery()" class="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs rounded-xl transition cursor-pointer">
+                Confirm, Save &amp; Deliver
             </button>
         </div>
     </div>
 
-    <!-- Custom Toast Notification (No native alert) -->
-    <div id="admin-toast" class="fixed bottom-5 right-5 z-[70] max-w-sm bg-surfaceDark border border-brandCyan/40 p-4 rounded-2xl shadow-2xl hidden items-start gap-3">
-        <span id="admin-toast-icon" class="text-lg">✓</span>
+    <!-- Soft Toast Notification -->
+    <div id="admin-toast" class="fixed bottom-5 right-5 z-[70] max-w-sm soft-card p-3.5 rounded-xl hidden items-start gap-3">
+        <span id="admin-toast-icon" class="text-base">✓</span>
         <div class="flex-1">
-            <p id="admin-toast-title" class="text-xs font-bold text-white">Done</p>
+            <p id="admin-toast-title" class="text-xs font-semibold text-slate-100">Done</p>
             <p id="admin-toast-msg" class="text-xs text-slate-300 mt-0.5"></p>
         </div>
         <button type="button" onclick="hideAdminToast()" class="text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
@@ -478,6 +526,7 @@
 
         let allProducts = [];
         let allOrders = [];
+        let allCoupons = [];
         let orderSubFilter = 'all';
         let activeOrderForDelivery = null;
         let salesChartInstance = null;
@@ -503,7 +552,7 @@
             document.getElementById('admin-toast-icon').textContent = icon;
             box.classList.remove('hidden');
             box.classList.add('flex');
-            setTimeout(hideAdminToast, 4000);
+            setTimeout(hideAdminToast, 3800);
         }
 
         function hideAdminToast() {
@@ -538,22 +587,21 @@
 
         function switchPrimaryTab(tabName, btnEl) {
             document.querySelectorAll('[id^="ptab-"]').forEach(b => {
-                b.className = 'px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer';
+                b.className = 'px-4 py-2 rounded-xl bg-transparent text-slate-300 hover:bg-slate-800 cursor-pointer transition';
             });
             if (btnEl) {
-                btnEl.className = 'px-4 py-2.5 rounded-xl bg-brandBlue text-white font-extrabold cursor-pointer';
+                btnEl.className = 'px-4 py-2 rounded-xl bg-indigo-600 text-white cursor-pointer transition';
             }
-            ['products', 'orders', 'delivery_desk'].forEach(key => {
+            ['products', 'orders', 'coupons_tools'].forEach(key => {
                 const sec = document.getElementById('panel-' + key);
                 if (sec) sec.classList.toggle('hidden', key !== tabName);
             });
-            if (tabName === 'delivery_desk') {
+            if (tabName === 'coupons_tools') {
                 loadReviewsModeration();
                 loadMasterCoupons();
             }
         }
 
-        // Auth Flow
         async function checkAdminSession() {
             try {
                 const { data: { session } } = await _supabase.auth.getSession();
@@ -576,7 +624,7 @@
             const btn = document.getElementById('btnAdminLogin');
             const errBox = document.getElementById('loginError');
 
-            btn.textContent = 'Verifying...';
+            btn.textContent = 'Signing in...';
             btn.disabled = true;
             errBox.classList.add('hidden');
 
@@ -592,7 +640,7 @@
                 errBox.textContent = err.message || 'Login failed.';
                 errBox.classList.remove('hidden');
             } finally {
-                btn.textContent = 'Verify & Unlock Admin';
+                btn.textContent = 'Sign In to Workspace';
                 btn.disabled = false;
             }
         }
@@ -612,19 +660,19 @@
         }
 
         // ==========================================
-        // 1. DYNAMIC PRODUCTS & LIVE PRICE CONTROLS
+        // 1. PRODUCTS, ADD/REMOVE & LIVE PRICE
         // ==========================================
         function renderWebsiteReferenceCatalog() {
             const tbody = document.getElementById('website-reference-tbody');
             if (!tbody) return;
             tbody.innerHTML = DEFAULT_CATALOG_ITEMS.map((item, idx) => `
-                <tr class="hover:bg-white/[0.02]">
-                    <td class="py-2.5 px-4 font-bold text-white">${item.title}</td>
-                    <td class="py-2.5 px-4 font-mono text-brandCyan uppercase">${item.category}</td>
-                    <td class="py-2.5 px-4 font-mono text-emerald-300 font-bold">${item.price} <span class="text-slate-500 line-through font-normal">${item.old_price}</span></td>
-                    <td class="py-2.5 px-4 font-mono uppercase">${item.page_target}</td>
+                <tr class="hover:bg-slate-800/40">
+                    <td class="py-2.5 px-4 font-semibold text-slate-100">${item.title}</td>
+                    <td class="py-2.5 px-4 font-mono text-indigo-300 uppercase">${item.category}</td>
+                    <td class="py-2.5 px-4 font-mono text-teal-300 font-semibold">${item.price} <span class="text-slate-500 line-through font-normal">${item.old_price}</span></td>
+                    <td class="py-2.5 px-4 font-mono uppercase text-slate-400">${item.page_target}</td>
                     <td class="py-2.5 px-4 text-center">
-                        <button type="button" onclick="loadDefaultItemIntoForm(${idx})" class="px-3 py-1 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Load to Form</button>
+                        <button type="button" onclick="loadDefaultItemIntoForm(${idx})" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white font-medium cursor-pointer transition">Load to Form</button>
                     </td>
                 </tr>
             `).join('');
@@ -645,8 +693,8 @@
             document.getElementById('prod-btn-label').value = p.action_label;
             document.getElementById('prod-desc').value = p.description;
             document.getElementById('product-form-title').textContent = 'Customizing: ' + p.title;
-            document.getElementById('prod-submit-btn').textContent = 'Publish Live';
-            window.scrollTo({ top: 180, behavior: 'smooth' });
+            document.getElementById('prod-submit-btn').textContent = 'Publish Product';
+            window.scrollTo({ top: 150, behavior: 'smooth' });
         }
 
         async function loadProducts() {
@@ -655,7 +703,7 @@
             renderWebsiteReferenceCatalog();
 
             if (error) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-300">Database error: ${error.message}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-amber-300">Database notice: ${error.message}</td></tr>`;
                 return;
             }
             allProducts = data || [];
@@ -670,33 +718,32 @@
             const items = allProducts.filter(p => !q || `${p.title} ${p.category} ${p.price}`.toLowerCase().includes(q));
 
             if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No dynamic products in Supabase yet. Click "Seed All 10 Catalog Items" above or add one manually.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No dynamic products yet. Click "Load 10 Default Items" above or add one manually.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = items.map(p => {
                 const realIdx = allProducts.findIndex(x => String(x.id) === String(p.id));
                 return `
-                    <tr class="hover:bg-white/[0.02]">
+                    <tr class="hover:bg-slate-800/40">
                         <td class="py-3 px-4">
-                            <div class="font-bold text-white">${p.title}</div>
+                            <div class="font-semibold text-slate-100">${p.title}</div>
                             <div class="text-[11px] text-slate-400">${p.subtitle || ''}</div>
                         </td>
-                        <td class="py-3 px-4 font-mono text-brandCyan uppercase">${p.category || 'general'}</td>
+                        <td class="py-3 px-4 font-mono text-indigo-300 uppercase">${p.category || 'general'}</td>
                         <td class="py-3 px-4 font-mono">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" onclick="adjustProductPrice(${p.id}, -50)" class="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white font-bold cursor-pointer" title="Decrease price by ৳50">-৳50</button>
-                                <input type="text" id="quick-price-${p.id}" value="${p.price || ''}" class="w-28 px-2.5 py-1 rounded-lg bg-[#080D1A] border border-white/15 text-emerald-300 font-bold text-xs focus:outline-none focus:border-brandCyan">
-                                <button type="button" onclick="saveQuickPrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold cursor-pointer">Apply</button>
-                                <button type="button" onclick="adjustProductPrice(${p.id}, 50)" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-white font-bold cursor-pointer" title="Increase price by ৳50">+৳50</button>
+                                <button type="button" onclick="adjustProductPrice(${p.id}, -50)" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white font-semibold cursor-pointer">-50</button>
+                                <input type="text" id="quick-price-${p.id}" value="${p.price || ''}" class="soft-input w-28 px-2.5 py-1 rounded-lg text-teal-300 font-semibold text-xs">
+                                <button type="button" onclick="saveQuickPrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold cursor-pointer">Save</button>
+                                <button type="button" onclick="adjustProductPrice(${p.id}, 50)" class="px-2 py-1 rounded bg-slate-800 hover:bg-teal-600 text-slate-300 hover:text-white font-semibold cursor-pointer">+50</button>
                             </div>
-                            ${p.old_price ? `<span class="text-[10px] text-slate-500 line-through block mt-0.5">Old: ${p.old_price}</span>` : ''}
                         </td>
-                        <td class="py-3 px-4 font-mono uppercase text-slate-300">${p.page_target || 'both'}</td>
+                        <td class="py-3 px-4 font-mono uppercase text-slate-400">${p.page_target || 'both'}</td>
                         <td class="py-3 px-4 text-center space-x-1">
-                            <button type="button" onclick="editProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-blue-600/25 hover:bg-brandBlue text-brandCyan hover:text-white font-bold cursor-pointer">Edit</button>
-                            <button type="button" onclick="cloneProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer">Clone</button>
-                            <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold cursor-pointer">Remove</button>
+                            <button type="button" onclick="editProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white font-medium cursor-pointer">Edit</button>
+                            <button type="button" onclick="cloneProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium cursor-pointer">Clone</button>
+                            <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white font-medium cursor-pointer">Remove</button>
                         </td>
                     </tr>
                 `;
@@ -708,12 +755,9 @@
             if (!inputEl) return;
             const newPrice = inputEl.value.trim();
             if (!newPrice) return;
-
             const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', productId);
-            if (error) {
-                showAdminToast('Error', error.message, '⚠️');
-            } else {
-                showAdminToast('Price Updated', `New price "${newPrice}" is now live.`, '✓');
+            if (!error) {
+                showAdminToast('Price Updated', `New price "${newPrice}" saved.`, '✓');
                 loadProducts();
             }
         }
@@ -723,34 +767,26 @@
             if (!inputEl) return;
             const raw = inputEl.value.trim();
             const match = raw.match(/([0-9,]+(?:\.[0-9]+)?)/);
-            if (!match) {
-                showAdminToast('Manual Edit', 'Type the new price directly and click Apply.', 'ℹ️');
-                return;
-            }
+            if (!match) return;
             const currentNum = parseFloat(match[1].replace(/,/g, '')) || 0;
             const updatedNum = Math.max(0, currentNum + deltaAmount);
             const formattedNum = match[1].includes(',') ? updatedNum.toLocaleString('en-US') : String(updatedNum);
-            const updatedStr = raw.replace(match[1], formattedNum);
-            inputEl.value = updatedStr;
+            inputEl.value = raw.replace(match[1], formattedNum);
             await saveQuickPrice(productId);
         }
 
         async function applyBulkDiscountToCatalog(pctDelta) {
             if (!allProducts.length) return;
             const multiplier = 1 + (pctDelta / 100);
-            let updatedCount = 0;
-
             for (const p of allProducts) {
                 const match = String(p.price || '').match(/([0-9,]+(?:\.[0-9]+)?)/);
                 if (!match) continue;
                 const currentVal = parseFloat(match[1].replace(/,/g, '')) || 0;
                 const nextVal = Math.max(1, Math.round(currentVal * multiplier));
                 const nextPriceStr = String(p.price).replace(match[1], match[1].includes(',') ? nextVal.toLocaleString('en-US') : String(nextVal));
-                const { error } = await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
-                if (!error) updatedCount++;
+                await _supabase.from('products').update({ price: nextPriceStr }).eq('id', p.id);
             }
-
-            showAdminToast('Bulk Price Updated', `${updatedCount} items adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '⚡');
+            showAdminToast('Bulk Updated', `All prices adjusted by ${pctDelta > 0 ? '+' : ''}${pctDelta}%.`, '✓');
             loadProducts();
         }
 
@@ -775,9 +811,9 @@
                 : await _supabase.from('products').insert([payload]);
 
             if (res.error) {
-                showAdminToast('Save Error', res.error.message, '⚠️');
+                showAdminToast('Error', res.error.message, '⚠️');
             } else {
-                showAdminToast('Saved Live', id ? 'Product updated on website!' : 'New product added live!', '✓');
+                showAdminToast('Saved', id ? 'Product updated.' : 'New product added.', '✓');
                 resetProductForm();
                 loadProducts();
             }
@@ -798,14 +834,14 @@
             document.getElementById('prod-btn-label').value = p.action_label || 'Order Now';
             document.getElementById('prod-desc').value = p.description || '';
             document.getElementById('product-form-title').textContent = 'Editing: ' + p.title;
-            document.getElementById('prod-submit-btn').textContent = 'Update Live';
-            window.scrollTo({ top: 180, behavior: 'smooth' });
+            document.getElementById('prod-submit-btn').textContent = 'Update Product';
+            window.scrollTo({ top: 150, behavior: 'smooth' });
         }
 
         async function cloneProduct(index) {
             const p = allProducts[index];
             if (!p) return;
-            const copyPayload = {
+            await _supabase.from('products').insert([{
                 title: `${p.title} (Copy)`,
                 category: p.category || 'subscriptions',
                 page_target: p.page_target || 'both',
@@ -816,49 +852,67 @@
                 description: p.description || '',
                 image_url: p.image_url || '',
                 action_label: p.action_label || 'Order Now'
-            };
-            const { error } = await _supabase.from('products').insert([copyPayload]);
-            if (!error) {
-                showAdminToast('Cloned', `${p.title} duplicated to catalog.`, '📋');
-                loadProducts();
-            }
+            }]);
+            showAdminToast('Cloned', `${p.title} duplicated.`, '📋');
+            loadProducts();
         }
 
         function resetProductForm() {
             document.getElementById('product-crud-form').reset();
             document.getElementById('prod-id').value = '';
-            document.getElementById('product-form-title').textContent = 'Add Product or Update Price Live';
+            document.getElementById('product-form-title').textContent = 'Add New Product or Update Price';
             document.getElementById('prod-submit-btn').textContent = 'Save Product';
         }
 
         async function deleteProduct(id) {
-            const { error } = await _supabase.from('products').delete().eq('id', id);
-            if (!error) {
-                showAdminToast('Removed', 'Product removed from website.', '🗑️');
-                loadProducts();
-            }
+            await _supabase.from('products').delete().eq('id', id);
+            showAdminToast('Removed', 'Product deleted.', '🗑️');
+            loadProducts();
         }
 
         async function seedDefaultCatalog() {
             const { error } = await _supabase.from('products').insert(DEFAULT_CATALOG_ITEMS);
-            if (error) {
-                showAdminToast('Seed Error', error.message, '⚠️');
-            } else {
-                showAdminToast('Catalog Seeded', 'All 10 items synced to Supabase!', '⚡');
+            if (!error) {
+                showAdminToast('Synced', '10 catalog items added.', '✓');
                 loadProducts();
             }
         }
 
         // ==========================================
-        // 2. STORE ORDERS & AGENCY INQUIRIES
+        // 2. ORDERS, MANUAL ORDER & DELIVERY
         // ==========================================
+        async function createManualOrderRecord(e) {
+            e.preventDefault();
+            const name = document.getElementById('mo-name').value.trim();
+            const phone = document.getElementById('mo-phone').value.trim();
+            const product = document.getElementById('mo-product').value.trim();
+            const price = document.getElementById('mo-price').value.trim();
+            const trx = document.getElementById('mo-trx').value.trim();
+
+            const { error } = await _supabase.from('orders').insert([{
+                customer_name: name,
+                phone: phone,
+                whatsapp: phone,
+                product_name: product,
+                price: price,
+                trx_id: trx,
+                status: 'pending',
+                delivery_data: ''
+            }]);
+
+            if (!error) {
+                e.target.reset();
+                showAdminToast('Order Added', `${product} added for ${name}.`, '✓');
+                loadOrders();
+            }
+        }
+
         async function loadOrders() {
             const { data } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
             allOrders = data || [];
             document.getElementById('statTotalOrders').textContent = String(allOrders.length);
             document.getElementById('badgeOrderCount').textContent = String(allOrders.length);
-            const pendingCount = allOrders.filter(o => o.status === 'pending').length;
-            document.getElementById('statPendingOrders').textContent = String(pendingCount);
+            document.getElementById('statPendingOrders').textContent = String(allOrders.filter(o => o.status === 'pending').length);
             updateRevenueKpis();
             renderOrdersTable();
             renderOrdersChart();
@@ -881,9 +935,9 @@
         function setOrderSubFilter(filterKey, btnEl) {
             orderSubFilter = filterKey;
             document.querySelectorAll('.order-sub-btn').forEach(b => {
-                b.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 cursor-pointer';
+                b.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer';
             });
-            btnEl.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-brandBlue text-white cursor-pointer';
+            btnEl.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white cursor-pointer';
             renderOrdersTable();
         }
 
@@ -901,7 +955,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No matching orders found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No orders found.</td></tr>`;
                 return;
             }
 
@@ -915,36 +969,36 @@
                 const mailUrl = o.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(o.email)}&su=${encodeURIComponent('GreatNexa: ' + o.product_name)}&body=${encodeURIComponent(o.delivery_data || 'Approved')}` : '#';
 
                 return `
-                    <tr class="hover:bg-white/[0.02]">
+                    <tr class="hover:bg-slate-800/40">
                         <td class="py-3 px-4 font-mono">
-                            <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase ${isAgency ? 'bg-purple-500/20 text-purple-300' : 'bg-sky-500/20 text-brandCyan'}">${isAgency ? 'Agency' : 'Store'}</span>
-                            <div class="text-[10px] text-slate-400 mt-1">${o.created_at ? new Date(o.created_at).toLocaleDateString() : ''}</div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${isAgency ? 'bg-purple-500/20 text-purple-300' : 'bg-indigo-500/20 text-indigo-300'}">${isAgency ? 'Agency' : 'Store'}</span>
+                            <div class="text-[11px] text-slate-400 mt-1">${o.created_at ? new Date(o.created_at).toLocaleDateString() : ''}</div>
                         </td>
                         <td class="py-3 px-4">
-                            <div class="font-bold text-white">${o.customer_name || 'Customer'}</div>
+                            <div class="font-semibold text-slate-100">${o.customer_name || 'Customer'}</div>
                             <div class="text-[11px] text-slate-400">${o.city || ''}</div>
                         </td>
-                        <td class="py-3 px-4 font-semibold text-white">${o.product_name}</td>
-                        <td class="py-3 px-4 font-mono text-brandCyan font-bold">${o.price}</td>
+                        <td class="py-3 px-4 font-medium text-slate-100">${o.product_name}</td>
+                        <td class="py-3 px-4 font-mono text-teal-300 font-semibold">${o.price}</td>
                         <td class="py-3 px-4">
                             <div class="click-copy text-slate-200" onclick="copyText('${o.email || ''}')">${o.email || 'N/A'}</div>
                             <div class="click-copy font-mono text-slate-400" onclick="copyText('${o.whatsapp || o.phone || ''}')">${o.whatsapp || o.phone || ''}</div>
                         </td>
-                        <td class="py-3 px-4 font-mono text-amber-400 click-copy" onclick="copyText('${o.trx_id || ''}')">${o.trx_id || ''}</td>
+                        <td class="py-3 px-4 font-mono text-amber-300 click-copy" onclick="copyText('${o.trx_id || ''}')">${o.trx_id || ''}</td>
                         <td class="py-3 px-4">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-500/15 text-emerald-300' : (o.status === 'rejected' ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-500/15 text-amber-300')}">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isApproved ? 'bg-teal-500/15 text-teal-300' : (o.status === 'rejected' ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-500/15 text-amber-300')}">
                                 ${(o.status || 'pending').toUpperCase()}
                             </span>
                         </td>
                         <td class="py-3 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'bg-white/10 text-slate-200' : 'bg-brandEmerald text-slate-950 font-bold'} cursor-pointer">
+                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'bg-slate-800 text-slate-200' : 'bg-teal-600 text-white font-semibold'} cursor-pointer">
                                     ${isApproved ? 'Edit' : 'Deliver'}
                                 </button>
-                                ${o.status === 'pending' ? `<button type="button" onclick="rejectOrderRecord(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white font-bold cursor-pointer" title="Reject">✕</button>` : ''}
-                                <a href="${waUrl}" target="_blank" class="px-2 py-1.5 rounded-lg bg-emerald-600/25 text-emerald-300 hover:bg-emerald-600 hover:text-white font-bold">WA</a>
-                                ${o.email ? `<a href="${mailUrl}" target="_blank" class="px-2 py-1.5 rounded-lg bg-blue-600/25 text-blue-300 hover:bg-blue-600 hover:text-white font-bold">Mail</a>` : ''}
-                                <button type="button" onclick="deleteOrderRecord(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer" title="Delete">🗑️</button>
+                                ${o.status === 'pending' ? `<button type="button" onclick="rejectOrderRecord(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-600 hover:text-white font-semibold cursor-pointer" title="Reject">✕</button>` : ''}
+                                <a href="${waUrl}" target="_blank" class="px-2 py-1.5 rounded-lg bg-slate-800 text-teal-300 hover:bg-teal-600 hover:text-white font-semibold">WA</a>
+                                ${o.email ? `<a href="${mailUrl}" target="_blank" class="px-2 py-1.5 rounded-lg bg-slate-800 text-indigo-300 hover:bg-indigo-600 hover:text-white font-semibold">Mail</a>` : ''}
+                                <button type="button" onclick="deleteOrderRecord(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer" title="Delete">🗑️</button>
                             </div>
                         </td>
                     </tr>
@@ -961,11 +1015,11 @@
             if (type === 'gemini') {
                 box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: \n\nEnjoy full Pro access & 24/7 replacement support.`;
             } else if (type === 'digital_file') {
-                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nInstant Download Link:\nhttps://drive.google.com/...\n\nIf you need setup help, reply anytime on WhatsApp (+880 1870-978004).`;
+                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nInstant Download Link:\nhttps://drive.google.com/...\n\nReply anytime on WhatsApp (+880 1870-978004) if you need help.`;
             } else if (type === 'course') {
                 box.value = `Hello ${name},\nYour seat for ${item} is confirmed!\n\nPrivate Batch Group Link:\nhttps://...\nClass Schedule & Software Setup Guide included.`;
             } else if (type === 'agency') {
-                box.value = `Hello ${name},\nWe have reviewed your ${item} request.\n\nEstimated Timeline: 3-5 Days\nQuotation & Scope: Ready for kickoff.\nLet's finalize details on WhatsApp (+880 1870-978004).`;
+                box.value = `Hello ${name},\nWe have reviewed your ${item} inquiry.\n\nEstimated Timeline: 3-5 Days\nQuotation & Scope: Ready for kickoff.\nLet's finalize details on WhatsApp (+880 1870-978004).`;
             }
         }
 
@@ -1004,7 +1058,7 @@
                 window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello! Your GreatNexa order for "${order.product_name}" is approved:\n\n${creds || 'Delivered'}`)}`, '_blank');
             }
 
-            showAdminToast('Delivered', `${order.product_name} marked approved & sent.`, '✓');
+            showAdminToast('Delivered', `${order.product_name} marked approved.`, '✓');
             closeDeliveryModal();
             loadOrders();
         }
@@ -1022,23 +1076,37 @@
         }
 
         // ==========================================
-        // 3. COUPONS, REVIEWS MODERATION & ANALYTICS
+        // 3. PROMO CODES (ADD / TOGGLE / REMOVE) & REVIEWS
         // ==========================================
         async function loadMasterCoupons() {
-            const listDiv = document.getElementById('masterCouponsList');
-            const { data } = await _supabase.from('coupons').select('*').eq('is_active', true).order('created_at', { ascending: false });
-            const coupons = data || [];
-            document.getElementById('statActiveCoupons').textContent = String(coupons.length);
+            const tbody = document.getElementById('masterCouponsTbody');
+            const { data } = await _supabase.from('coupons').select('*').order('created_at', { ascending: false });
+            allCoupons = data || [];
+            document.getElementById('statActiveCoupons').textContent = String(allCoupons.filter(c => c.is_active).length);
 
-            if (coupons.length === 0) {
-                listDiv.innerHTML = `<p class="text-slate-500">No active promo codes.</p>`;
+            if (!tbody) return;
+            if (allCoupons.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-slate-400">No promo codes yet. Add one above.</td></tr>`;
                 return;
             }
-            listDiv.innerHTML = coupons.map(c => `
-                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#080D1A] border border-white/5">
-                    <span><b class="text-purple-300">${c.code}</b> — ${c.discount_pct}% OFF</span>
-                    <button type="button" onclick="deleteMasterCoupon(${c.id})" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white text-[10px] font-bold cursor-pointer">Delete</button>
-                </div>
+            tbody.innerHTML = allCoupons.map(c => `
+                <tr class="hover:bg-slate-800/40">
+                    <td class="py-2.5 px-3.5 font-mono font-bold text-indigo-300 click-copy" onclick="copyText('${c.code}')">${c.code}</td>
+                    <td class="py-2.5 px-3.5 font-mono text-slate-200">${c.discount_pct}% OFF</td>
+                    <td class="py-2.5 px-3.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.is_active ? 'bg-teal-500/15 text-teal-300' : 'bg-slate-700 text-slate-400'}">
+                            ${c.is_active ? 'ACTIVE' : 'PAUSED'}
+                        </span>
+                    </td>
+                    <td class="py-2.5 px-3.5 text-right space-x-1.5">
+                        <button type="button" onclick="toggleCouponStatus(${c.id}, ${!c.is_active})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium cursor-pointer">
+                            ${c.is_active ? 'Pause' : 'Activate'}
+                        </button>
+                        <button type="button" onclick="deleteMasterCoupon(${c.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white font-medium cursor-pointer">
+                            Remove
+                        </button>
+                    </td>
+                </tr>
             `).join('');
         }
 
@@ -1047,16 +1115,25 @@
             const code = document.getElementById('masterCouponCode').value.trim().toUpperCase();
             const pct = parseFloat(document.getElementById('masterCouponPct').value);
             const { error } = await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
-            if (!error) {
+            if (error) {
+                showAdminToast('Error', error.message, '⚠️');
+            } else {
                 document.getElementById('masterCouponCode').value = '';
                 document.getElementById('masterCouponPct').value = '';
-                showAdminToast('Coupon Created', `${code} (${pct}% OFF) is now active.`, '🎟️');
+                showAdminToast('Promo Added', `${code} (${pct}% OFF) created.`, '🎟️');
                 loadMasterCoupons();
             }
         }
 
+        async function toggleCouponStatus(id, nextActive) {
+            await _supabase.from('coupons').update({ is_active: nextActive }).eq('id', id);
+            showAdminToast('Updated', nextActive ? 'Promo code activated.' : 'Promo code paused.', '✓');
+            loadMasterCoupons();
+        }
+
         async function deleteMasterCoupon(id) {
             await _supabase.from('coupons').delete().eq('id', id);
+            showAdminToast('Removed', 'Promo code deleted.', '🗑️');
             loadMasterCoupons();
         }
 
@@ -1065,23 +1142,23 @@
             const { data } = await _supabase.from('reviews').select('*').order('created_at', { ascending: false });
             const items = data || [];
             if (items.length === 0) {
-                box.innerHTML = `<p class="text-slate-500">No customer reviews submitted in database yet.</p>`;
+                box.innerHTML = `<p class="text-slate-400">No customer reviews submitted in database yet.</p>`;
                 return;
             }
             box.innerHTML = items.map(r => `
-                <div class="p-3 rounded-xl bg-[#080D1A] border border-white/5 flex justify-between items-start gap-3">
+                <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex justify-between items-start gap-3">
                     <div>
-                        <span class="font-bold text-white">${r.name}</span> <span class="text-amber-400">(${r.rating}★)</span>
+                        <span class="font-semibold text-slate-100">${r.name}</span> <span class="text-amber-400">(${r.rating}★)</span>
                         <p class="text-slate-300 mt-1">${r.comment}</p>
                     </div>
-                    <button type="button" onclick="deleteReview(${r.id})" class="px-2.5 py-1 rounded bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white text-[10px] font-bold shrink-0 cursor-pointer">Delete</button>
+                    <button type="button" onclick="deleteReview(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-600 hover:text-white text-[11px] font-medium shrink-0 cursor-pointer">Remove</button>
                 </div>
             `).join('');
         }
 
         async function deleteReview(id) {
             await _supabase.from('reviews').delete().eq('id', id);
-            showAdminToast('Review Removed', 'Customer review deleted.', '🗑️');
+            showAdminToast('Removed', 'Review deleted.', '🗑️');
             loadReviewsModeration();
         }
 
@@ -1110,8 +1187,8 @@
                     datasets: [{
                         label: 'Orders & Inquiries',
                         data: values,
-                        borderColor: '#38BDF8',
-                        backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                        borderColor: '#818CF8',
+                        backgroundColor: 'rgba(129, 140, 248, 0.14)',
                         fill: true,
                         tension: 0.35
                     }]
@@ -1121,8 +1198,8 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8' } },
-                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8', stepSize: 1 } }
+                        x: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94A3B8' } },
+                        y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94A3B8', stepSize: 1 } }
                     }
                 }
             });
@@ -1148,6 +1225,7 @@
                 .channel('master_admin_sync')
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadProducts())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'coupons' }, () => loadMasterCoupons())
                 .subscribe();
         }
 
