@@ -154,6 +154,15 @@
         .click-copy { cursor: pointer; transition: color 0.15s ease; }
         .click-copy:hover { color: var(--accent-primary); text-decoration: underline dotted; }
 
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .live-alert-pulse {
+            animation: pulseRing 1.8s infinite;
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-workspace); }
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 4px; }
@@ -226,15 +235,15 @@
                 </div>
 
                 <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs font-medium">
-                    <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition">
+                    <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition">
+                        <span class="flex items-center gap-2.5"><span>📦</span> Live Orders &amp; Delivery</span>
+                        <span id="badgeOrderCount" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-semibold">0</span>
+                    </button>
+                    <button type="button" onclick="switchPrimaryTab('products', this)" id="ptab-products" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
                         <span>🏷️</span> Products &amp; Pricing
                     </button>
-                    <button type="button" onclick="switchPrimaryTab('orders', this)" id="ptab-orders" class="nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span class="flex items-center gap-2.5"><span>📦</span> Orders &amp; Delivery</span>
-                        <span id="badgeOrderCount" class="px-2 py-0.5 rounded-full bg-slate-200/90 dark:bg-gray-700 text-slate-700 dark:text-gray-200 text-[10px] font-mono font-semibold">0</span>
-                    </button>
                     <button type="button" onclick="switchPrimaryTab('coupons_tools', this)" id="ptab-coupons_tools" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
-                        <span>🎟️</span> Promo Codes &amp; Tools
+                        <span>💳</span> ShurjoPay, Promos &amp; Tools
                     </button>
                     <button type="button" onclick="switchPrimaryTab('renewals_logs', this)" id="ptab-renewals_logs" class="nav-side-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] whitespace-nowrap cursor-pointer transition">
                         <span>🔔</span> Renewals &amp; Activity Log
@@ -267,17 +276,39 @@
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
 
+            <!-- Top Action Header + Live Notification Bell -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 id="workspace-page-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Products &amp; Dynamic Pricing</h2>
-                    <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Manage store inventory, live prices, promo codes &amp; deliveries.</p>
+                    <h2 id="workspace-page-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Live Orders &amp; Delivery Center</h2>
+                    <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Monitor incoming orders, ShurjoPay payments, tracking &amp; instant delivery.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <!-- Live Order Notification Bell -->
+                    <div class="relative">
+                        <button type="button" id="liveOrderBellBtn" onclick="toggleNotificationDrawer()" class="relative px-3 py-2 rounded-xl card-shell text-slate-700 dark:text-gray-200 hover:border-sky-300 font-semibold transition cursor-pointer flex items-center gap-1.5" title="Live Incoming Orders">
+                            <span>🔔</span>
+                            <span class="hidden sm:inline">Alerts</span>
+                            <span id="newOrderBellBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold live-alert-pulse">0</span>
+                        </button>
+                        <!-- Dropdown Drawer -->
+                        <div id="notificationDrawer" class="hidden absolute right-0 mt-2 w-80 card-shell rounded-2xl p-3.5 z-40 shadow-xl border border-slate-200 dark:border-gray-700">
+                            <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2 mb-2">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs">Recent Order Alerts</span>
+                                <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] text-[#1A73E8] dark:text-indigo-300 hover:underline cursor-pointer">Mark Read</button>
+                            </div>
+                            <div id="notificationList" class="space-y-2 max-h-64 overflow-y-auto text-xs">
+                                <p class="text-slate-500 dark:text-gray-400 text-center py-3">No new order alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="toggleOrderSound()" id="btnSoundToggle" class="px-3 py-2 rounded-xl chip-btn font-semibold cursor-pointer" title="Toggle Order Alert Sound">
+                        🔊 Sound On
+                    </button>
+
                     <button type="button" onclick="toggleAdminTheme()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl chip-btn font-semibold cursor-pointer shadow-2xs" title="Switch between Gemini Light & Dark Mode">
                         <span class="theme-toggle-label">🌙 Dark Mode</span>
                     </button>
-                    <a href="/terminal/AutomatedPOS.html" class="lg:hidden px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">🧾 POS ↗</a>
-                    <a href="/terminal/admin.html" class="lg:hidden px-3 py-2 rounded-xl bg-sky-50 dark:bg-indigo-500/15 border border-sky-200 dark:border-indigo-500/30 text-sky-700 dark:text-indigo-300 font-semibold">🛡️ Terminal ↗</a>
                     <a href="/" target="_blank" class="px-3 py-2 rounded-xl card-shell text-slate-700 dark:text-gray-200 hover:border-sky-300 dark:hover:bg-gray-700 font-medium transition">🏠 Home</a>
                     <a href="/store/" target="_blank" class="px-3 py-2 rounded-xl card-shell text-slate-700 dark:text-gray-200 hover:border-sky-300 dark:hover:bg-gray-700 font-medium transition">🛍️ Store</a>
                     <button type="button" onclick="exportOrdersCSV()" class="px-3 py-2 rounded-xl card-shell text-slate-700 dark:text-gray-200 hover:border-sky-300 dark:hover:bg-gray-700 font-medium transition cursor-pointer">📥 CSV</button>
@@ -285,38 +316,38 @@
                 </div>
             </div>
 
-            <!-- 5 KPI Cards -->
+            <!-- 5 KPI Cards (Updated with ShurjoPay & Delivery Stats) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-[#1A73E8] dark:border-l-indigo-500 flex items-start justify-between gap-2.5">
                     <div>
                         <span class="text-slate-500 dark:text-gray-400 block text-[11px] font-semibold uppercase tracking-wide">Total Orders</span>
                         <span id="statTotalOrders" class="text-2xl font-bold text-slate-900 dark:text-white mt-1.5 block font-mono">0</span>
-                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">All-time records</span>
+                        <span id="statDeliveredCount" class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 block font-medium">0 Delivered</span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-indigo-500/15 border border-sky-200/80 dark:border-indigo-500/30 flex items-center justify-center text-lg shrink-0">📦</div>
                 </div>
 
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-amber-500 flex items-start justify-between gap-2.5">
                     <div>
-                        <span class="text-amber-700 dark:text-amber-400 block text-[11px] font-semibold uppercase tracking-wide">Pending Review</span>
+                        <span class="text-amber-700 dark:text-amber-400 block text-[11px] font-semibold uppercase tracking-wide">Pending &amp; Processing</span>
                         <span id="statPendingOrders" class="text-2xl font-bold text-amber-600 dark:text-amber-300 mt-1.5 block font-mono">0</span>
-                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Awaiting approval</span>
+                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Needs action</span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 flex items-center justify-center text-lg shrink-0">⏳</div>
                 </div>
 
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-emerald-500 flex items-start justify-between gap-2.5">
                     <div>
-                        <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] font-semibold uppercase tracking-wide">Active Products</span>
-                        <span id="statDynamicProducts" class="text-2xl font-bold text-emerald-600 dark:text-emerald-300 mt-1.5 block font-mono">0</span>
-                        <span id="productSourceBadge" class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Supabase + Site</span>
+                        <span class="text-emerald-700 dark:text-emerald-400 block text-[11px] font-semibold uppercase tracking-wide">ShurjoPay Verified</span>
+                        <span id="statShurjoPayPaid" class="text-2xl font-bold text-emerald-600 dark:text-emerald-300 mt-1.5 block font-mono">0</span>
+                        <span id="statUnpaidCount" class="text-[10px] text-rose-500 dark:text-rose-400 mt-0.5 block font-medium">0 Unpaid / Pending</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center text-lg shrink-0">🏷️</div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center text-lg shrink-0">💳</div>
                 </div>
 
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-cyan-500 dark:border-l-sky-400 flex items-start justify-between gap-2.5">
                     <div>
-                        <span class="text-cyan-700 dark:text-sky-300 block text-[11px] font-semibold uppercase tracking-wide">Approved Revenue</span>
+                        <span class="text-cyan-700 dark:text-sky-300 block text-[11px] font-semibold uppercase tracking-wide">Verified Revenue</span>
                         <span id="statApprovedRevenueBdt" class="text-xl font-bold text-slate-900 dark:text-white mt-1.5 block font-mono">৳0</span>
                         <span id="statApprovedRevenueUsd" class="text-[11px] text-slate-500 dark:text-gray-400 block font-mono mt-0.5">Est. $0</span>
                     </div>
@@ -325,16 +356,89 @@
 
                 <div class="kpi-card p-4 card-shell rounded-2xl border-l-4 border-l-purple-500 flex items-start justify-between gap-2.5">
                     <div>
-                        <span class="text-purple-700 dark:text-purple-300 block text-[11px] font-semibold uppercase tracking-wide">Active Promos</span>
-                        <span id="statActiveCoupons" class="text-2xl font-bold text-purple-600 dark:text-purple-300 mt-1.5 block font-mono">0</span>
-                        <span class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Live discount codes</span>
+                        <span class="text-purple-700 dark:text-purple-300 block text-[11px] font-semibold uppercase tracking-wide">Active Products</span>
+                        <span id="statDynamicProducts" class="text-2xl font-bold text-purple-600 dark:text-purple-300 mt-1.5 block font-mono">0</span>
+                        <span id="productSourceBadge" class="text-[10px] text-slate-400 dark:text-gray-500 mt-0.5 block">Supabase + Site</span>
                     </div>
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/15 border border-purple-200/80 dark:border-purple-500/30 flex items-center justify-center text-lg shrink-0">🎟️</div>
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/15 border border-purple-200/80 dark:border-purple-500/30 flex items-center justify-center text-lg shrink-0">🏷️</div>
                 </div>
             </div>
 
-            <!-- TAB 1: PRODUCTS -->
-            <section id="panel-products" class="space-y-5">
+            <!-- TAB 1 (DEFAULT): LIVE ORDERS, SHURJOPAY VERIFICATION & DELIVERY SYSTEM -->
+            <section id="panel-orders" class="space-y-5">
+                <!-- Manual / Phone / ShurjoPay Order Entry -->
+                <div class="card-shell p-4 sm:p-5 rounded-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#1A73E8] dark:text-indigo-300">+ Create Manual / Phone Order</h3>
+                        <span class="text-[11px] text-slate-500 dark:text-gray-400">Supports ShurjoPay, bKash/Nagad &amp; Cash on Delivery</span>
+                    </div>
+                    <form onsubmit="createManualOrderRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 text-xs">
+                        <input type="text" id="mo-name" required placeholder="Customer Name" class="field-input rounded-xl px-3 py-2">
+                        <input type="text" id="mo-phone" required placeholder="Phone / WhatsApp" class="field-input rounded-xl px-3 py-2">
+                        <input type="text" id="mo-product" required placeholder="Product / Course" class="field-input rounded-xl px-3 py-2">
+                        <input type="text" id="mo-price" required placeholder="Price (e.g. ৳490)" class="field-input rounded-xl px-3 py-2">
+                        <select id="mo-method" class="field-input rounded-xl px-3 py-2">
+                            <option value="ShurjoPay">ShurjoPay Gateway</option>
+                            <option value="bKash/Nagad">bKash / Nagad</option>
+                            <option value="Binance/Crypto">Binance / Crypto</option>
+                            <option value="COD">Cash on Delivery</option>
+                        </select>
+                        <input type="text" id="mo-trx" required placeholder="TrxID / SP Order ID" class="field-input rounded-xl px-3 py-2">
+                        <button type="submit" class="bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold rounded-xl py-2 cursor-pointer transition">+ Add Order</button>
+                    </form>
+                </div>
+
+                <!-- Orders & Delivery Table -->
+                <div class="card-shell rounded-2xl overflow-hidden">
+                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                                <button type="button" onclick="setOrderSubFilter('all', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-[#1A73E8] dark:bg-indigo-600 text-white cursor-pointer">All Orders</button>
+                                <button type="button" onclick="setOrderSubFilter('pending', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">⏳ Pending</button>
+                                <button type="button" onclick="setOrderSubFilter('shurjopay', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">💳 ShurjoPay</button>
+                                <button type="button" onclick="setOrderSubFilter('paid', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">✅ Paid</button>
+                                <button type="button" onclick="setOrderSubFilter('unpaid', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">⚠️ Unpaid</button>
+                                <button type="button" onclick="setOrderSubFilter('delivered', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">🚚 Delivered</button>
+                            </div>
+                            <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="Search name, phone, TrxID, SP ID..." class="field-input w-full sm:w-72 rounded-xl px-3.5 py-2 text-xs">
+                        </div>
+
+                        <!-- Bulk Action Toolbar -->
+                        <div id="bulkOrdersToolbar" class="hidden sub-surface border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold text-slate-700 dark:text-gray-200"><span id="selectedOrdersCount">0</span> order(s) selected</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="bulkUpdateOrders('paid')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">💳 Mark Paid</button>
+                                <button type="button" onclick="bulkUpdateOrders('delivered')" class="px-3 py-1 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold cursor-pointer">🚚 Mark Delivered</button>
+                                <button type="button" onclick="bulkDeleteOrders()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer">🗑️ Delete Selected</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[1040px]">
+                            <thead class="table-head uppercase text-[11px] border-b">
+                                <tr>
+                                    <th class="py-3.5 px-3 text-center w-8">
+                                        <input type="checkbox" id="selectAllOrdersCb" onchange="toggleSelectAllOrders(this.checked)" class="rounded cursor-pointer">
+                                    </th>
+                                    <th class="py-3.5 px-3">Order &amp; Date</th>
+                                    <th class="py-3.5 px-3">Customer &amp; Contact</th>
+                                    <th class="py-3.5 px-3">Product / Service</th>
+                                    <th class="py-3.5 px-3">Payment &amp; ShurjoPay</th>
+                                    <th class="py-3.5 px-3">Delivery &amp; Tracking</th>
+                                    <th class="py-3.5 px-3 text-center">Actions &amp; Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody" class="divide-y table-divider">
+                                <tr><td colspan="7" class="py-6 text-center text-slate-500 dark:text-gray-400">Loading live orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PRODUCTS -->
+            <section id="panel-products" class="hidden space-y-5">
                 <div class="card-shell p-5 sm:p-6 rounded-2xl space-y-4">
                     <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3.5">
                         <div>
@@ -488,77 +592,71 @@
                 </div>
             </section>
 
-            <!-- TAB 2: ORDERS -->
-            <section id="panel-orders" class="hidden space-y-5">
-                <div class="card-shell p-4 sm:p-5 rounded-2xl">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#1A73E8] dark:text-indigo-300">+ Record Direct WhatsApp / Phone Order</h3>
-                        <span class="text-[11px] text-slate-500 dark:text-gray-400">Adds order directly to Track Order database</span>
+            <!-- TAB 3: SHURJOPAY GATEWAY, PROMO CODES, ANNOUNCEMENTS & ANALYTICS -->
+            <section id="panel-coupons_tools" class="hidden space-y-5">
+                <!-- ShurjoPay Payment Gateway Setup Card -->
+                <div class="card-shell p-5 rounded-2xl space-y-4 text-xs border-l-4 border-l-emerald-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <span>💳 ShurjoPay Payment Gateway Integration</span>
+                                <span id="spStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">CONFIGURED</span>
+                            </h3>
+                            <p class="text-slate-500 dark:text-gray-400 mt-0.5">Configure ShurjoPay Merchant credentials &amp; Edge Function verification endpoint.</p>
+                        </div>
+                        <button type="button" onclick="testShurjoPayConnection()" class="px-3.5 py-2 rounded-xl chip-btn font-semibold cursor-pointer">⚡ Test Gateway</button>
                     </div>
-                    <form onsubmit="createManualOrderRecord(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs">
-                        <input type="text" id="mo-name" required placeholder="Customer Name" class="field-input rounded-xl px-3 py-2">
-                        <input type="text" id="mo-phone" required placeholder="Phone / WhatsApp" class="field-input rounded-xl px-3 py-2">
-                        <input type="text" id="mo-product" required placeholder="Product / Course" class="field-input rounded-xl px-3 py-2">
-                        <input type="text" id="mo-price" required placeholder="Price (e.g. ৳250)" class="field-input rounded-xl px-3 py-2">
-                        <input type="text" id="mo-trx" required placeholder="TrxID / Ref" class="field-input rounded-xl px-3 py-2">
-                        <button type="submit" class="bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold rounded-xl py-2 cursor-pointer transition">Add Order</button>
+                    <form onsubmit="saveShurjoPaySettings(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Environment Mode</label>
+                            <select id="sp-mode" class="field-input w-full rounded-xl px-3 py-2 font-mono">
+                                <option value="sandbox">Sandbox (Testing)</option>
+                                <option value="live">Live Production</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Merchant Username</label>
+                            <input type="text" id="sp-username" placeholder="e.g. sp_sandbox / greatnexa" class="field-input w-full rounded-xl px-3 py-2 font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Order Prefix</label>
+                            <input type="text" id="sp-prefix" placeholder="e.g. GNX" class="field-input w-full rounded-xl px-3 py-2 font-mono uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Verify Edge Function / API URL</label>
+                            <input type="url" id="sp-verify-url" placeholder="https://.../functions/v1/verify-shurjopay" class="field-input w-full rounded-xl px-3 py-2 font-mono">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <span class="text-[11px] text-slate-500 dark:text-gray-400">Note: Store secret passwords only in Supabase Edge Function Secrets, never in frontend HTML.</span>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save ShurjoPay Config</button>
+                        </div>
                     </form>
                 </div>
 
-                <div class="card-shell rounded-2xl overflow-hidden">
-                    <div class="p-4 sm:px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap justify-between items-center gap-3">
-                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-                            <button type="button" onclick="setOrderSubFilter('all', this)" class="order-sub-btn px-3 py-1.5 rounded-lg bg-[#1A73E8] dark:bg-indigo-600 text-white cursor-pointer">All</button>
-                            <button type="button" onclick="setOrderSubFilter('pending', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">Pending</button>
-                            <button type="button" onclick="setOrderSubFilter('store', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">Store &amp; Courses</button>
-                            <button type="button" onclick="setOrderSubFilter('agency', this)" class="order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer">Agency Inquiries</button>
+                <!-- Global Notice & n8n Webhook -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-slate-900 dark:text-white block">📢 Global Site Notice Banner</span>
+                            <span class="text-slate-500 dark:text-gray-400 text-[11px]">Broadcast offer or notice live on Store &amp; Home</span>
                         </div>
-                        <input type="text" id="orderSearchInput" onkeyup="renderOrdersTable()" placeholder="Search email, phone, TrxID..." class="field-input w-full sm:w-72 rounded-xl px-3.5 py-2 text-xs">
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="siteBannerInput" placeholder="e.g. Special promo announcement..." class="field-input flex-1 rounded-xl px-3.5 py-2.5">
+                            <button type="button" onclick="publishSiteAnnouncement()" class="px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold cursor-pointer">Publish</button>
+                            <button type="button" onclick="disableSiteAnnouncement()" class="px-3.5 py-2.5 rounded-xl chip-btn font-medium cursor-pointer">Disable</button>
+                        </div>
                     </div>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs text-slate-700 dark:text-gray-200 min-w-[860px]">
-                            <thead class="table-head uppercase text-[11px] border-b">
-                                <tr>
-                                    <th class="py-3.5 px-4">Date &amp; Type</th>
-                                    <th class="py-3.5 px-4">Customer &amp; City</th>
-                                    <th class="py-3.5 px-4">Product / Service</th>
-                                    <th class="py-3.5 px-4">Price</th>
-                                    <th class="py-3.5 px-4">Contact</th>
-                                    <th class="py-3.5 px-4">TrxID / Ref</th>
-                                    <th class="py-3.5 px-4">Status</th>
-                                    <th class="py-3.5 px-4 text-center">Delivery &amp; Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-orders-tbody" class="divide-y table-divider">
-                                <tr><td colspan="8" class="py-6 text-center text-slate-500 dark:text-gray-400">Loading orders...</td></tr>
-                            </tbody>
-                        </table>
+                    <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-slate-900 dark:text-white block">⚡ n8n Auto-Delivery Webhook</span>
+                            <span class="text-slate-500 dark:text-gray-400 text-[11px]">Trigger automated Email / WhatsApp / Telegram on delivery</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="n8nWebhookUrlInput" placeholder="https://your-n8n-instance/webhook/greatnexa-delivery" class="field-input flex-1 font-mono rounded-xl px-3.5 py-2.5">
+                            <button type="button" onclick="saveN8nWebhookUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhook</button>
+                        </div>
                     </div>
-                </div>
-            </section>
-
-            <!-- TAB 3: PROMO CODES, ANNOUNCEMENTS, REVIEWS & ANALYTICS -->
-            <section id="panel-coupons_tools" class="hidden space-y-5">
-                <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-center gap-3 text-xs">
-                    <div class="shrink-0">
-                        <span class="font-bold text-slate-900 dark:text-white block">📢 Global Site Notice Banner</span>
-                        <span class="text-slate-500 dark:text-gray-400 text-[11px]">Broadcast offer or notice live</span>
-                    </div>
-                    <input type="text" id="siteBannerInput" placeholder="e.g. Special promo announcement..." class="field-input flex-1 w-full rounded-xl px-3.5 py-2.5">
-                    <div class="flex gap-2 shrink-0 w-full sm:w-auto">
-                        <button type="button" onclick="publishSiteAnnouncement()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold cursor-pointer">Publish</button>
-                        <button type="button" onclick="disableSiteAnnouncement()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl chip-btn font-medium cursor-pointer">Disable</button>
-                    </div>
-                </div>
-
-                <div class="card-shell p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-center gap-3 text-xs">
-                    <div class="shrink-0">
-                        <span class="font-bold text-slate-900 dark:text-white block">⚡ n8n Auto-Delivery Webhook</span>
-                        <span class="text-slate-500 dark:text-gray-400 text-[11px]">Trigger automated Email / WhatsApp / Telegram on approval</span>
-                    </div>
-                    <input type="url" id="n8nWebhookUrlInput" placeholder="https://your-n8n-instance/webhook/greatnexa-delivery" class="field-input flex-1 w-full font-mono rounded-xl px-3.5 py-2.5">
-                    <button type="button" onclick="saveN8nWebhookUrl()" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhook</button>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -624,7 +722,7 @@
                     </div>
 
                     <div class="lg:col-span-5 card-shell p-5 rounded-2xl space-y-3 text-xs">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-white/[0.08] pb-2.5">💳 Payment Accounts (1-Click Copy)</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-white/[0.08] pb-2.5">💳 Manual Payment Accounts (1-Click Copy)</h3>
                         <div class="p-3 rounded-xl sub-surface border flex justify-between items-center">
                             <div>
                                 <span class="text-slate-500 dark:text-gray-400 text-[11px] block">bKash / Nagad Personal</span>
@@ -690,49 +788,133 @@
         </main>
     </div>
 
-    <!-- Multi-Channel Delivery Modal -->
-    <div id="deliveryModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="card-shell w-full max-w-lg rounded-2xl p-6 relative space-y-4">
+    <!-- Advanced Multi-Channel Delivery & Payment Verification Modal -->
+    <div id="deliveryModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="card-shell w-full max-w-xl rounded-2xl p-6 relative space-y-4 my-auto">
             <button type="button" onclick="closeDeliveryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 dark:text-gray-400 dark:hover:text-white text-lg font-bold cursor-pointer">&times;</button>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Approve &amp; Multi-Channel Deliver</h3>
-            <p id="modalCustomerInfo" class="text-xs text-[#1A73E8] dark:text-indigo-300 font-mono"></p>
+            <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Order Fulfillment, Payment &amp; Delivery</h3>
+                <p id="modalCustomerInfo" class="text-xs text-[#1A73E8] dark:text-indigo-300 font-mono mt-0.5"></p>
+            </div>
+
+            <!-- Payment & Order Status Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sub-surface p-3.5 rounded-xl border">
+                <div>
+                    <label class="block text-slate-700 dark:text-gray-300 font-semibold mb-1">Payment Status</label>
+                    <select id="modalPaymentStatus" class="field-input w-full rounded-lg px-2.5 py-2 font-semibold">
+                        <option value="paid">✅ Paid (Verified)</option>
+                        <option value="unpaid">⏳ Unpaid / Pending</option>
+                        <option value="failed">❌ Payment Failed</option>
+                        <option value="refunded">↩️ Refunded</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-gray-300 font-semibold mb-1">Delivery Stage</label>
+                    <select id="modalDeliveryStage" class="field-input w-full rounded-lg px-2.5 py-2 font-semibold">
+                        <option value="pending">⏳ Pending</option>
+                        <option value="processing">⚙️ Processing</option>
+                        <option value="shipped">🚚 Shipped / Dispatched</option>
+                        <option value="delivered">✅ Delivered / Approved</option>
+                        <option value="rejected">✕ Cancelled / Rejected</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-gray-300 font-semibold mb-1">Delivery Method / Courier</label>
+                    <select id="modalCourierName" class="field-input w-full rounded-lg px-2.5 py-2">
+                        <option value="Digital Instant">⚡ Digital Instant</option>
+                        <option value="Steadfast Courier">🚚 Steadfast Courier</option>
+                        <option value="Pathao Courier">🛵 Pathao Courier</option>
+                        <option value="RedX">📦 RedX Delivery</option>
+                        <option value="Sundarban">🚛 Sundarban Courier</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tracking ID Input -->
+            <div class="text-xs">
+                <label class="block text-slate-700 dark:text-gray-300 font-medium mb-1">Tracking Number / Consignment ID (Optional)</label>
+                <input type="text" id="modalTrackingNumber" placeholder="e.g. SF-9482710 or Digital License Key" class="field-input w-full font-mono rounded-xl px-3 py-2">
+            </div>
             
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <label class="block text-xs font-medium text-slate-700 dark:text-gray-300">Quick Templates:</label>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-gray-300">Delivery Message / Credentials:</label>
                     <div class="flex flex-wrap gap-1.5 text-[11px]">
                         <button type="button" onclick="applyDeliveryTemplate('gemini')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-[#1A73E8] hover:text-white font-medium cursor-pointer">Subscription</button>
                         <button type="button" onclick="applyDeliveryTemplate('digital_file')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-emerald-600 hover:text-white font-medium cursor-pointer">Digital Link</button>
+                        <button type="button" onclick="applyDeliveryTemplate('courier')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-sky-600 hover:text-white font-medium cursor-pointer">Courier Tracking</button>
                         <button type="button" onclick="applyDeliveryTemplate('course')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-amber-600 hover:text-white font-medium cursor-pointer">Course Seat</button>
-                        <button type="button" onclick="applyDeliveryTemplate('agency')" class="px-2.5 py-1 rounded-lg chip-btn hover:bg-purple-600 hover:text-white font-medium cursor-pointer">Agency Quote</button>
                     </div>
                 </div>
-                <textarea id="deliveryCredentials" rows="4" placeholder="Credentials / Download or Access Link..." class="field-input w-full text-xs font-mono rounded-xl p-3"></textarea>
+                <textarea id="deliveryCredentials" rows="4" placeholder="Credentials / Download Link / Tracking Details..." class="field-input w-full text-xs font-mono rounded-xl p-3"></textarea>
             </div>
 
-            <div class="sub-surface border p-3.5 rounded-xl space-y-2 text-xs">
-                <p class="font-semibold text-slate-800 dark:text-gray-200">Delivery Channels:</p>
-                <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-website" checked class="rounded text-[#1A73E8]">
-                    <span>🌐 Save &amp; Approve on Website Track Order Portal</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-n8n" checked class="rounded text-emerald-600">
-                    <span>⚡ Auto-Send via n8n Webhook</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-whatsapp" class="rounded text-[#1A73E8]">
-                    <span>💬 Open WhatsApp Direct Delivery Message</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
-                    <input type="checkbox" id="ch-email" class="rounded text-[#1A73E8]">
-                    <span>📧 Open Gmail Delivery Draft</span>
-                </label>
+            <div class="sub-surface border p-3 rounded-xl space-y-2 text-xs">
+                <p class="font-semibold text-slate-800 dark:text-gray-200">Notification Channels:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                        <input type="checkbox" id="ch-website" checked class="rounded text-[#1A73E8]">
+                        <span>🌐 Update Track Order Portal</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                        <input type="checkbox" id="ch-n8n" checked class="rounded text-emerald-600">
+                        <span>⚡ Trigger n8n Webhook</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                        <input type="checkbox" id="ch-whatsapp" class="rounded text-[#1A73E8]">
+                        <span>💬 Send via WhatsApp</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-gray-300">
+                        <input type="checkbox" id="ch-email" class="rounded text-[#1A73E8]">
+                        <span>📧 Send via Gmail Draft</span>
+                    </label>
+                </div>
             </div>
 
-            <button type="button" onclick="confirmOrderDelivery()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl transition cursor-pointer">
-                Confirm, Save &amp; Deliver
+            <button type="button" onclick="confirmOrderDelivery()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl transition cursor-pointer shadow-sm">
+                Save Status &amp; Deliver Order
             </button>
+        </div>
+    </div>
+
+    <!-- Order Invoice Modal -->
+    <div id="invoiceModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="card-shell w-full max-w-md rounded-2xl p-6 relative space-y-4">
+            <button type="button" onclick="closeInvoiceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 dark:text-gray-400 dark:hover:text-white text-lg font-bold cursor-pointer">&times;</button>
+            <div id="invoicePrintArea" class="space-y-3 text-xs">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 pb-3">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">GreatNexa Invoice</h3>
+                        <span id="invOrderId" class="font-mono text-slate-500 dark:text-gray-400"></span>
+                    </div>
+                    <span id="invPaymentBadge" class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 py-2 border-b border-slate-200 dark:border-gray-700">
+                    <div>
+                        <span class="text-slate-400 block">Billed To:</span>
+                        <strong id="invCustomerName" class="text-slate-900 dark:text-white block"></strong>
+                        <span id="invCustomerPhone" class="text-slate-500 dark:text-gray-400 font-mono block"></span>
+                        <span id="invCustomerEmail" class="text-slate-500 dark:text-gray-400 block"></span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-slate-400 block">Payment Info:</span>
+                        <strong id="invMethod" class="text-slate-900 dark:text-white block"></strong>
+                        <span id="invTrx" class="font-mono text-amber-600 dark:text-amber-300 block"></span>
+                        <span id="invDate" class="text-slate-500 dark:text-gray-400 block"></span>
+                    </div>
+                </div>
+                <div class="py-2">
+                    <div class="flex justify-between font-semibold text-slate-900 dark:text-white">
+                        <span id="invProduct"></span>
+                        <span id="invPrice" class="font-mono"></span>
+                    </div>
+                    <div class="mt-2 p-2.5 rounded-xl sub-surface border font-mono text-[11px] text-slate-600 dark:text-gray-300" id="invDeliveryNote"></div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="window.print()" class="flex-1 py-2 rounded-xl bg-[#1A73E8] text-white font-semibold text-xs cursor-pointer">🖨️ Print Receipt</button>
+                <button type="button" onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl chip-btn font-semibold text-xs cursor-pointer">Close</button>
+            </div>
         </div>
     </div>
 
@@ -752,15 +934,21 @@
         const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         const N8N_WEBHOOK_STORAGE_KEY = 'greatnexa_n8n_delivery_webhook';
         const POS_INVENTORY_STORAGE_KEY = 'greatnexa_pos_inventory';
+        const SHURJOPAY_CFG_KEY = 'greatnexa_shurjopay_cfg';
+        const ORDER_META_KEY = 'greatnexa_order_ext_meta';
         const MAX_PRODUCTS_PER_SLIDE = 10;
 
         let allProducts = [];
         let allOrders = [];
         let allCoupons = [];
+        let selectedOrderIds = new Set();
         let orderSubFilter = 'all';
         let activeOrderForDelivery = null;
         let salesChartInstance = null;
         let activityLogs = [];
+        let orderAlerts = [];
+        let unreadAlertsCount = 0;
+        let soundEnabled = true;
         let productSlidePage = 1;
         let isUsingSupabaseProducts = false;
         let realtimeChannel = null;
@@ -781,6 +969,105 @@
             return fallback;
         }
 
+        /* Extended Metadata Helper (Works even before adding new columns to Supabase) */
+        function getOrderExtMetaMap() {
+            try {
+                return JSON.parse(localStorage.getItem(ORDER_META_KEY) || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function setOrderExtMeta(orderId, patch) {
+            const map = getOrderExtMetaMap();
+            map[String(orderId)] = { ...(map[String(orderId)] || {}), ...patch };
+            localStorage.setItem(ORDER_META_KEY, JSON.stringify(map));
+        }
+
+        function enrichOrder(o) {
+            const meta = getOrderExtMetaMap()[String(o.id)] || {};
+            const trx = String(o.trx_id || '');
+            const isSp = (o.payment_method || meta.payment_method || '').toLowerCase().includes('shurjopay') || trx.toUpperCase().startsWith('SP') || trx.toUpperCase().startsWith('GNX');
+            const payment_method = o.payment_method || meta.payment_method || (isSp ? 'ShurjoPay' : 'Manual / bKash');
+            const payment_status = o.payment_status || meta.payment_status || (o.status === 'approved' || o.status === 'delivered' ? 'paid' : 'unpaid');
+            const delivery_stage = o.delivery_stage || meta.delivery_stage || (o.status === 'approved' ? 'delivered' : (o.status || 'pending'));
+            const courier_name = o.courier_name || meta.courier_name || 'Digital Instant';
+            const tracking_number = o.tracking_number || meta.tracking_number || '';
+            return { ...o, payment_method, payment_status, delivery_stage, courier_name, tracking_number };
+        }
+
+        /* Sound & Live Order Notifications */
+        function playNewOrderChime() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.45);
+            } catch (_) {}
+        }
+
+        function toggleOrderSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btnSoundToggle');
+            if (btn) btn.textContent = soundEnabled ? '🔊 Sound On' : '🔇 Muted';
+            showAdminToast('Alert Sound', soundEnabled ? 'Order sound alerts enabled.' : 'Order sound alerts muted.', soundEnabled ? '🔊' : '🔇');
+        }
+
+        function pushLiveOrderAlert(order) {
+            const title = `New Order: ${order.product_name || 'Item'}`;
+            const sub = `${order.customer_name || 'Customer'} • ${order.price || ''} (${order.trx_id || 'Pending'})`;
+            orderAlerts.unshift({ id: order.id, title, sub, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            unreadAlertsCount++;
+            updateNotificationUI();
+            playNewOrderChime();
+            showAdminToast('🛍️ New Order Received!', `${order.customer_name || 'Customer'} ordered ${order.product_name} (${order.price})`, '🔔');
+            logAdminAction(`NEW ORDER #${order.id}: ${order.product_name} (${order.price})`);
+        }
+
+        function updateNotificationUI() {
+            const badge = document.getElementById('newOrderBellBadge');
+            const list = document.getElementById('notificationList');
+            if (badge) {
+                badge.textContent = String(unreadAlertsCount);
+                badge.classList.toggle('hidden', unreadAlertsCount === 0);
+            }
+            if (list) {
+                if (!orderAlerts.length) {
+                    list.innerHTML = '<p class="text-slate-500 dark:text-gray-400 text-center py-3">No new order alerts.</p>';
+                } else {
+                    list.innerHTML = orderAlerts.slice(0, 15).map(a => `
+                        <div class="p-2.5 rounded-xl sub-surface border cursor-pointer hover:border-[#1A73E8]" onclick="switchPrimaryTab('orders', document.getElementById('ptab-orders')); toggleNotificationDrawer();">
+                            <div class="flex justify-between font-semibold text-slate-900 dark:text-white">
+                                <span>${escapeHtml(a.title)}</span>
+                                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(a.time)}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 dark:text-gray-300 mt-0.5">${escapeHtml(a.sub)}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function toggleNotificationDrawer() {
+            const drawer = document.getElementById('notificationDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function markAllNotificationsRead() {
+            unreadAlertsCount = 0;
+            updateNotificationUI();
+        }
+
+        /* Theme & Helpers */
         function updateThemeToggleLabels() {
             const isDark = document.documentElement.classList.contains('dark');
             document.querySelectorAll('.theme-toggle-label').forEach(el => {
@@ -827,7 +1114,7 @@
             box.classList.remove('hidden');
             box.classList.add('flex');
             if (toastTimerId) clearTimeout(toastTimerId);
-            toastTimerId = setTimeout(hideAdminToast, 4000);
+            toastTimerId = setTimeout(hideAdminToast, 4500);
         }
 
         function hideAdminToast() {
@@ -870,8 +1157,7 @@
 
         function copyFromAttr(el) {
             if (!el) return;
-            const val = el.getAttribute('data-copy') || '';
-            copyText(val);
+            copyText(el.getAttribute('data-copy') || '');
         }
 
         function switchPrimaryTab(tabName, btnEl) {
@@ -882,9 +1168,9 @@
                 btnEl.className = 'nav-side-btn flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1A73E8] dark:bg-indigo-600 text-white font-semibold shadow-sm whitespace-nowrap cursor-pointer transition';
             }
             const titles = {
+                orders: 'Live Orders & Delivery Center',
                 products: 'Products & Dynamic Pricing',
-                orders: 'Orders & Multi-Channel Delivery',
-                coupons_tools: 'Promo Codes, Notice Banner & Analytics',
+                coupons_tools: 'ShurjoPay, Promo Codes & Analytics',
                 renewals_logs: 'Subscription Renewals & Activity Log'
             };
             const titleEl = document.getElementById('workspace-page-title');
@@ -895,6 +1181,7 @@
                 if (sec) sec.classList.toggle('hidden', key !== tabName);
             });
             if (tabName === 'coupons_tools') {
+                loadShurjoPaySettings();
                 loadN8nWebhookInput();
                 loadReviewsModeration();
                 loadMasterCoupons();
@@ -903,6 +1190,7 @@
             }
         }
 
+        /* Auth */
         async function enterWorkspaceWithSession(session) {
             document.getElementById('adminSessionEmail').textContent = session.user.email || '';
             document.getElementById('adminAuthModal').classList.add('hidden');
@@ -913,6 +1201,7 @@
 
         async function checkAdminSession() {
             updateThemeToggleLabels();
+            loadShurjoPaySettings();
             loadN8nWebhookInput();
 
             _supabase.auth.onAuthStateChange(async (event, session) => {
@@ -968,13 +1257,437 @@
 
         async function loadAllAdminData() {
             await Promise.all([
-                loadProducts(),
                 loadOrders(),
+                loadProducts(),
                 loadMasterCoupons(),
                 loadReviewsModeration()
             ]);
         }
 
+        /* ShurjoPay Config & Payment Verification */
+        function loadShurjoPaySettings() {
+            try {
+                const cfg = JSON.parse(localStorage.getItem(SHURJOPAY_CFG_KEY) || '{}');
+                if (document.getElementById('sp-mode') && cfg.mode) document.getElementById('sp-mode').value = cfg.mode;
+                if (document.getElementById('sp-username') && cfg.username) document.getElementById('sp-username').value = cfg.username;
+                if (document.getElementById('sp-prefix') && cfg.prefix) document.getElementById('sp-prefix').value = cfg.prefix;
+                if (document.getElementById('sp-verify-url') && cfg.verifyUrl) document.getElementById('sp-verify-url').value = cfg.verifyUrl;
+            } catch (_) {}
+        }
+
+        function saveShurjoPaySettings(e) {
+            e.preventDefault();
+            const cfg = {
+                mode: document.getElementById('sp-mode').value,
+                username: document.getElementById('sp-username').value.trim(),
+                prefix: document.getElementById('sp-prefix').value.trim().toUpperCase(),
+                verifyUrl: document.getElementById('sp-verify-url').value.trim()
+            };
+            localStorage.setItem(SHURJOPAY_CFG_KEY, JSON.stringify(cfg));
+            logAdminAction(`Saved ShurjoPay config (${cfg.mode.toUpperCase()})`);
+            showAdminToast('ShurjoPay Saved', `Gateway saved in ${cfg.mode.toUpperCase()} mode.`, '💳');
+        }
+
+        async function testShurjoPayConnection() {
+            const cfg = JSON.parse(localStorage.getItem(SHURJOPAY_CFG_KEY) || '{}');
+            if (!cfg.verifyUrl) {
+                showAdminToast('Endpoint Missing', 'Enter your ShurjoPay Verify Edge Function URL first.', '⚠️');
+                return;
+            }
+            showAdminToast('Testing ShurjoPay', 'Checking verification endpoint...', '⏳');
+            try {
+                const res = await fetch(cfg.verifyUrl, { method: 'OPTIONS' });
+                showAdminToast('Gateway Reachable', `Endpoint responded (HTTP ${res.status}).`, '✅');
+            } catch (err) {
+                showAdminToast('Connection Error', err.message, '⚠️');
+            }
+        }
+
+        async function verifyOrTogglePaymentStatus(orderId, currentPayStatus) {
+            const order = allOrders.find(x => String(x.id) === String(orderId));
+            if (!order) return;
+
+            const cfg = JSON.parse(localStorage.getItem(SHURJOPAY_CFG_KEY) || '{}');
+            if (cfg.verifyUrl && order.trx_id && currentPayStatus !== 'paid') {
+                try {
+                    const resp = await fetch(cfg.verifyUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ order_id: order.trx_id, db_id: order.id })
+                    });
+                    if (resp.ok) {
+                        const result = await resp.json();
+                        if (result.sp_code === 1000 || result.status === 'paid') {
+                            await persistOrderUpdates(order.id, { payment_status: 'paid', status: 'approved' });
+                            showAdminToast('ShurjoPay Verified', `Transaction ${order.trx_id} confirmed PAID!`, '💳');
+                            return;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            const nextPay = currentPayStatus === 'paid' ? 'unpaid' : 'paid';
+            await persistOrderUpdates(order.id, { payment_status: nextPay });
+            logAdminAction(`Marked order #${order.id} payment as ${nextPay.toUpperCase()}`);
+            showAdminToast('Payment Updated', `Order #${order.id} marked as ${nextPay.toUpperCase()}.`, '💳');
+        }
+
+        /* Orders & Delivery CRUD */
+        async function persistOrderUpdates(orderId, updates) {
+            setOrderExtMeta(orderId, updates);
+            const dbPayload = {};
+            if (updates.status !== undefined) dbPayload.status = updates.status;
+            if (updates.delivery_data !== undefined) dbPayload.delivery_data = updates.delivery_data;
+            if (updates.payment_status !== undefined) dbPayload.payment_status = updates.payment_status;
+            if (updates.payment_method !== undefined) dbPayload.payment_method = updates.payment_method;
+            if (updates.delivery_stage !== undefined) dbPayload.delivery_stage = updates.delivery_stage;
+            if (updates.courier_name !== undefined) dbPayload.courier_name = updates.courier_name;
+            if (updates.tracking_number !== undefined) dbPayload.tracking_number = updates.tracking_number;
+
+            let res = await _supabase.from('orders').update(dbPayload).eq('id', orderId);
+            if (res.error && res.error.message && res.error.message.includes('schema cache')) {
+                const fallback = {};
+                if (updates.status !== undefined) fallback.status = updates.status;
+                if (updates.delivery_data !== undefined) fallback.delivery_data = updates.delivery_data;
+                if (Object.keys(fallback).length) {
+                    await _supabase.from('orders').update(fallback).eq('id', orderId);
+                }
+            }
+            await loadOrders();
+        }
+
+        async function createManualOrderRecord(e) {
+            e.preventDefault();
+            const name = document.getElementById('mo-name').value.trim();
+            const phone = document.getElementById('mo-phone').value.trim();
+            const product = document.getElementById('mo-product').value.trim();
+            const price = document.getElementById('mo-price').value.trim();
+            const method = document.getElementById('mo-method').value;
+            const trx = document.getElementById('mo-trx').value.trim();
+
+            const basePayload = {
+                customer_name: name,
+                phone: phone,
+                whatsapp: phone,
+                product_name: product,
+                price: price,
+                trx_id: trx,
+                status: 'pending',
+                delivery_data: ''
+            };
+
+            const { data, error } = await _supabase.from('orders').insert([basePayload]).select();
+
+            if (!error) {
+                if (data && data[0]) {
+                    setOrderExtMeta(data[0].id, {
+                        payment_method: method,
+                        payment_status: method === 'COD' ? 'unpaid' : 'paid',
+                        delivery_stage: 'pending'
+                    });
+                }
+                e.target.reset();
+                logAdminAction(`Added manual order: ${product} for ${name} via ${method}`);
+                showAdminToast('Order Added', `${product} added for ${name}.`, '✓');
+                loadOrders();
+            } else {
+                showAdminToast('Order Error', error.message, '⚠️');
+            }
+        }
+
+        async function loadOrders() {
+            const { data } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
+            allOrders = (data || []).map(enrichOrder);
+
+            document.getElementById('statTotalOrders').textContent = String(allOrders.length);
+            document.getElementById('badgeOrderCount').textContent = String(allOrders.length);
+            document.getElementById('statPendingOrders').textContent = String(allOrders.filter(o => o.delivery_stage === 'pending' || o.delivery_stage === 'processing').length);
+            document.getElementById('statDeliveredCount').textContent = `${allOrders.filter(o => o.delivery_stage === 'delivered' || o.status === 'approved').length} Delivered`;
+            document.getElementById('statShurjoPayPaid').textContent = String(allOrders.filter(o => o.payment_status === 'paid').length);
+            document.getElementById('statUnpaidCount').textContent = `${allOrders.filter(o => o.payment_status !== 'paid').length} Unpaid / Pending`;
+
+            updateRevenueKpis();
+            renderOrdersTable();
+            renderOrdersChart();
+            renderRenewalSubscribers();
+        }
+
+        function updateRevenueKpis() {
+            let totalBdt = 0;
+            let totalUsd = 0;
+            allOrders.filter(o => o.payment_status === 'paid' || o.status === 'approved').forEach(o => {
+                const raw = String(o.price || '');
+                const bdtMatch = raw.match(/৳\s*([0-9,]+(?:\.[0-9]+)?)/);
+                const usdMatch = raw.match(/\$\s*([0-9,]+(?:\.[0-9]+)?)/);
+                if (bdtMatch) totalBdt += parseFloat(bdtMatch[1].replace(/,/g, '')) || 0;
+                if (usdMatch) totalUsd += parseFloat(usdMatch[1].replace(/,/g, '')) || 0;
+            });
+            document.getElementById('statApprovedRevenueBdt').textContent = '৳' + totalBdt.toLocaleString('en-US');
+            document.getElementById('statApprovedRevenueUsd').textContent = 'Est. $' + totalUsd.toLocaleString('en-US');
+        }
+
+        function setOrderSubFilter(filterKey, btnEl) {
+            orderSubFilter = filterKey;
+            document.querySelectorAll('.order-sub-btn').forEach(b => {
+                b.className = 'order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-[#1A73E8] dark:bg-indigo-600 text-white cursor-pointer';
+            }
+            renderOrdersTable();
+        }
+
+        function toggleSelectOrder(orderId, checked) {
+            const key = String(orderId);
+            if (checked) selectedOrderIds.add(key);
+            else selectedOrderIds.delete(key);
+            updateBulkToolbar();
+        }
+
+        function toggleSelectAllOrders(checked) {
+            selectedOrderIds.clear();
+            if (checked) {
+                allOrders.forEach(o => selectedOrderIds.add(String(o.id)));
+            }
+            renderOrdersTable();
+            updateBulkToolbar();
+        }
+
+        function updateBulkToolbar() {
+            const bar = document.getElementById('bulkOrdersToolbar');
+            const countEl = document.getElementById('selectedOrdersCount');
+            if (!bar || !countEl) return;
+            countEl.textContent = String(selectedOrderIds.size);
+            bar.classList.toggle('hidden', selectedOrderIds.size === 0);
+        }
+
+        async function bulkUpdateOrders(actionType) {
+            if (!selectedOrderIds.size) return;
+            for (const id of selectedOrderIds) {
+                if (actionType === 'paid') {
+                    await persistOrderUpdates(id, { payment_status: 'paid' });
+                } else if (actionType === 'delivered') {
+                    await persistOrderUpdates(id, { status: 'approved', delivery_stage: 'delivered', payment_status: 'paid' });
+                }
+            }
+            logAdminAction(`Bulk updated ${selectedOrderIds.size} orders (${actionType})`);
+            showAdminToast('Bulk Updated', `${selectedOrderIds.size} order(s) updated.`, '✓');
+            selectedOrderIds.clear();
+            updateBulkToolbar();
+        }
+
+        async function bulkDeleteOrders() {
+            if (!selectedOrderIds.size) return;
+            for (const id of selectedOrderIds) {
+                await _supabase.from('orders').delete().eq('id', id);
+            }
+            logAdminAction(`Bulk deleted ${selectedOrderIds.size} orders`);
+            showAdminToast('Deleted', `${selectedOrderIds.size} order(s) removed.`, '🗑️');
+            selectedOrderIds.clear();
+            updateBulkToolbar();
+            loadOrders();
+        }
+
+        function renderOrdersTable() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            const q = (document.getElementById('orderSearchInput')?.value || '').toLowerCase().trim();
+
+            const filtered = allOrders.filter(o => {
+                if (orderSubFilter === 'pending' && o.delivery_stage !== 'pending' && o.delivery_stage !== 'processing') return false;
+                if (orderSubFilter === 'shurjopay' && !o.payment_method.toLowerCase().includes('shurjopay')) return false;
+                if (orderSubFilter === 'paid' && o.payment_status !== 'paid') return false;
+                if (orderSubFilter === 'unpaid' && o.payment_status === 'paid') return false;
+                if (orderSubFilter === 'delivered' && o.delivery_stage !== 'delivered' && o.status !== 'approved') return false;
+                if (!q) return true;
+                return `${o.id} ${o.customer_name || ''} ${o.email || ''} ${o.phone || ''} ${o.whatsapp || ''} ${o.trx_id || ''} ${o.product_name || ''} ${o.tracking_number || ''}`.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500 dark:text-gray-400">No orders match this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(o => {
+                const realIdx = allOrders.findIndex(x => String(x.id) === String(o.id));
+                const isPaid = o.payment_status === 'paid';
+                const stage = o.delivery_stage || 'pending';
+                const isDelivered = stage === 'delivered' || o.status === 'approved';
+                const isChecked = selectedOrderIds.has(String(o.id));
+
+                const rawPhone = (o.whatsapp || o.phone || '').replace(/[^0-9]/g, '');
+                const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
+                const waUrl = sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${o.customer_name || ''}! GreatNexa Order #${o.id} (${o.product_name}) update:\nStatus: ${stage.toUpperCase()}\n${o.tracking_number ? 'Tracking: ' + o.tracking_number + '\n' : ''}${o.delivery_data || ''}`)}`);
+
+                let stageBadgeClass = 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300';
+                if (isDelivered) stageBadgeClass = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300';
+                else if (stage === 'shipped' || stage === 'processing') stageBadgeClass = 'bg-sky-100 text-[#1A73E8] dark:bg-indigo-500/20 dark:text-indigo-300';
+                else if (stage === 'rejected') stageBadgeClass = 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300';
+
+                return `
+                    <tr class="row-hover ${isChecked ? 'bg-sky-50/60 dark:bg-indigo-950/20' : ''}">
+                        <td class="py-3 px-3 text-center">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectOrder(${Number(o.id)}, this.checked)" class="rounded cursor-pointer">
+                        </td>
+                        <td class="py-3 px-3 font-mono">
+                            <span class="font-bold text-slate-900 dark:text-white">#${escapeHtml(o.id)}</span>
+                            <div class="text-[11px] text-slate-500 dark:text-gray-400 mt-0.5">${escapeHtml(o.created_at ? new Date(o.created_at).toLocaleDateString() : '')}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(o.customer_name || 'Customer')}</div>
+                            <div class="click-copy font-mono text-[11px] text-slate-500 dark:text-gray-400" data-copy="${escapeHtml(o.whatsapp || o.phone || '')}" onclick="copyFromAttr(this)">${escapeHtml(o.whatsapp || o.phone || '')}</div>
+                            <div class="click-copy text-[11px] text-slate-400 dark:text-gray-500 truncate max-w-[160px]" data-copy="${escapeHtml(o.email || '')}" onclick="copyFromAttr(this)">${escapeHtml(o.email || '')}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(o.product_name)}</div>
+                            <div class="font-mono text-emerald-600 dark:text-emerald-300 font-bold mt-0.5">${escapeHtml(o.price)}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${o.payment_method.toLowerCase().includes('shurjopay') ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300' : 'bg-slate-100 text-slate-700 dark:bg-gray-800 dark:text-gray-300'}">${escapeHtml(o.payment_method)}</span>
+                                <button type="button" onclick="verifyOrTogglePaymentStatus(${Number(o.id)}, '${escapeHtml(o.payment_status)}')" title="Click to Verify ShurjoPay / Toggle Paid Status" class="px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${isPaid ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'}">
+                                    ${isPaid ? '✅ PAID' : '⚠️ UNPAID ↻'}
+                                </button>
+                            </div>
+                            <div class="font-mono text-[11px] text-amber-600 dark:text-amber-300 mt-1 click-copy" data-copy="${escapeHtml(o.trx_id || '')}" onclick="copyFromAttr(this)">Trx: ${escapeHtml(o.trx_id || 'N/A')}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${stageBadgeClass}">
+                                ${escapeHtml(stage)}
+                            </span>
+                            <div class="text-[11px] text-slate-500 dark:text-gray-400 mt-1">${escapeHtml(o.courier_name)} ${o.tracking_number ? `• <span class="font-mono text-[#1A73E8] dark:text-indigo-300">${escapeHtml(o.tracking_number)}</span>` : ''}</div>
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                            <div class="flex items-center justify-center gap-1 flex-wrap">
+                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isDelivered ? 'chip-btn font-medium' : 'bg-emerald-600 text-white font-semibold'} cursor-pointer">
+                                    ${isDelivered ? 'Manage' : 'Deliver'}
+                                </button>
+                                <button type="button" onclick="openInvoiceModal(${realIdx})" class="px-2 py-1.5 rounded-lg chip-btn font-semibold cursor-pointer" title="View / Print Invoice">🧾</button>
+                                <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
+                                <button type="button" onclick="deleteOrderRecord(${Number(o.id)})" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function applyDeliveryTemplate(type) {
+            const box = document.getElementById('deliveryCredentials');
+            if (!box || !activeOrderForDelivery) return;
+            const name = activeOrderForDelivery.customer_name || 'Customer';
+            const item = activeOrderForDelivery.product_name || 'Digital Asset';
+            const track = document.getElementById('modalTrackingNumber')?.value.trim() || '';
+
+            if (type === 'gemini') {
+                box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: `;
+            } else if (type === 'digital_file') {
+                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nAccess / Download Link:\nhttps://...`;
+            } else if (type === 'courier') {
+                box.value = `Hello ${name},\nYour order (${item}) has been shipped via ${document.getElementById('modalCourierName')?.value || 'Courier'}.\nTracking ID: ${track || 'Pending'}`;
+            } else if (type === 'course') {
+                box.value = `Hello ${name},\nYour seat for ${item} is confirmed!\n\nBatch / Access Link:\nhttps://...`;
+            }
+        }
+
+        function openDeliveryModal(orderIndex) {
+            const order = allOrders[orderIndex];
+            if (!order) return;
+            activeOrderForDelivery = order;
+            document.getElementById('modalCustomerInfo').textContent = `Order #${order.id} • ${order.product_name} • ${order.customer_name || order.phone}`;
+            document.getElementById('modalPaymentStatus').value = order.payment_status || 'paid';
+            document.getElementById('modalDeliveryStage').value = order.delivery_stage === 'pending' ? 'delivered' : (order.delivery_stage || 'delivered');
+            document.getElementById('modalCourierName').value = order.courier_name || 'Digital Instant';
+            document.getElementById('modalTrackingNumber').value = order.tracking_number || '';
+            document.getElementById('deliveryCredentials').value = order.delivery_data || '';
+
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeOrderForDelivery = null;
+        }
+
+        async function confirmOrderDelivery() {
+            if (!activeOrderForDelivery) return;
+            const order = activeOrderForDelivery;
+            const creds = document.getElementById('deliveryCredentials').value.trim();
+            const payStatus = document.getElementById('modalPaymentStatus').value;
+            const delStage = document.getElementById('modalDeliveryStage').value;
+            const courier = document.getElementById('modalCourierName').value;
+            const tracking = document.getElementById('modalTrackingNumber').value.trim();
+
+            const mappedMainStatus = (delStage === 'delivered' || delStage === 'shipped') ? 'approved' : (delStage === 'rejected' ? 'rejected' : 'pending');
+
+            if (document.getElementById('ch-website').checked) {
+                await persistOrderUpdates(order.id, {
+                    status: mappedMainStatus,
+                    delivery_data: creds,
+                    payment_status: payStatus,
+                    delivery_stage: delStage,
+                    courier_name: courier,
+                    tracking_number: tracking
+                });
+            }
+            if (document.getElementById('ch-n8n').checked) {
+                await triggerN8nDeliveryWebhook({ ...order, tracking_number: tracking, courier_name: courier, delivery_stage: delStage }, creds);
+            }
+            if (document.getElementById('ch-email').checked && order.email) {
+                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa Order #' + order.id + ': ' + order.product_name)}&body=${encodeURIComponent(creds || 'Your order status has been updated to: ' + delStage.toUpperCase())}`, '_blank', 'noopener,noreferrer');
+            }
+            if (document.getElementById('ch-whatsapp').checked) {
+                const rawPhone = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
+                const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
+                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello! Your GreatNexa order #${order.id} (${order.product_name}) is ${delStage.toUpperCase()}:\n${tracking ? 'Tracking: ' + tracking + '\n' : ''}\n${creds || 'Delivered'}`)}`, '_blank', 'noopener,noreferrer');
+            }
+
+            logAdminAction(`Updated Order #${order.id} -> Payment: ${payStatus.toUpperCase()}, Delivery: ${delStage.toUpperCase()}`);
+            showAdminToast('Order Updated', `Order #${order.id} saved (${delStage.toUpperCase()}).`, '✓');
+            closeDeliveryModal();
+        }
+
+        /* Invoice Modal */
+        function openInvoiceModal(orderIndex) {
+            const o = allOrders[orderIndex];
+            if (!o) return;
+            document.getElementById('invOrderId').textContent = `Invoice #GNX-${o.id}`;
+            const badge = document.getElementById('invPaymentBadge');
+            const isPaid = o.payment_status === 'paid';
+            badge.textContent = isPaid ? 'PAID' : 'UNPAID';
+            badge.className = `px-2.5 py-1 rounded-full font-mono text-[10px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`;
+            document.getElementById('invCustomerName').textContent = o.customer_name || 'Customer';
+            document.getElementById('invCustomerPhone').textContent = o.whatsapp || o.phone || '';
+            document.getElementById('invCustomerEmail').textContent = o.email || '';
+            document.getElementById('invMethod').textContent = o.payment_method || 'Standard';
+            document.getElementById('invTrx').textContent = `TrxID: ${o.trx_id || 'N/A'}`;
+            document.getElementById('invDate').textContent = o.created_at ? new Date(o.created_at).toLocaleString() : '';
+            document.getElementById('invProduct').textContent = o.product_name || '';
+            document.getElementById('invPrice').textContent = o.price || '';
+            document.getElementById('invDeliveryNote').textContent = `Delivery: ${o.courier_name} (${(o.delivery_stage || 'pending').toUpperCase()})${o.tracking_number ? ' | Tracking: ' + o.tracking_number : ''}\n${o.delivery_data || ''}`;
+
+            const modal = document.getElementById('invoiceModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInvoiceModal() {
+            const modal = document.getElementById('invoiceModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function deleteOrderRecord(id) {
+            await _supabase.from('orders').delete().eq('id', id);
+            logAdminAction(`Deleted order #${id}`);
+            showAdminToast('Deleted', 'Order record removed.', '🗑️');
+            loadOrders();
+        }
+
+        /* Products Management */
         function inferCategoryFromText(text) {
             const t = text.toLowerCase();
             if (t.includes('n8n') || t.includes('bot') || t.includes('automation') || t.includes('ocr')) return 'n8n';
@@ -987,18 +1700,13 @@
         function extractProductsFromHtmlDoc(doc, pageSource) {
             const found = [];
             const seenTitles = new Set();
-
-            const cardSelectors = [
-                '[data-product]', '[data-sku]', '.product-card', '.store-card',
-                '.item-card', '.pricing-card', '.course-card', 'article'
-            ];
+            const cardSelectors = ['[data-product]', '[data-sku]', '.product-card', '.store-card', '.item-card', '.pricing-card', '.course-card', 'article'];
             const candidates = Array.from(doc.querySelectorAll(cardSelectors.join(',')));
 
             for (const el of candidates) {
                 const heading = el.querySelector('h1, h2, h3, h4, .product-title, .card-title');
                 const title = (el.getAttribute('data-title') || el.getAttribute('data-name') || (heading ? heading.textContent : '') || '').trim();
                 if (!title || title.length < 3 || title.length > 90) continue;
-
                 const normKey = title.toLowerCase();
                 if (seenTitles.has(normKey)) continue;
 
@@ -1026,7 +1734,6 @@
                     action_label: 'Order Now'
                 });
             }
-
             return found;
         }
 
@@ -1051,11 +1758,8 @@
                             collected.push(item);
                         }
                     }
-                } catch (_) {
-                    // Ignore route fetch errors if standalone
-                }
+                } catch (_) {}
             }
-
             return collected;
         }
 
@@ -1095,11 +1799,8 @@
                 updated_at: new Date().toISOString()
             };
 
-            if (existingIdx >= 0) {
-                posItems[existingIdx] = posEntry;
-            } else {
-                posItems.unshift(posEntry);
-            }
+            if (existingIdx >= 0) posItems[existingIdx] = posEntry;
+            else posItems.unshift(posEntry);
 
             localStorage.setItem(POS_INVENTORY_STORAGE_KEY, JSON.stringify(posItems));
             logAdminAction(`Synced "${p.title}" (${p.price}) to POS inventory`);
@@ -1168,10 +1869,7 @@
 
         async function scanWebsiteAndSyncCatalog() {
             const btn = document.getElementById('btnScanWebsiteSync');
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = '🔍 Scanning...';
-            }
+            if (btn) { btn.disabled = true; btn.textContent = '🔍 Scanning...'; }
 
             const scanned = await scanLiveWebsitePages();
             const { data: dbData } = await _supabase.from('products').select('*');
@@ -1184,15 +1882,12 @@
                 if (!error) insertedCount = newItems.length;
             }
 
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = '🔍 Scan Website & Sync';
-            }
+            if (btn) { btn.disabled = false; btn.textContent = '🔍 Scan Website & Sync'; }
 
             clearCatalogFilters();
             await loadProducts();
-            logAdminAction(`Scanned website (${scanned.length} found) & synced ${insertedCount} new item(s) to Supabase`);
-            showAdminToast('Website Scanned', `Found ${scanned.length} real website item(s); ${insertedCount} synced to Supabase.`, '🔍');
+            logAdminAction(`Scanned website (${scanned.length} found) & synced ${insertedCount} new item(s)`);
+            showAdminToast('Website Scanned', `Found ${scanned.length} item(s); ${insertedCount} synced.`, '🔍');
         }
 
         function renderProductsTable() {
@@ -1233,15 +1928,7 @@
             }
 
             if (slideItems.length === 0) {
-                const isFiltered = allProducts.length > 0 && (catFilter !== 'all' || q !== '');
-                tbody.innerHTML = isFiltered
-                    ? `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
-                        No products match the current filter. 
-                        <button type="button" onclick="clearCatalogFilters()" class="ml-2 px-3 py-1 rounded-lg bg-[#1A73E8] text-white font-semibold cursor-pointer">Show All (${escapeHtml(allProducts.length)})</button>
-                       </td></tr>`
-                    : `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">
-                        No products found in Supabase or scanned from website yet. Add a product above or click <b>🔍 Scan Website &amp; Sync</b>.
-                       </td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-gray-400">No products found.</td></tr>`;
                 return;
             }
 
@@ -1257,23 +1944,23 @@
                         </td>
                         <td class="py-3 px-4 font-mono">
                             <span class="text-[#1A73E8] dark:text-indigo-300 uppercase block font-semibold">${escapeHtml(p.category || 'general')}</span>
-                            <button type="button" data-row-key="${escapeHtml(rowKey)}" data-badge="${escapeHtml(badgeVal)}" onclick="cycleProductBadgeFromBtn(this)" class="mt-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-[10px] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-white/10 cursor-pointer" title="Click to toggle status badge">
+                            <button type="button" data-row-key="${escapeHtml(rowKey)}" data-badge="${escapeHtml(badgeVal)}" onclick="cycleProductBadgeFromBtn(this)" class="mt-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-[10px] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-white/10 cursor-pointer">
                                 ${escapeHtml(badgeVal)} ↻
                             </button>
                         </td>
                         <td class="py-3 px-4 font-mono">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="adjustSingleProductByManualControls(this.getAttribute('data-row-key'), -1)" title="Reduce using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">➖</button>
+                                <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="adjustSingleProductByManualControls(this.getAttribute('data-row-key'), -1)" class="px-2 py-1 rounded chip-btn hover:bg-rose-600 hover:text-white font-semibold cursor-pointer">➖</button>
                                 <input type="text" id="quick-price-${escapeHtml(rowKey)}" value="${escapeHtml(p.price || '')}" class="field-input w-24 px-2.5 py-1 rounded-lg text-emerald-700 dark:text-emerald-300 font-semibold text-xs">
                                 <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="saveQuickPrice(this.getAttribute('data-row-key'))" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save</button>
-                                <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="adjustSingleProductByManualControls(this.getAttribute('data-row-key'), 1)" title="Increase using manual value & unit above" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">➕</button>
+                                <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="adjustSingleProductByManualControls(this.getAttribute('data-row-key'), 1)" class="px-2 py-1 rounded chip-btn hover:bg-emerald-600 hover:text-white font-semibold cursor-pointer">➕</button>
                             </div>
                         </td>
                         <td class="py-3 px-4 font-mono uppercase text-slate-500 dark:text-gray-400">${escapeHtml(p.page_target || 'both')}</td>
                         <td class="py-3 px-4 text-center">
                             <div class="flex items-center justify-center gap-1 flex-wrap">
-                                <button type="button" onclick="loadProductToForm(${realIdx})" title="Load product details into form" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-[#1A73E8] dark:bg-indigo-500/15 dark:hover:bg-indigo-600 text-[#1A73E8] hover:text-white dark:text-indigo-300 dark:hover:text-white border border-sky-200 dark:border-indigo-500/30 font-semibold cursor-pointer transition">Load to Form</button>
-                                <button type="button" onclick="pushProductToPosInventory(${realIdx})" title="Add this product to POS inventory" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-500/15 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-emerald-200 dark:border-emerald-500/30 font-semibold cursor-pointer transition">+ POS</button>
+                                <button type="button" onclick="loadProductToForm(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-[#1A73E8] dark:bg-indigo-500/15 dark:hover:bg-indigo-600 text-[#1A73E8] hover:text-white dark:text-indigo-300 dark:hover:text-white border border-sky-200 dark:border-indigo-500/30 font-semibold cursor-pointer transition">Load to Form</button>
+                                <button type="button" onclick="pushProductToPosInventory(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-500/15 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-emerald-200 dark:border-emerald-500/30 font-semibold cursor-pointer transition">+ POS</button>
                                 <button type="button" onclick="cloneProduct(${realIdx})" class="px-2.5 py-1.5 rounded-lg chip-btn font-medium cursor-pointer">Clone</button>
                                 <button type="button" data-row-key="${escapeHtml(rowKey)}" onclick="deleteProduct(this.getAttribute('data-row-key'))" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">Remove</button>
                             </div>
@@ -1304,10 +1991,7 @@
             if (!inputEl) return;
             const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
             const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
-            if (!amountVal || amountVal <= 0) {
-                showAdminToast('Invalid Value', 'Enter a positive number in the Manual Price Adjuster.', '⚠️');
-                return;
-            }
+            if (!amountVal || amountVal <= 0) return;
             const updatedStr = computeAdjustedPriceString(inputEl.value, amountVal, unit, direction);
             if (!updatedStr) return;
             inputEl.value = updatedStr;
@@ -1315,24 +1999,13 @@
         }
 
         async function applyManualBulkPriceChange(direction) {
-            if (!allProducts.length) {
-                showAdminToast('No Products', 'No products available to adjust.', '⚠️');
-                return;
-            }
+            if (!allProducts.length) return;
             const amountVal = parseFloat(document.getElementById('manualBulkValue')?.value || '0');
             const unit = document.getElementById('manualBulkUnit')?.value || 'pct';
-            if (!amountVal || amountVal <= 0) {
-                showAdminToast('Invalid Value', 'Enter a valid positive number (e.g. 15 or 100).', '⚠️');
-                return;
-            }
+            if (!amountVal || amountVal <= 0) return;
 
             const catFilter = document.getElementById('bulkPriceCategorySelect')?.value || 'all';
             const targets = allProducts.filter(p => catFilter === 'all' || (p.category || '').toLowerCase() === catFilter);
-            if (!targets.length) {
-                showAdminToast('No Items', `No products found in "${catFilter}" category.`, '⚠️');
-                return;
-            }
-
             let updatedCount = 0;
             for (const p of targets) {
                 const nextPriceStr = computeAdjustedPriceString(p.price, amountVal, unit, direction);
@@ -1345,17 +2018,9 @@
                     updatedCount++;
                 }
             }
-
-            const sign = direction > 0 ? '+' : '-';
-            const unitLabel = unit === 'pct' ? '%' : ' fixed';
-            const scopeLabel = catFilter === 'all' ? 'all categories' : `"${catFilter}"`;
-            logAdminAction(`Adjusted ${updatedCount} item(s) in ${scopeLabel} by ${sign}${amountVal}${unitLabel}`);
-            showAdminToast('Prices Updated', `${updatedCount} item(s) in ${scopeLabel} changed by ${sign}${amountVal}${unitLabel}.`, '✓');
-            if (isUsingSupabaseProducts) {
-                await loadProducts();
-            } else {
-                renderProductsTable();
-            }
+            showAdminToast('Prices Updated', `${updatedCount} item(s) updated.`, '✓');
+            if (isUsingSupabaseProducts) await loadProducts();
+            else renderProductsTable();
         }
 
         function cycleProductBadgeFromBtn(btn) {
@@ -1371,17 +2036,12 @@
             if (!target) return;
 
             if (target.id && isUsingSupabaseProducts) {
-                const { error } = await _supabase.from('products').update({ badge: nextBadge }).eq('id', target.id);
-                if (error) {
-                    showAdminToast('Error', error.message, '⚠️');
-                    return;
-                }
+                await _supabase.from('products').update({ badge: nextBadge }).eq('id', target.id);
                 loadProducts();
             } else {
                 target.badge = nextBadge;
                 renderProductsTable();
             }
-            logAdminAction(`Changed badge to "${nextBadge}" (${target.title})`);
             showAdminToast('Badge Updated', `Status set to ${nextBadge}`, '🏷️');
         }
 
@@ -1394,17 +2054,12 @@
             if (!target) return;
 
             if (target.id && isUsingSupabaseProducts) {
-                const { error } = await _supabase.from('products').update({ price: newPrice }).eq('id', target.id);
-                if (error) {
-                    showAdminToast('Save Error', error.message, '⚠️');
-                    return;
-                }
+                await _supabase.from('products').update({ price: newPrice }).eq('id', target.id);
                 loadProducts();
             } else {
                 target.price = newPrice;
                 renderProductsTable();
             }
-            logAdminAction(`Updated price of "${target.title}" to ${newPrice}`);
             showAdminToast('Price Updated', `New price "${newPrice}" saved.`, '✓');
         }
 
@@ -1439,15 +2094,9 @@
                 ? await _supabase.from('products').update(payload).eq('id', id)
                 : await insertProductsWithSchemaFallback([payload]);
 
-            if (res.error && id && res.error.message && res.error.message.includes('action_label')) {
-                const { action_label, ...withoutActionLabel } = payload;
-                res = await _supabase.from('products').update(withoutActionLabel).eq('id', id);
-            }
-
             if (res.error) {
                 showAdminToast('Error', res.error.message, '⚠️');
             } else {
-                logAdminAction(`${id ? 'Updated' : 'Added'} product: ${payload.title} (${payload.price})`);
                 showAdminToast('Saved', id ? 'Product updated.' : 'New product added.', '✓');
                 resetProductForm();
                 clearCatalogFilters();
@@ -1458,7 +2107,7 @@
         async function cloneProduct(index) {
             const p = allProducts[index];
             if (!p) return;
-            const { error } = await insertProductsWithSchemaFallback([{
+            await insertProductsWithSchemaFallback([{
                 title: `${p.title} (Copy)`,
                 category: p.category || 'subscriptions',
                 page_target: p.page_target || 'both',
@@ -1470,11 +2119,6 @@
                 image_url: p.image_url || '',
                 action_label: p.action_label || 'Order Now'
             }]);
-            if (error) {
-                showAdminToast('Clone Error', error.message, '⚠️');
-                return;
-            }
-            logAdminAction(`Cloned product: ${p.title}`);
             showAdminToast('Cloned', `${p.title} duplicated.`, '📋');
             loadProducts();
         }
@@ -1490,288 +2134,59 @@
             const idx = allProducts.findIndex((x, i) => (x.id ? String(x.id) : `scan_${i}`) === String(rowKey));
             if (idx < 0) return;
             const target = allProducts[idx];
-
             if (target.id && isUsingSupabaseProducts) {
-                const { error } = await _supabase.from('products').delete().eq('id', target.id);
-                if (error) {
-                    showAdminToast('Delete Error', error.message, '⚠️');
-                    return;
-                }
+                await _supabase.from('products').delete().eq('id', target.id);
                 loadProducts();
             } else {
                 allProducts.splice(idx, 1);
-                document.getElementById('statDynamicProducts').textContent = String(allProducts.length);
-                document.getElementById('catalog-count-label').textContent = String(allProducts.length);
                 renderProductsTable();
             }
-            logAdminAction(`Removed product: ${target.title}`);
             showAdminToast('Removed', 'Product removed.', '🗑️');
         }
 
+        /* n8n, Announcements, Coupons, Reviews & Charts */
         function loadN8nWebhookInput() {
             const input = document.getElementById('n8nWebhookUrlInput');
-            if (!input) return;
-            const saved = localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || '';
-            if (saved) input.value = saved;
+            if (input) input.value = localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || '';
         }
 
         function saveN8nWebhookUrl() {
-            const input = document.getElementById('n8nWebhookUrlInput');
-            if (!input) return;
-            const url = input.value.trim();
-            if (url && !/^https?:\/\//i.test(url)) {
-                showAdminToast('Invalid URL', 'Webhook URL must start with http:// or https://', '⚠️');
-                return;
-            }
+            const url = (document.getElementById('n8nWebhookUrlInput')?.value || '').trim();
             localStorage.setItem(N8N_WEBHOOK_STORAGE_KEY, url);
-            logAdminAction(url ? `Saved n8n webhook URL (${url})` : 'Cleared n8n webhook URL');
             showAdminToast('Webhook Saved', url ? 'n8n auto-delivery endpoint saved.' : 'Webhook cleared.', '⚡');
         }
 
         async function triggerN8nDeliveryWebhook(order, deliveryData) {
-            const webhookUrl = (localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || document.getElementById('n8nWebhookUrlInput')?.value || '').trim();
-            if (!webhookUrl) {
-                showAdminToast('n8n Not Set', 'Add an n8n Webhook URL in Promo Codes & Tools first.', '⚠️');
-                return false;
-            }
+            const webhookUrl = (localStorage.getItem(N8N_WEBHOOK_STORAGE_KEY) || '').trim();
+            if (!webhookUrl) return false;
             const rawPhone = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
             const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
 
-            const payload = {
-                event: 'order_delivered',
-                timestamp: new Date().toISOString(),
-                order_id: order.id,
-                customer_name: order.customer_name || 'Customer',
-                email: order.email || '',
-                phone: order.phone || '',
-                whatsapp: waPhone,
-                product_name: order.product_name || '',
-                price: order.price || '',
-                trx_id: order.trx_id || '',
-                status: 'approved',
-                delivery_data: deliveryData || ''
-            };
-
             try {
-                const resp = await fetch(webhookUrl, {
+                await fetch(webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        event: 'order_delivered',
+                        timestamp: new Date().toISOString(),
+                        order_id: order.id,
+                        customer_name: order.customer_name || 'Customer',
+                        email: order.email || '',
+                        phone: order.phone || '',
+                        whatsapp: waPhone,
+                        product_name: order.product_name || '',
+                        price: order.price || '',
+                        trx_id: order.trx_id || '',
+                        courier_name: order.courier_name || '',
+                        tracking_number: order.tracking_number || '',
+                        delivery_stage: order.delivery_stage || 'delivered',
+                        delivery_data: deliveryData || ''
+                    })
                 });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                logAdminAction(`Sent order #${order.id} payload to n8n webhook`);
                 return true;
-            } catch (err) {
-                logAdminAction(`n8n webhook failed for order #${order.id}: ${err.message}`);
-                showAdminToast('n8n Error', `Webhook failed: ${err.message}`, '⚠️');
+            } catch (_) {
                 return false;
             }
-        }
-
-        async function createManualOrderRecord(e) {
-            e.preventDefault();
-            const name = document.getElementById('mo-name').value.trim();
-            const phone = document.getElementById('mo-phone').value.trim();
-            const product = document.getElementById('mo-product').value.trim();
-            const price = document.getElementById('mo-price').value.trim();
-            const trx = document.getElementById('mo-trx').value.trim();
-
-            const { error } = await _supabase.from('orders').insert([{
-                customer_name: name,
-                phone: phone,
-                whatsapp: phone,
-                product_name: product,
-                price: price,
-                trx_id: trx,
-                status: 'pending',
-                delivery_data: ''
-            }]);
-
-            if (!error) {
-                e.target.reset();
-                logAdminAction(`Added manual order: ${product} for ${name}`);
-                showAdminToast('Order Added', `${product} added for ${name}.`, '✓');
-                loadOrders();
-            } else {
-                showAdminToast('Order Error', error.message, '⚠️');
-            }
-        }
-
-        async function loadOrders() {
-            const { data } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
-            allOrders = data || [];
-            document.getElementById('statTotalOrders').textContent = String(allOrders.length);
-            document.getElementById('badgeOrderCount').textContent = String(allOrders.length);
-            document.getElementById('statPendingOrders').textContent = String(allOrders.filter(o => o.status === 'pending').length);
-            updateRevenueKpis();
-            renderOrdersTable();
-            renderOrdersChart();
-            renderRenewalSubscribers();
-        }
-
-        function updateRevenueKpis() {
-            let totalBdt = 0;
-            let totalUsd = 0;
-            allOrders.filter(o => o.status === 'approved').forEach(o => {
-                const raw = String(o.price || '');
-                const bdtMatch = raw.match(/৳\s*([0-9,]+(?:\.[0-9]+)?)/);
-                const usdMatch = raw.match(/\$\s*([0-9,]+(?:\.[0-9]+)?)/);
-                if (bdtMatch) totalBdt += parseFloat(bdtMatch[1].replace(/,/g, '')) || 0;
-                if (usdMatch) totalUsd += parseFloat(usdMatch[1].replace(/,/g, '')) || 0;
-            });
-            document.getElementById('statApprovedRevenueBdt').textContent = '৳' + totalBdt.toLocaleString('en-US');
-            document.getElementById('statApprovedRevenueUsd').textContent = 'Est. $' + totalUsd.toLocaleString('en-US');
-        }
-
-        function setOrderSubFilter(filterKey, btnEl) {
-            orderSubFilter = filterKey;
-            document.querySelectorAll('.order-sub-btn').forEach(b => {
-                b.className = 'order-sub-btn px-3 py-1.5 rounded-lg chip-btn cursor-pointer';
-            });
-            if (btnEl) {
-                btnEl.className = 'order-sub-btn px-3 py-1.5 rounded-lg bg-[#1A73E8] dark:bg-indigo-600 text-white cursor-pointer';
-            }
-            renderOrdersTable();
-        }
-
-        function renderOrdersTable() {
-            const tbody = document.getElementById('admin-orders-tbody');
-            const q = (document.getElementById('orderSearchInput')?.value || '').toLowerCase().trim();
-
-            const filtered = allOrders.filter(o => {
-                const isAgency = (o.product_name || '').startsWith('Agency Inquiry:');
-                if (orderSubFilter === 'pending' && o.status !== 'pending') return false;
-                if (orderSubFilter === 'agency' && !isAgency) return false;
-                if (orderSubFilter === 'store' && isAgency) return false;
-                if (!q) return true;
-                return `${o.customer_name || ''} ${o.email || ''} ${o.phone || ''} ${o.whatsapp || ''} ${o.trx_id || ''} ${o.product_name || ''}`.toLowerCase().includes(q);
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-500 dark:text-gray-400">No orders found.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(o => {
-                const realIdx = allOrders.findIndex(x => String(x.id) === String(o.id));
-                const isAgency = (o.product_name || '').startsWith('Agency Inquiry:');
-                const isApproved = o.status === 'approved';
-                const rawPhone = (o.whatsapp || o.phone || '').replace(/[^0-9]/g, '');
-                const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
-                const waUrl = sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello! GreatNexa update for "${o.product_name}":\n\n${o.delivery_data || 'Approved'}`)}`);
-                const mailUrl = o.email ? sanitizeExternalUrl(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(o.email)}&su=${encodeURIComponent('GreatNexa: ' + o.product_name)}&body=${encodeURIComponent(o.delivery_data || 'Approved')}`) : '#';
-
-                return `
-                    <tr class="row-hover">
-                        <td class="py-3 px-4 font-mono">
-                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${isAgency ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300' : 'bg-sky-100 text-[#1A73E8] dark:bg-indigo-500/20 dark:text-indigo-300'}">${isAgency ? 'Agency' : 'Store'}</span>
-                            <div class="text-[11px] text-slate-500 dark:text-gray-400 mt-1">${escapeHtml(o.created_at ? new Date(o.created_at).toLocaleDateString() : '')}</div>
-                        </td>
-                        <td class="py-3 px-4">
-                            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(o.customer_name || 'Customer')}</div>
-                            <div class="text-[11px] text-slate-500 dark:text-gray-400">${escapeHtml(o.city || '')}</div>
-                        </td>
-                        <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">${escapeHtml(o.product_name)}</td>
-                        <td class="py-3 px-4 font-mono text-emerald-600 dark:text-emerald-300 font-semibold">${escapeHtml(o.price)}</td>
-                        <td class="py-3 px-4">
-                            <div class="click-copy text-slate-700 dark:text-gray-200" data-copy="${escapeHtml(o.email || '')}" onclick="copyFromAttr(this)">${escapeHtml(o.email || 'N/A')}</div>
-                            <div class="click-copy font-mono text-slate-500 dark:text-gray-400" data-copy="${escapeHtml(o.whatsapp || o.phone || '')}" onclick="copyFromAttr(this)">${escapeHtml(o.whatsapp || o.phone || '')}</div>
-                        </td>
-                        <td class="py-3 px-4 font-mono text-amber-600 dark:text-amber-300 font-medium click-copy" data-copy="${escapeHtml(o.trx_id || '')}" onclick="copyFromAttr(this)">${escapeHtml(o.trx_id || '')}</td>
-                        <td class="py-3 px-4">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isApproved ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : (o.status === 'rejected' ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300')}">
-                                ${escapeHtml((o.status || 'pending').toUpperCase())}
-                            </span>
-                        </td>
-                        <td class="py-3 px-4 text-center">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <button type="button" onclick="openDeliveryModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg ${isApproved ? 'chip-btn font-medium' : 'bg-emerald-600 text-white font-semibold'} cursor-pointer">
-                                    ${isApproved ? 'Edit' : 'Deliver'}
-                                </button>
-                                ${o.status === 'pending' ? `<button type="button" onclick="rejectOrderRecord(${Number(o.id)})" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 hover:bg-rose-600 hover:text-white font-semibold cursor-pointer" title="Reject">✕</button>` : ''}
-                                <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white font-semibold">WA</a>
-                                ${o.email ? `<a href="${escapeHtml(mailUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg chip-btn text-[#1A73E8] dark:text-indigo-300 hover:bg-[#1A73E8] hover:text-white font-semibold">Mail</a>` : ''}
-                                <button type="button" onclick="deleteOrderRecord(${Number(o.id)})" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 hover:bg-rose-600 hover:text-white cursor-pointer" title="Delete">🗑️</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function applyDeliveryTemplate(type) {
-            const box = document.getElementById('deliveryCredentials');
-            if (!box || !activeOrderForDelivery) return;
-            const name = activeOrderForDelivery.customer_name || 'Customer';
-            const item = activeOrderForDelivery.product_name || 'Digital Asset';
-
-            if (type === 'gemini') {
-                box.value = `Hello ${name},\nYour ${item} subscription is activated!\n\nLogin Email: \nPassword: \nBackup Code: `;
-            } else if (type === 'digital_file') {
-                box.value = `Hello ${name},\nThank you for ordering ${item}!\n\nAccess / Download Link:\nhttps://...`;
-            } else if (type === 'course') {
-                box.value = `Hello ${name},\nYour seat for ${item} is confirmed!\n\nBatch / Access Link:\nhttps://...`;
-            } else if (type === 'agency') {
-                box.value = `Hello ${name},\nWe have reviewed your ${item} inquiry.\n\nScope & Timeline details ready.`;
-            }
-        }
-
-        function openDeliveryModal(orderIndex) {
-            const order = allOrders[orderIndex];
-            if (!order) return;
-            activeOrderForDelivery = order;
-            document.getElementById('modalCustomerInfo').textContent = `${order.product_name} • ${order.customer_name || order.email || order.phone}`;
-            document.getElementById('deliveryCredentials').value = order.delivery_data || '';
-            const modal = document.getElementById('deliveryModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDeliveryModal() {
-            const modal = document.getElementById('deliveryModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            activeOrderForDelivery = null;
-        }
-
-        async function confirmOrderDelivery() {
-            if (!activeOrderForDelivery) return;
-            const order = activeOrderForDelivery;
-            const creds = document.getElementById('deliveryCredentials').value.trim();
-
-            if (document.getElementById('ch-website').checked) {
-                await _supabase.from('orders').update({ status: 'approved', delivery_data: creds }).eq('id', order.id);
-            }
-            if (document.getElementById('ch-n8n').checked) {
-                await triggerN8nDeliveryWebhook(order, creds);
-            }
-            if (document.getElementById('ch-email').checked && order.email) {
-                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(order.email)}&su=${encodeURIComponent('GreatNexa Delivery: ' + order.product_name)}&body=${encodeURIComponent(creds || 'Your order has been approved.')}`, '_blank', 'noopener,noreferrer');
-            }
-            if (document.getElementById('ch-whatsapp').checked) {
-                const rawPhone = (order.whatsapp || order.phone || '').replace(/[^0-9]/g, '');
-                const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
-                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello! Your GreatNexa order for "${order.product_name}" is approved:\n\n${creds || 'Delivered'}`)}`, '_blank', 'noopener,noreferrer');
-            }
-
-            logAdminAction(`Approved & delivered order #${order.id} (${order.product_name})`);
-            showAdminToast('Delivered', `${order.product_name} marked approved.`, '✓');
-            closeDeliveryModal();
-            loadOrders();
-        }
-
-        async function rejectOrderRecord(orderId) {
-            await _supabase.from('orders').update({ status: 'rejected', delivery_data: 'Rejected: Invalid TrxID or Payment Mismatch' }).eq('id', orderId);
-            logAdminAction(`Rejected order #${orderId}`);
-            showAdminToast('Rejected', 'Order marked as rejected.', '✕');
-            loadOrders();
-        }
-
-        async function deleteOrderRecord(id) {
-            await _supabase.from('orders').delete().eq('id', id);
-            logAdminAction(`Deleted order #${id}`);
-            showAdminToast('Deleted', 'Order record removed.', '🗑️');
-            loadOrders();
         }
 
         async function publishSiteAnnouncement() {
@@ -1780,123 +2195,54 @@
             await _supabase.from('announcements').update({ is_active: false }).eq('is_active', true);
             await _supabase.from('announcements').insert([{ message: msg, is_active: true }]);
             document.getElementById('siteBannerInput').value = '';
-            logAdminAction(`Published global banner: "${msg}"`);
             showAdminToast('Published', 'Live notice banner updated.', '📢');
         }
 
         async function disableSiteAnnouncement() {
             await _supabase.from('announcements').update({ is_active: false }).eq('is_active', true);
-            logAdminAction('Disabled global site notice banner');
             showAdminToast('Disabled', 'Notice banner hidden.', '✓');
-        }
-
-        function isCouponExpired(coupon) {
-            if (!coupon || !coupon.expires_at) return false;
-            return new Date(coupon.expires_at).getTime() < Date.now();
-        }
-
-        function isCouponLimitReached(coupon) {
-            if (!coupon || !coupon.max_uses) return false;
-            return (Number(coupon.used_count) || 0) >= Number(coupon.max_uses);
         }
 
         async function loadMasterCoupons() {
             const tbody = document.getElementById('masterCouponsTbody');
             const { data } = await _supabase.from('coupons').select('*').order('created_at', { ascending: false });
             allCoupons = data || [];
-            const activeValidCount = allCoupons.filter(c => c.is_active && !isCouponExpired(c) && !isCouponLimitReached(c)).length;
-            document.getElementById('statActiveCoupons').textContent = String(activeValidCount);
-
             if (!tbody) return;
             if (allCoupons.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-500 dark:text-gray-400">No promo codes yet. Add one above.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-500 dark:text-gray-400">No promo codes yet.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = allCoupons.map(c => {
-                const expired = isCouponExpired(c);
-                const maxed = isCouponLimitReached(c);
-                const used = Number(c.used_count) || 0;
-                const usageText = c.max_uses ? `${used}/${c.max_uses} uses` : `${used} uses`;
-                const expiryText = c.expires_at ? new Date(c.expires_at).toLocaleDateString() : 'No expiry';
-
-                let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 text-slate-600 dark:bg-gray-700 dark:text-gray-400">PAUSED</span>`;
-                if (expired) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">EXPIRED</span>`;
-                } else if (maxed) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">LIMIT REACHED</span>`;
-                } else if (c.is_active) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">ACTIVE</span>`;
-                }
-
-                return `
-                    <tr class="row-hover">
-                        <td class="py-2.5 px-3 font-mono font-bold text-[#1A73E8] dark:text-indigo-300 click-copy" data-copy="${escapeHtml(c.code)}" onclick="copyFromAttr(this)">${escapeHtml(c.code)}</td>
-                        <td class="py-2.5 px-3 font-mono text-slate-700 dark:text-gray-200">${escapeHtml(c.discount_pct)}% OFF</td>
-                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500 dark:text-gray-400">
-                            <div>${escapeHtml(usageText)}</div>
-                            <div>${escapeHtml(expiryText)}</div>
-                        </td>
-                        <td class="py-2.5 px-3">${statusBadge}</td>
-                        <td class="py-2.5 px-3 text-right space-x-1">
-                            <button type="button" onclick="toggleCouponStatus(${Number(c.id)}, ${!c.is_active})" class="px-2.5 py-1 rounded-lg chip-btn font-medium cursor-pointer">
-                                ${c.is_active ? 'Pause' : 'Activate'}
-                            </button>
-                            <button type="button" onclick="deleteMasterCoupon(${Number(c.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/15 dark:hover:bg-rose-600 text-rose-600 hover:text-white dark:text-rose-300 dark:hover:text-white font-medium cursor-pointer">
-                                Remove
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = allCoupons.map(c => `
+                <tr class="row-hover">
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#1A73E8] dark:text-indigo-300 click-copy" data-copy="${escapeHtml(c.code)}" onclick="copyFromAttr(this)">${escapeHtml(c.code)}</td>
+                    <td class="py-2.5 px-3 font-mono">${escapeHtml(c.discount_pct)}% OFF</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${Number(c.used_count) || 0}${c.max_uses ? '/' + c.max_uses : ''} uses</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${c.is_active ? 'ACTIVE' : 'PAUSED'}</span></td>
+                    <td class="py-2.5 px-3 text-right space-x-1">
+                        <button type="button" onclick="toggleCouponStatus(${Number(c.id)}, ${!c.is_active})" class="px-2.5 py-1 rounded-lg chip-btn cursor-pointer">${c.is_active ? 'Pause' : 'Activate'}</button>
+                        <button type="button" onclick="deleteMasterCoupon(${Number(c.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">Remove</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         async function createMasterCoupon(e) {
             e.preventDefault();
             const code = document.getElementById('masterCouponCode').value.trim().toUpperCase();
             const pct = parseFloat(document.getElementById('masterCouponPct').value);
-            const maxUsesRaw = document.getElementById('masterCouponMaxUses').value.trim();
-            const expiryRaw = document.getElementById('masterCouponExpiry').value;
-
-            const payload = {
-                code,
-                discount_pct: pct,
-                is_active: true,
-                used_count: 0,
-                max_uses: maxUsesRaw ? parseInt(maxUsesRaw, 10) : null,
-                expires_at: expiryRaw ? new Date(expiryRaw).toISOString() : null
-            };
-
-            let { error } = await _supabase.from('coupons').insert([payload]);
-
-            if (error && (error.message.includes('max_uses') || error.message.includes('expires_at') || error.message.includes('used_count'))) {
-                const fallbackRes = await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
-                error = fallbackRes.error;
-            }
-
-            if (error) {
-                showAdminToast('Error', error.message, '⚠️');
-            } else {
-                document.getElementById('masterCouponCode').value = '';
-                document.getElementById('masterCouponPct').value = '';
-                document.getElementById('masterCouponMaxUses').value = '';
-                document.getElementById('masterCouponExpiry').value = '';
-                logAdminAction(`Created promo code ${code} (${pct}% OFF)`);
-                showAdminToast('Promo Added', `${code} (${pct}% OFF) created.`, '🎟️');
-                loadMasterCoupons();
-            }
+            await _supabase.from('coupons').insert([{ code, discount_pct: pct, is_active: true }]);
+            e.target.reset();
+            showAdminToast('Promo Added', `${code} (${pct}% OFF) created.`, '🎟️');
+            loadMasterCoupons();
         }
 
         async function toggleCouponStatus(id, nextActive) {
             await _supabase.from('coupons').update({ is_active: nextActive }).eq('id', id);
-            logAdminAction(`${nextActive ? 'Activated' : 'Paused'} promo code #${id}`);
-            showAdminToast('Updated', nextActive ? 'Promo code activated.' : 'Promo code paused.', '✓');
             loadMasterCoupons();
         }
 
         async function deleteMasterCoupon(id) {
             await _supabase.from('coupons').delete().eq('id', id);
-            logAdminAction(`Removed promo code #${id}`);
-            showAdminToast('Removed', 'Promo code deleted.', '🗑️');
             loadMasterCoupons();
         }
 
@@ -1904,49 +2250,46 @@
             const box = document.getElementById('admin-reviews-list');
             const { data } = await _supabase.from('reviews').select('*').order('created_at', { ascending: false });
             const items = data || [];
+            if (!box) return;
             if (items.length === 0) {
-                box.innerHTML = `<p class="text-slate-500 dark:text-gray-400">No customer reviews submitted in database yet.</p>`;
+                box.innerHTML = `<p class="text-slate-500 dark:text-gray-400">No customer reviews yet.</p>`;
                 return;
             }
             box.innerHTML = items.map(r => `
                 <div class="p-3 rounded-xl sub-surface border flex justify-between items-start gap-3">
                     <div>
-                        <span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(r.name)}</span> <span class="text-amber-500 dark:text-amber-400">(${escapeHtml(r.rating)}★)</span>
+                        <span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(r.name)}</span> <span class="text-amber-500">(${escapeHtml(r.rating)}★)</span>
                         <p class="text-slate-600 dark:text-gray-300 mt-1">${escapeHtml(r.comment)}</p>
                     </div>
-                    <button type="button" onclick="deleteReview(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300 hover:bg-rose-600 hover:text-white text-[11px] font-medium shrink-0 cursor-pointer">Remove</button>
+                    <button type="button" onclick="deleteReview(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-[11px] cursor-pointer">Remove</button>
                 </div>
             `).join('');
         }
 
         async function deleteReview(id) {
             await _supabase.from('reviews').delete().eq('id', id);
-            logAdminAction(`Deleted review #${id}`);
-            showAdminToast('Removed', 'Review deleted.', '🗑️');
             loadReviewsModeration();
         }
 
         function renderRenewalSubscribers() {
             const box = document.getElementById('renewal-subscribers-list');
             if (!box) return;
-            const subs = allOrders.filter(o => o.status === 'approved' && !(o.product_name || '').startsWith('Agency Inquiry:'));
+            const subs = allOrders.filter(o => o.status === 'approved' || o.delivery_stage === 'delivered');
             if (subs.length === 0) {
-                box.innerHTML = `<p class="text-slate-500 dark:text-gray-400">No approved subscription orders yet.</p>`;
+                box.innerHTML = `<p class="text-slate-500 dark:text-gray-400">No delivered subscription orders yet.</p>`;
                 return;
             }
             box.innerHTML = subs.map(s => {
                 const rawPhone = (s.whatsapp || s.phone || '').replace(/[^0-9]/g, '');
                 const waPhone = rawPhone.startsWith('88') ? rawPhone : (rawPhone.startsWith('01') ? '88' + rawPhone : rawPhone);
-                const renewMsg = encodeURIComponent(`Hello ${s.customer_name || 'Valued Client'},\nYour GreatNexa subscription (${s.product_name}) renewal check-in! Reply anytime if you want to extend or upgrade your plan.`);
-                const waHref = sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${renewMsg}`);
+                const renewMsg = encodeURIComponent(`Hello ${s.customer_name || 'Valued Client'},\nYour GreatNexa subscription (${s.product_name}) renewal check-in! Reply anytime if you want to extend.`);
                 return `
                     <div class="p-3 rounded-xl sub-surface border flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(s.customer_name || 'Customer')}</span>
                             <span class="text-[#1A73E8] dark:text-indigo-300 block font-medium">${escapeHtml(s.product_name)} (${escapeHtml(s.price)})</span>
-                            <span class="text-[11px] text-slate-500 dark:text-gray-400 font-mono">Activated: ${escapeHtml(s.created_at ? new Date(s.created_at).toLocaleDateString() : 'Active')}</span>
                         </div>
-                        <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-600/20 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-emerald-200 dark:border-emerald-500/30 font-semibold transition">
+                        <a href="${escapeHtml(sanitizeExternalUrl(`https://wa.me/${waPhone}?text=${renewMsg}`))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-semibold transition">
                             💬 Send Reminder
                         </a>
                     </div>
@@ -1958,11 +2301,6 @@
             const canvas = document.getElementById('adminSalesChart');
             if (!canvas) return;
             const isDark = document.documentElement.classList.contains('dark');
-            const lineColor = isDark ? '#6366F1' : '#1A73E8';
-            const fillColor = isDark ? 'rgba(99, 102, 241, 0.14)' : 'rgba(26, 115, 232, 0.12)';
-            const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.06)';
-            const tickColor = isDark ? '#9CA3AF' : '#5F6368';
-
             const dateMap = {};
             allOrders.forEach(o => {
                 const d = o.created_at ? new Date(o.created_at).toLocaleDateString() : 'Today';
@@ -1983,10 +2321,10 @@
                 data: {
                     labels,
                     datasets: [{
-                        label: 'Orders & Inquiries',
+                        label: 'Orders',
                         data: values,
-                        borderColor: lineColor,
-                        backgroundColor: fillColor,
+                        borderColor: isDark ? '#6366F1' : '#1A73E8',
+                        backgroundColor: isDark ? 'rgba(99, 102, 241, 0.14)' : 'rgba(26, 115, 232, 0.12)',
                         fill: true,
                         tension: 0.35
                     }]
@@ -1994,31 +2332,21 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { grid: { color: gridColor }, ticks: { color: tickColor } },
-                        y: { grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 1 } }
-                    }
+                    plugins: { legend: { display: false } }
                 }
             });
         }
 
         function exportOrdersCSV() {
             if (!allOrders.length) return;
-            const rows = ['ID,Customer,City,Product,Price,Email,Phone,TrxID,Status,Date'];
+            const rows = ['ID,Customer,Product,Price,PaymentMethod,PaymentStatus,TrxID,DeliveryStage,Courier,Tracking,Phone,Email,Date'];
             allOrders.forEach(o => {
                 const safeCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
                 rows.push([
-                    safeCell(o.id),
-                    safeCell(o.customer_name),
-                    safeCell(o.city),
-                    safeCell(o.product_name),
-                    safeCell(o.price),
-                    safeCell(o.email),
-                    safeCell(o.whatsapp || o.phone),
-                    safeCell(o.trx_id),
-                    safeCell(o.status),
-                    safeCell(o.created_at)
+                    safeCell(o.id), safeCell(o.customer_name), safeCell(o.product_name),
+                    safeCell(o.price), safeCell(o.payment_method), safeCell(o.payment_status),
+                    safeCell(o.trx_id), safeCell(o.delivery_stage), safeCell(o.courier_name),
+                    safeCell(o.tracking_number), safeCell(o.whatsapp || o.phone), safeCell(o.email), safeCell(o.created_at)
                 ].join(','));
             });
             const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -2030,12 +2358,20 @@
             URL.revokeObjectURL(url);
         }
 
+        /* Realtime Subscription with Instant New Order Alert */
         function subscribeRealtime() {
             if (realtimeChannel) return;
             const badge = document.getElementById('realtimeStatusBadge');
             realtimeChannel = _supabase
                 .channel('master_admin_sync')
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, payload => {
+                    if (payload && payload.new) {
+                        pushLiveOrderAlert(enrichOrder(payload.new));
+                    }
+                    loadOrders();
+                })
+                .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, () => loadOrders())
+                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'orders' }, () => loadOrders())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadProducts())
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'coupons' }, () => loadMasterCoupons())
                 .subscribe(status => {
