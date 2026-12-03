@@ -113,80 +113,85 @@
         body {
             background-color: #050811;
             background-image:
-                radial-gradient(circle at 18% 28%, rgba(37, 99, 235, 0.13) 0%, transparent 45%),
-                radial-gradient(circle at 82% 52%, rgba(14, 165, 233, 0.11) 0%, transparent 48%),
-                radial-gradient(circle at 25% 78%, rgba(16, 185, 129, 0.09) 0%, transparent 45%);
+                radial-gradient(circle at 16% 24%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 82% 45%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 28% 78%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
             background-attachment: fixed;
             color: #F8FAFC;
             overflow-x: hidden;
         }
         .studio-hero-bg {
-            background-color: rgba(5, 8, 17, 0.65);
+            background-color: rgba(5, 8, 17, 0.55);
             background-image:
-                radial-gradient(circle at 74% 38%, rgba(14, 165, 233, 0.22) 0%, rgba(37, 99, 235, 0.12) 40%, transparent 68%),
-                radial-gradient(ellipse 55% 40% at 15% 15%, rgba(16, 185, 129, 0.11) 0%, transparent 65%),
+                radial-gradient(circle at 74% 38%, rgba(14, 165, 233, 0.24) 0%, rgba(37, 99, 235, 0.13) 40%, transparent 68%),
+                radial-gradient(ellipse 55% 40% at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 65%),
                 linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
         }
         .pedestal-stage {
-            background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(37, 99, 235, 0.12) 60%, transparent 100%);
-            box-shadow: 0 0 38px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(125, 211, 252, 0.5);
+            background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(56, 189, 248, 0.3) 0%, rgba(37, 99, 235, 0.14) 60%, transparent 100%);
+            box-shadow: 0 0 38px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(125, 211, 252, 0.55);
         }
-        /* Frosted Glassmorphism Cards with Crisp Contrast & Edge Highlight */
+
+        /* Always-Visible Crisp Glassmorphism Cards + Rich Hover Glow */
         .trust-pillar {
-            background: linear-gradient(145deg, rgba(24, 36, 64, 0.68) 0%, rgba(13, 20, 38, 0.78) 100%);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(150deg, rgba(28, 43, 76, 0.78) 0%, rgba(14, 22, 42, 0.88) 100%);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.78), 0 0 22px -6px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .trust-pillar:hover {
             transform: translateY(-4px);
-            background: linear-gradient(145deg, rgba(30, 46, 80, 0.78) 0%, rgba(16, 25, 48, 0.85) 100%);
-            border-color: rgba(56, 189, 248, 0.55);
-            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            background: linear-gradient(150deg, rgba(35, 54, 94, 0.88) 0%, rgba(17, 27, 50, 0.94) 100%);
+            border-color: rgba(56, 189, 248, 0.72);
+            box-shadow: 0 20px 42px -10px rgba(14, 165, 233, 0.34), 0 0 28px -4px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.32);
         }
+
         .neo-card {
-            background: linear-gradient(155deg, rgba(22, 33, 58, 0.66) 0%, rgba(12, 18, 34, 0.82) 100%);
-            backdrop-filter: blur(18px) saturate(155%);
-            -webkit-backdrop-filter: blur(18px) saturate(155%);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(155deg, rgba(26, 40, 72, 0.78) 0%, rgba(13, 20, 38, 0.9) 100%);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .neo-card:hover {
             transform: translateY(-6px);
-            background: linear-gradient(155deg, rgba(28, 43, 74, 0.76) 0%, rgba(15, 23, 42, 0.88) 100%);
-            border-color: rgba(56, 189, 248, 0.58);
-            box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(125, 211, 252, 0.32);
+            background: linear-gradient(155deg, rgba(34, 52, 92, 0.88) 0%, rgba(16, 26, 48, 0.95) 100%);
+            border-color: rgba(56, 189, 248, 0.75);
+            box-shadow: 0 24px 50px -10px rgba(37, 99, 235, 0.42), 0 0 32px -4px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(125, 211, 252, 0.38);
         }
+
         .cat-tile {
-            background: linear-gradient(150deg, rgba(22, 33, 58, 0.62) 0%, rgba(13, 19, 36, 0.78) 100%);
-            backdrop-filter: blur(14px) saturate(145%);
-            -webkit-backdrop-filter: blur(14px) saturate(145%);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            transition: all 0.3s ease;
+            background: linear-gradient(150deg, rgba(26, 40, 72, 0.75) 0%, rgba(14, 21, 40, 0.88) 100%);
+            backdrop-filter: blur(16px) saturate(155%);
+            -webkit-backdrop-filter: blur(16px) saturate(155%);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.72), 0 0 18px -6px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: all 0.28s ease;
         }
         .cat-tile:hover {
-            background: linear-gradient(150deg, rgba(30, 45, 78, 0.78) 0%, rgba(18, 27, 50, 0.86) 100%);
-            border-color: rgba(56, 189, 248, 0.58);
-            box-shadow: 0 18px 34px -8px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            background: linear-gradient(150deg, rgba(34, 52, 92, 0.88) 0%, rgba(18, 28, 52, 0.94) 100%);
+            border-color: rgba(56, 189, 248, 0.72);
+            box-shadow: 0 18px 36px -8px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
             transform: translateY(-4px);
         }
+
         .glass-panel {
-            background: linear-gradient(150deg, rgba(22, 33, 58, 0.65) 0%, rgba(12, 18, 34, 0.82) 100%);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
-            border: 1px solid rgba(148, 163, 184, 0.24);
-            box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            background: linear-gradient(150deg, rgba(26, 40, 72, 0.78) 0%, rgba(13, 20, 38, 0.9) 100%);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.82), 0 0 26px -6px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
+
         .reveal-up {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-up.is-visible {
             opacity: 1;
@@ -208,7 +213,7 @@
                 <span class="text-white/15">|</span>
                 <button type="button" onclick="toggleCustomerTracker()" class="text-brandCyan hover:text-white transition-colors cursor-pointer">Track Order</button>
                 <span class="text-white/15">|</span>
-                <button type="button" onclick="openQuoteModal('General Support & Inquiry')" class="hover:text-white transition-colors cursor-pointer">Support Desk</button>
+                <button type="button" onclick="openSupportModal()" class="hover:text-white transition-colors cursor-pointer">Support Desk</button>
                 <span class="text-white/15">|</span>
                 <a href="/terminal/" class="text-brandEmerald hover:underline font-bold">Quant Terminal ↗</a>
             </div>
@@ -245,7 +250,7 @@
                 <button type="button" onclick="toggleCustomerTracker()" class="px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-slate-200 text-xs font-semibold transition-all cursor-pointer">
                     Track Order
                 </button>
-                <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-brandCyan hover:text-slate-950 text-xs font-extrabold shadow-lg transition-all cursor-pointer">
+                <button type="button" onclick="openAgencyModal('Custom Website & E-Commerce')" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-brandCyan hover:text-slate-950 text-xs font-extrabold shadow-lg transition-all cursor-pointer">
                     Start a Project →
                 </button>
             </div>
@@ -265,24 +270,23 @@
             <a href="/about/" class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10">About GreatNexa</a>
             <button type="button" onclick="toggleCustomerTracker()" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-brandCyan hover:bg-white/10 cursor-pointer">Track My Order</button>
             <div class="pt-2">
-                <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="w-full py-3 rounded-xl bg-white text-slate-950 text-sm font-extrabold shadow-md cursor-pointer">
+                <button type="button" onclick="openAgencyModal('Custom Website & E-Commerce')" class="w-full py-3 rounded-xl bg-white text-slate-950 text-sm font-extrabold shadow-md cursor-pointer">
                     Book Free Consultation
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION: ARCHITECTURAL CARBON-OBSIDIAN STUDIO SHOWCASE -->
+    <!-- HERO SECTION -->
     <section class="studio-hero-bg pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-white/[0.1] relative overflow-hidden">
-        <!-- Bottom Fade Mask for Seamless Grid Integration -->
         <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050811] to-transparent pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 
-                <!-- Left Column: Crisp Editorial Typography (6 Cols) -->
+                <!-- Left Column -->
                 <div class="lg:col-span-6 relative z-20">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md mb-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-sky-400/25 backdrop-blur-md mb-6">
                         <span class="w-2 h-2 rounded-full bg-brandCyan"></span>
                         <span class="font-mono text-[11px] font-bold tracking-[0.15em] text-slate-200 uppercase">
                             DIGITAL ENGINEERING &amp; AI LAB
@@ -300,7 +304,7 @@
 
                     <!-- Pill CTA Group -->
                     <div class="flex flex-wrap items-center gap-3.5 mb-9">
-                        <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-7 py-3.5 rounded-full bg-brandBlue hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/35 transition-all inline-flex items-center gap-2.5 group cursor-pointer">
+                        <button type="button" onclick="openAgencyModal('Custom Website & E-Commerce')" class="px-7 py-3.5 rounded-full bg-brandBlue hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/35 transition-all inline-flex items-center gap-2.5 group cursor-pointer">
                             <span>Hire Agency</span>
                             <span class="group-hover:translate-x-1 transition-transform">→</span>
                         </button>
@@ -329,7 +333,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: 3D Holographic Studio Core on Sleek Pedestal (6 Cols) -->
+                <!-- Right Column: 3D Holographic Studio Core -->
                 <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
                     <div class="w-full max-w-[540px] mx-auto relative">
                         <div class="flex items-center justify-between px-3 mb-1">
@@ -337,10 +341,8 @@
                             <span class="text-[10px] font-mono text-slate-400">Drag / Touch to Rotate</span>
                         </div>
 
-                        <!-- 3D WebGL Canvas -->
                         <div id="hero-3d-stage" class="w-full h-[340px] sm:h-[390px] cursor-grab active:cursor-grabbing relative z-10"></div>
 
-                        <!-- Sleek Glowing Disc Pedestal -->
                         <div class="relative -mt-7 mx-auto w-64 sm:w-80 h-7 flex items-center justify-center pointer-events-none z-0">
                             <div class="w-full h-full rounded-[100%] pedestal-stage border border-sky-400/45 bg-[#080E1C]/90"></div>
                             <div class="absolute w-44 sm:w-56 h-2.5 rounded-[100%] border border-brandCyan/65 blur-[1px]"></div>
@@ -351,12 +353,10 @@
 
             <!-- 4-COLUMN TRUST PILLAR CARDS -->
             <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 relative z-20">
-                
-                <!-- Pillar 1 -->
                 <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden group">
                     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brandBlue to-brandCyan pointer-events-none"></div>
                     <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/35 text-brandCyan flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/40 text-brandCyan flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </div>
                         <div>
@@ -367,11 +367,10 @@
                     </div>
                 </div>
 
-                <!-- Pillar 2 -->
                 <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden group">
                     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500 to-teal-300 pointer-events-none"></div>
                     <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-brandEmerald flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-brandEmerald flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         </div>
                         <div>
@@ -382,11 +381,10 @@
                     </div>
                 </div>
 
-                <!-- Pillar 3 -->
                 <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden group">
                     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 to-yellow-300 pointer-events-none"></div>
                     <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/35 text-brandAmber flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 text-brandAmber flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                         </div>
                         <div>
@@ -397,11 +395,10 @@
                     </div>
                 </div>
 
-                <!-- Pillar 4 -->
                 <div class="trust-pillar rounded-2xl p-5 relative overflow-hidden group">
                     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-400 to-blue-500 pointer-events-none"></div>
                     <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/35 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-400/40 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         </div>
                         <div>
@@ -411,7 +408,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -425,54 +421,48 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                <!-- Cat 1 -->
                 <a href="#services" class="cat-tile rounded-2xl p-3.5 text-center group cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/10">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/15">
                         <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/0F172A/38BDF8?text=Web+Platforms'" alt="Web Platforms" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-white group-hover:text-brandCyan block">Web Platforms</span>
                     <span class="text-[10px] text-slate-300">Portals &amp; E-Com</span>
                 </a>
 
-                <!-- Cat 2 -->
                 <a href="#store" onclick="filterProductsByCat('n8n')" class="cat-tile rounded-2xl p-3.5 text-center group cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/10">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/15">
                         <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/064E3B/34D399?text=n8n+AI+Flows'" alt="n8n AI Flows" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-white group-hover:text-emerald-300 block">n8n AI Flows</span>
                     <span class="text-[10px] text-slate-300">JSON Workflows</span>
                 </a>
 
-                <!-- Cat 3 -->
                 <a href="#store" onclick="filterProductsByCat('pdf')" class="cat-tile rounded-2xl p-3.5 text-center group cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/10">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/15">
                         <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/1E1B4B/FBBF24?text=PDF+Playbooks'" alt="PDF Playbooks" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-white group-hover:text-amber-300 block">PDF Playbooks</span>
                     <span class="text-[10px] text-slate-300">CAD, AI &amp; Quant</span>
                 </a>
 
-                <!-- Cat 4 -->
                 <a href="#bundles" class="cat-tile rounded-2xl p-3.5 text-center group cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/10">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/15">
                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/172554/60A5FA?text=Value+Bundles'" alt="Agency Bundles" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-white group-hover:text-sky-300 block">Agency Bundles</span>
                     <span class="text-[10px] text-slate-300">Save Up to 60%</span>
                 </a>
 
-                <!-- Cat 5 -->
                 <a href="#store" onclick="filterProductsByCat('tools')" class="cat-tile rounded-2xl p-3.5 text-center group cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/10">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-white/15">
                         <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/312E81/A5B4FC?text=JSX+Scripts'" alt="JSX Scripts" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-white group-hover:text-indigo-300 block">JSX Scripts</span>
                     <span class="text-[10px] text-slate-300">Illustrator &amp; Bots</span>
                 </a>
 
-                <!-- Cat 6 -->
-                <a href="/terminal/" class="cat-tile rounded-2xl p-3.5 text-center group border-emerald-400/35 cursor-pointer">
-                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-emerald-500/20">
+                <a href="/terminal/" class="cat-tile rounded-2xl p-3.5 text-center group border-emerald-400/45 cursor-pointer">
+                    <div class="h-24 rounded-xl overflow-hidden mb-3 bg-slate-900 relative border border-emerald-500/25">
                         <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/064E3B/34D399?text=Quant+Terminal'" alt="Quant Terminal" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <span class="font-display font-bold text-xs text-emerald-300 block">Quant Terminal</span>
@@ -514,14 +504,14 @@
                         </div>
                     </div>
                     <div class="px-6 pb-6 relative z-10">
-                        <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="w-full py-3.5 rounded-xl bg-white/15 hover:bg-brandBlue border border-white/15 text-white font-bold text-xs transition-all cursor-pointer">
+                        <button type="button" onclick="openAgencyModal('Custom Website & E-Commerce')" class="w-full py-3.5 rounded-xl bg-white/15 hover:bg-brandBlue border border-sky-400/25 text-white font-bold text-xs transition-all cursor-pointer">
                             Request Web Proposal →
                         </button>
                     </div>
                 </div>
 
-                <!-- Service 2 (Most Requested) -->
-                <div class="neo-card rounded-3xl overflow-hidden flex flex-col justify-between border-sky-400/50 group">
+                <!-- Service 2 -->
+                <div class="neo-card rounded-3xl overflow-hidden flex flex-col justify-between border-sky-400/55 group">
                     <div>
                         <div class="h-48 relative overflow-hidden bg-slate-900">
                             <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/064E3B/34D399?text=n8n+AI+Automation'" alt="n8n & AI Business Automation" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
@@ -540,7 +530,7 @@
                         </div>
                     </div>
                     <div class="px-6 pb-6 relative z-10">
-                        <button type="button" onclick="openQuoteModal('Custom n8n & AI Agent Setup')" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition-all cursor-pointer">
+                        <button type="button" onclick="openAgencyModal('Custom n8n & AI Agent Setup')" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition-all cursor-pointer">
                             Automate Your Workflow →
                         </button>
                     </div>
@@ -566,7 +556,7 @@
                         </div>
                     </div>
                     <div class="px-6 pb-6 relative z-10">
-                        <button type="button" onclick="openQuoteModal('Bespoke Tools, Bots & Scripts')" class="w-full py-3.5 rounded-xl bg-white/15 hover:bg-brandBlue border border-white/15 text-white font-bold text-xs transition-all cursor-pointer">
+                        <button type="button" onclick="openAgencyModal('Bespoke Tools, Bots & Scripts')" class="w-full py-3.5 rounded-xl bg-white/15 hover:bg-brandBlue border border-sky-400/25 text-white font-bold text-xs transition-all cursor-pointer">
                             Order Custom Tool →
                         </button>
                     </div>
@@ -586,7 +576,7 @@
 
                 <!-- Live Search Input -->
                 <div class="relative w-full lg:w-80">
-                    <input type="text" id="product-search" onkeyup="applyFilters()" placeholder="Search PDFs, n8n flows, POS, scripts..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.07] backdrop-blur-md border border-white/20 text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brandCyan transition-all">
+                    <input type="text" id="product-search" onkeyup="applyFilters()" placeholder="Search PDFs, n8n flows, POS, scripts..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.08] backdrop-blur-md border border-sky-400/30 text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-brandCyan transition-all">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
             </div>
@@ -594,9 +584,9 @@
             <!-- Category Filter Pills -->
             <div class="flex flex-wrap items-center gap-2.5 mb-8">
                 <button type="button" data-filter="all" onclick="filterProducts('all', this)" class="filter-btn px-4 py-2 rounded-full bg-brandBlue text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all cursor-pointer">All Assets</button>
-                <button type="button" data-filter="pdf" onclick="filterProducts('pdf', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.07] text-slate-200 border border-white/15 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">PDF Playbooks</button>
-                <button type="button" data-filter="n8n" onclick="filterProducts('n8n', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.07] text-slate-200 border border-white/15 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">n8n Workflows</button>
-                <button type="button" data-filter="tools" onclick="filterProducts('tools', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.07] text-slate-200 border border-white/15 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">Apps &amp; Scripts</button>
+                <button type="button" data-filter="pdf" onclick="filterProducts('pdf', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.08] text-slate-200 border border-sky-400/25 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">PDF Playbooks</button>
+                <button type="button" data-filter="n8n" onclick="filterProducts('n8n', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.08] text-slate-200 border border-sky-400/25 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">n8n Workflows</button>
+                <button type="button" data-filter="tools" onclick="filterProducts('tools', this)" class="filter-btn px-4 py-2 rounded-full bg-white/[0.08] text-slate-200 border border-sky-400/25 hover:border-brandCyan text-xs font-bold transition-all cursor-pointer">Apps &amp; Scripts</button>
             </div>
 
             <!-- 8-Product Clean Responsive Grid -->
@@ -623,7 +613,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳490 <span class="text-xs font-normal text-slate-300">/ $5</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('Industrial CAD & Vector Mastery PDF', 'Illustrated PDF Guide', '৳490 / $5', '120+ page step-by-step PDF manual covering precision CAD drafting, packaging dielines, and print-ready vector prep.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('Industrial CAD & Vector Mastery PDF', 'Illustrated PDF Guide', '৳490 / $5', '120+ page step-by-step PDF manual covering precision CAD drafting, packaging dielines, and print-ready vector prep.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('Industrial CAD & Vector Mastery PDF', '৳490 / $5')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Buy PDF</button>
@@ -652,7 +642,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳1,290 <span class="text-xs font-normal text-slate-300">/ $12</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('WhatsApp & FB AI Auto-Order Bot', 'n8n JSON + Setup Guide', '৳1,290 / $12', 'Importable n8n JSON template with Gemini AI sales agent prompt, memory buffer, and Google Sheets order logging.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('WhatsApp & FB AI Auto-Order Bot', 'n8n JSON + Setup Guide', '৳1,290 / $12', 'Importable n8n JSON template with Gemini AI sales agent prompt, memory buffer, and Google Sheets order logging.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('WhatsApp & FB AI Auto-Order Bot', '৳1,290 / $12')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Get Flow</button>
@@ -681,7 +671,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳390 <span class="text-xs font-normal text-slate-300">/ $4</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('AI Mastery & Prompt Engineering Vault', 'PDF Playbook + Prompt Library', '৳390 / $4', '250+ structured system prompts for business automation, AI agents, marketing funnels, and rapid prototyping.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('AI Mastery & Prompt Engineering Vault', 'PDF Playbook + Prompt Library', '৳390 / $4', '250+ structured system prompts for business automation, AI agents, marketing funnels, and rapid prototyping.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('AI Mastery & Prompt Engineering Vault', '৳390 / $4')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Buy PDF</button>
@@ -710,7 +700,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳990 <span class="text-xs font-normal text-slate-300">/ $9</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('Telegram OCR Invoice & Bill Tracker', 'n8n Workflow + Sheet Template', '৳990 / $9', 'Includes n8n workflow JSON, Gemini Vision OCR prompt setup, and pre-formatted Google Sheets expense tracker.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('Telegram OCR Invoice & Bill Tracker', 'n8n Workflow + Sheet Template', '৳990 / $9', 'Includes n8n workflow JSON, Gemini Vision OCR prompt setup, and pre-formatted Google Sheets expense tracker.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('Telegram OCR Invoice & Bill Tracker', '৳990 / $9')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Get Flow</button>
@@ -739,7 +729,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳590 <span class="text-xs font-normal text-slate-300">/ $6</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('Quant Momentum & ATR Risk Handbook', 'Illustrated Strategy PDF', '৳590 / $6', 'Complete PDF manual covering ATR volatility stops, avoiding false breakouts, and capital protection.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('Quant Momentum & ATR Risk Handbook', 'Illustrated Strategy PDF', '৳590 / $6', 'Complete PDF manual covering ATR volatility stops, avoiding false breakouts, and capital protection.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('Quant Momentum & ATR Risk Handbook', '৳590 / $6')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Buy PDF</button>
@@ -768,7 +758,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳890 <span class="text-xs font-normal text-slate-300">/ $8</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('AI Blog & Social Auto-Publisher', 'n8n JSON + Prompt Nodes', '৳890 / $8', 'Turn a list of keywords in Google Sheets into formatted SEO articles and social media posts automatically.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('AI Blog & Social Auto-Publisher', 'n8n JSON + Prompt Nodes', '৳890 / $8', 'Turn a list of keywords in Google Sheets into formatted SEO articles and social media posts automatically.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('AI Blog & Social Auto-Publisher', '৳890 / $8')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Get Flow</button>
@@ -797,7 +787,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳1,490 <span class="text-xs font-normal text-slate-300">/ $14</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('Automated Billing & Sealed Invoice App', 'Full HTML/JS Source + Assets', '৳1,490 / $14', 'Single-file billing & invoice generator customizable with your own brand logo, seal, and signature PNGs.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('Automated Billing & Sealed Invoice App', 'Full HTML/JS Source + Assets', '৳1,490 / $14', 'Single-file billing & invoice generator customizable with your own brand logo, seal, and signature PNGs.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('Automated Billing & Sealed Invoice App', '৳1,490 / $14')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Buy Tool</button>
@@ -826,7 +816,7 @@
                             <span class="font-display text-lg font-extrabold text-white">৳790 <span class="text-xs font-normal text-slate-300">/ $7</span></span>
                         </div>
                         <div class="flex gap-1.5">
-                            <button type="button" onclick="openProductPreview('Illustrator Packaging & Dieline Scripts', 'JSX Scripts + Install Guide', '৳790 / $7', 'Time-saving Adobe Illustrator automation scripts built for packaging designers and print shops.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                            <button type="button" onclick="openProductPreview('Illustrator Packaging & Dieline Scripts', 'JSX Scripts + Install Guide', '৳790 / $7', 'Time-saving Adobe Illustrator automation scripts built for packaging designers and print shops.')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" onclick="openHomeCheckout('Illustrator Packaging & Dieline Scripts', '৳790 / $7')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">Buy Script</button>
@@ -836,7 +826,6 @@
 
             </div>
 
-            <!-- Empty Search Notice -->
             <div id="no-products-msg" class="hidden text-center py-12 glass-panel rounded-2xl mt-6">
                 <p class="text-slate-300 text-sm">No matching digital assets found. Try searching for "PDF", "n8n", "POS", or "Script".</p>
             </div>
@@ -847,10 +836,9 @@
     <section class="py-12 border-b border-white/[0.08] reveal-up">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Left Banner -->
-                <div class="rounded-3xl bg-gradient-to-r from-[#231B59]/85 via-[#16224C]/85 to-[#0F1830]/90 backdrop-blur-xl border border-indigo-400/35 shadow-xl shadow-indigo-950/40 p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                <div class="rounded-3xl bg-gradient-to-r from-[#231B59]/90 via-[#16224C]/90 to-[#0F1830]/95 backdrop-blur-xl border border-indigo-400/40 shadow-xl shadow-indigo-950/45 p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
                     <div class="relative z-10">
-                        <span class="px-2.5 py-1 rounded-md bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-[10px] font-extrabold uppercase">LIMITED AGENCY OFFER</span>
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-500/30 border border-indigo-400/35 text-indigo-200 text-[10px] font-extrabold uppercase">LIMITED AGENCY OFFER</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-3 mb-2">UP TO 60% OFF</h3>
                         <p class="text-xs text-slate-200 mb-5 max-w-xs">All-in-One Creator &amp; Agency Bundles with instant JSON &amp; PDF access.</p>
                         <a href="#bundles" class="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs inline-flex items-center gap-2 transition-all shadow-lg shadow-indigo-600/30">
@@ -861,13 +849,12 @@
                     <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" onerror="this.style.display='none'" alt="AI Bundle" class="w-40 h-32 object-cover rounded-2xl border border-white/20 shadow-xl shrink-0">
                 </div>
 
-                <!-- Right Banner -->
-                <div class="rounded-3xl bg-gradient-to-r from-[#0B3945]/85 via-[#102642]/85 to-[#0F1830]/90 backdrop-blur-xl border border-cyan-400/35 shadow-xl shadow-cyan-950/40 p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                <div class="rounded-3xl bg-gradient-to-r from-[#0B3945]/90 via-[#102642]/90 to-[#0F1830]/95 backdrop-blur-xl border border-cyan-400/40 shadow-xl shadow-cyan-950/45 p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
                     <div class="relative z-10">
-                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-[10px] font-extrabold uppercase">AUTOMATE TOGETHER</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 text-[10px] font-extrabold uppercase">AUTOMATE TOGETHER</span>
                         <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-3 mb-2">24/7 AI AGENTS</h3>
                         <p class="text-xs text-slate-200 mb-5 max-w-xs">Connect WhatsApp, Facebook &amp; Telegram to Gemini AI with zero manual typing.</p>
-                        <button type="button" onclick="openQuoteModal('Custom n8n & AI Agent Setup')" class="px-5 py-2.5 rounded-full bg-brandCyan hover:bg-sky-300 text-slate-950 font-extrabold text-xs inline-flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer">
+                        <button type="button" onclick="openAgencyModal('Custom n8n & AI Agent Setup')" class="px-5 py-2.5 rounded-full bg-brandCyan hover:bg-sky-300 text-slate-950 font-extrabold text-xs inline-flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer">
                             <span>Book AI Setup</span>
                             <span>→</span>
                         </button>
@@ -895,24 +882,23 @@
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="font-display text-xl font-extrabold text-white">Agency n8n AI Workflow Mega Pack</h3>
-                            <span class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-brandCyan text-[10px] font-extrabold">SAVE 60%</span>
+                            <span class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/35 text-brandCyan text-[10px] font-extrabold">SAVE 60%</span>
                         </div>
                         <p class="text-xs text-slate-300 mb-5">Everything you need to automate orders, receipts &amp; content 24/7.</p>
 
-                        <!-- Visual Equation: Item 1 + Item 2 + Item 3 -->
                         <div class="grid grid-cols-11 items-center gap-2 p-4 rounded-2xl bg-white/[0.06] border border-white/15 mb-6 text-center">
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=200&q=80" alt="WA Bot" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=200&q=80" alt="WA Bot" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">WA/FB Bot</span>
                             </div>
                             <div class="col-span-1 font-display font-extrabold text-brandCyan text-base">+</div>
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=200&q=80" alt="OCR Tracker" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=200&q=80" alt="OCR Tracker" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">OCR Tracker</span>
                             </div>
                             <div class="col-span-1 font-display font-extrabold text-brandCyan text-base">+</div>
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=200&q=80" alt="Prompt Vault" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=200&q=80" alt="Prompt Vault" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">AI Vault PDF</span>
                             </div>
                         </div>
@@ -932,24 +918,23 @@
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="font-display text-xl font-extrabold text-white">Complete PDF &amp; Design Scripts Vault</h3>
-                            <span class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/30 text-amber-300 text-[10px] font-extrabold">SAVE 55%</span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/35 text-amber-300 text-[10px] font-extrabold">SAVE 55%</span>
                         </div>
                         <p class="text-xs text-slate-300 mb-5">All 3 illustrated engineering PDFs + Adobe Illustrator Packaging JSX scripts.</p>
 
-                        <!-- Visual Equation: Item 1 + Item 2 + Item 3 -->
                         <div class="grid grid-cols-11 items-center gap-2 p-4 rounded-2xl bg-white/[0.06] border border-white/15 mb-6 text-center">
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=200&q=80" alt="CAD PDF" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=200&q=80" alt="CAD PDF" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">CAD Mastery</span>
                             </div>
                             <div class="col-span-1 font-display font-extrabold text-amber-400 text-base">+</div>
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=200&q=80" alt="Quant PDF" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=200&q=80" alt="Quant PDF" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">Quant ATR</span>
                             </div>
                             <div class="col-span-1 font-display font-extrabold text-amber-400 text-base">+</div>
                             <div class="col-span-3">
-                                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=200&q=80" alt="JSX Scripts" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/10">
+                                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=200&q=80" alt="JSX Scripts" class="w-full h-14 object-cover rounded-lg mb-1.5 border border-white/15">
                                 <span class="text-[10px] font-semibold text-slate-200 block truncate">JSX Scripts</span>
                             </div>
                         </div>
@@ -960,7 +945,7 @@
                             <span class="font-display text-2xl font-extrabold text-white">৳1,490 <span class="text-xs font-normal text-slate-300">/ $15</span></span>
                             <span class="text-xs text-slate-400 line-through ml-2">৳4,540</span>
                         </div>
-                        <button type="button" onclick="openHomeCheckout('Complete PDF & Design Scripts Vault', '৳1,490 / $15')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-brandBlue border border-white/15 text-white font-bold text-xs transition-all cursor-pointer">Get Full Vault →</button>
+                        <button type="button" onclick="openHomeCheckout('Complete PDF & Design Scripts Vault', '৳1,490 / $15')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-brandBlue border border-sky-400/25 text-white font-bold text-xs transition-all cursor-pointer">Get Full Vault →</button>
                     </div>
                 </div>
             </div>
@@ -972,14 +957,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 
-                <!-- Left: Live Production Case Studies (7 Cols) -->
+                <!-- Left: Live Production Case Studies -->
                 <div class="lg:col-span-7">
                     <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandCyan">Verified Portfolio</span>
                     <h2 class="font-display text-3xl font-extrabold text-white mt-1.5 mb-3">Live Platforms Built by GreatNexa</h2>
                     <p class="text-xs sm:text-sm text-slate-300 mb-7">Inspect live production websites engineered for technical institutes and industrial workshops.</p>
 
                     <div class="space-y-5">
-                        <!-- Case Study 1 -->
                         <div class="neo-card rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
                             <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/0F172A/38BDF8?text=IPTI+BD+Portal'" alt="IPTI BD Portal" class="w-full sm:w-40 h-28 object-cover rounded-xl shrink-0 border border-white/15">
                             <div class="flex-1">
@@ -993,7 +977,6 @@
                             </div>
                         </div>
 
-                        <!-- Case Study 2 -->
                         <div class="neo-card rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
                             <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x300/312E81/FBBF24?text=Arif+Engineering'" alt="Arif Engineering Workshop" class="w-full sm:w-40 h-28 object-cover rounded-xl shrink-0 border border-white/15">
                             <div class="flex-1">
@@ -1009,11 +992,11 @@
                     </div>
                 </div>
 
-                <!-- Right: Interactive Instant Project Cost Estimator (5 Cols) -->
+                <!-- Right: Interactive Instant Project Cost Estimator -->
                 <div class="lg:col-span-5">
-                    <div class="glass-panel rounded-3xl border-sky-400/35 p-6 sm:p-7">
+                    <div class="glass-panel rounded-3xl border-sky-400/40 p-6 sm:p-7">
                         <div class="flex items-center justify-between mb-3">
-                            <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-brandCyan text-[10px] font-bold uppercase">Instant Estimator</span>
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/35 text-brandCyan text-[10px] font-bold uppercase">Instant Estimator</span>
                             <span class="text-xs text-slate-300">Transparent Pricing</span>
                         </div>
                         <h3 class="font-display text-xl font-extrabold text-white mb-1.5">Calculate Your Project Cost</h3>
@@ -1034,14 +1017,14 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-200 mb-2">2. Optional Add-Ons</label>
                                 <div class="space-y-2 text-xs">
-                                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-brandCyan cursor-pointer">
+                                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.06] border border-white/15 hover:border-brandCyan cursor-pointer">
                                         <span class="flex items-center gap-2 text-slate-200">
                                             <input type="checkbox" id="addon-ai" onchange="updateEstimate()" class="rounded text-brandBlue">
                                             Gemini AI Smart Chatbot
                                         </span>
                                         <span class="font-bold text-white">+৳2,500</span>
                                     </label>
-                                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-brandCyan cursor-pointer">
+                                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.06] border border-white/15 hover:border-brandCyan cursor-pointer">
                                         <span class="flex items-center gap-2 text-slate-200">
                                             <input type="checkbox" id="addon-pay" onchange="updateEstimate()" class="rounded text-brandBlue">
                                             bKash / Nagad / Crypto Checkout
@@ -1051,8 +1034,7 @@
                                 </div>
                             </div>
 
-                            <!-- Calculated Output -->
-                            <div class="p-4 rounded-2xl bg-gradient-to-r from-brandBlue/25 to-emerald-500/20 border border-sky-400/35 flex items-center justify-between">
+                            <div class="p-4 rounded-2xl bg-gradient-to-r from-brandBlue/25 to-emerald-500/20 border border-sky-400/40 flex items-center justify-between">
                                 <div>
                                     <span class="text-[10px] uppercase tracking-wider text-brandCyan block">Estimated Investment</span>
                                     <span id="calc-total" class="font-display text-2xl font-extrabold text-white">৳8,500</span>
@@ -1064,7 +1046,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="lockEstimateQuote()" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition-all cursor-pointer">
+                            <button type="button" onclick="openEstimateBookingModal()" class="w-full py-3.5 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition-all cursor-pointer">
                                 Lock Estimate &amp; Book Consultation →
                             </button>
                         </div>
@@ -1078,23 +1060,22 @@
     <!-- GREATNEXA SHIELD+ GUARANTEE BANNER + REVIEWS -->
     <section class="py-16 border-b border-white/[0.08] reveal-up">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-r from-[#112452]/85 via-[#162756]/85 to-[#0F1830]/90 backdrop-blur-xl border border-sky-400/35 shadow-2xl p-8 sm:p-10 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="rounded-3xl bg-gradient-to-r from-[#112452]/90 via-[#162756]/90 to-[#0F1830]/95 backdrop-blur-xl border border-sky-400/40 shadow-2xl p-8 sm:p-10 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div class="max-w-xl">
                     <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandCyan">GREATNEXA SHIELD+</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-3">Complete Ownership &amp; Priority Engineering Support</h2>
                     <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-6">
                         Zero monthly lock-ins. Whether you deploy our self-hosted n8n JSON workflows or launch a custom web platform, you own 100% of your code, keys, and data—backed by our direct support desk.
                     </p>
-                    <button type="button" onclick="openQuoteModal('Custom Website & E-Commerce')" class="px-6 py-3 rounded-full bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs transition-all shadow-lg shadow-blue-600/30 cursor-pointer">
+                    <button type="button" onclick="openAgencyModal('Custom Website & E-Commerce')" class="px-6 py-3 rounded-full bg-brandBlue hover:bg-brandBlueHover text-white font-bold text-xs transition-all shadow-lg shadow-blue-600/30 cursor-pointer">
                         Start With Full Ownership →
                     </button>
                 </div>
-                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-blue-500/20 border border-sky-400/40 flex items-center justify-center text-brandCyan shrink-0 shadow-2xl shadow-blue-500/25">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-blue-500/20 border border-sky-400/45 flex items-center justify-center text-brandCyan shrink-0 shadow-2xl shadow-blue-500/25">
                     <svg class="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
             </div>
 
-            <!-- 3 Verified Client Reviews -->
             <div class="mb-6 flex items-center justify-between">
                 <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">What Our Clients Say</h3>
                 <span class="text-xs font-semibold text-amber-400">★ 4.9 / 5 Verified Rating</span>
@@ -1103,7 +1084,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="neo-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-full bg-blue-500/25 border border-blue-400/30 text-brandCyan flex items-center justify-center font-display font-bold text-xs">IP</div>
+                        <div class="w-10 h-10 rounded-full bg-blue-500/25 border border-blue-400/35 text-brandCyan flex items-center justify-center font-display font-bold text-xs">IP</div>
                         <div>
                             <span class="font-display font-bold text-xs text-white block">Director, IPTI BD</span>
                             <span class="text-amber-400 text-xs">★★★★★</span>
@@ -1114,7 +1095,7 @@
 
                 <div class="neo-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-brandEmerald flex items-center justify-center font-display font-bold text-xs">TA</div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/25 border border-emerald-400/35 text-brandEmerald flex items-center justify-center font-display font-bold text-xs">TA</div>
                         <div>
                             <span class="font-display font-bold text-xs text-white block">Tanvir Ahmed</span>
                             <span class="text-amber-400 text-xs">★★★★★</span>
@@ -1125,7 +1106,7 @@
 
                 <div class="neo-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-full bg-amber-500/25 border border-amber-400/30 text-amber-300 flex items-center justify-center font-display font-bold text-xs">SH</div>
+                        <div class="w-10 h-10 rounded-full bg-amber-500/25 border border-amber-400/35 text-amber-300 flex items-center justify-center font-display font-bold text-xs">SH</div>
                         <div>
                             <span class="font-display font-bold text-xs text-white block">Sabbir Hossain</span>
                             <span class="text-amber-400 text-xs">★★★★★</span>
@@ -1140,7 +1121,7 @@
     <!-- IN-HOUSE FINTECH PRODUCT: QUANT TERMINAL SPOTLIGHT -->
     <section id="terminal" class="py-16 border-b border-white/[0.08] reveal-up">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-br from-[#0F2544]/85 via-[#10192E]/85 to-[#16233E]/90 backdrop-blur-xl border border-emerald-400/35 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="rounded-3xl bg-gradient-to-br from-[#0F2544]/90 via-[#10192E]/90 to-[#16233E]/95 backdrop-blur-xl border border-emerald-400/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                     <div class="lg:col-span-6">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4">
@@ -1188,7 +1169,7 @@
         </div>
     </section>
 
-    <!-- Corporate Footer (Clean 3-Column Grid) -->
+    <!-- Corporate Footer -->
     <footer class="bg-[#05080F]/95 pt-14 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
@@ -1212,7 +1193,7 @@
                     <ul class="space-y-2 text-xs text-slate-400">
                         <li><a href="/about/" class="hover:text-white">About GreatNexa</a></li>
                         <li><button type="button" onclick="toggleCustomerTracker()" class="hover:text-brandCyan cursor-pointer">Track Order &amp; Access</button></li>
-                        <li><button type="button" onclick="openQuoteModal('General Support & Inquiry')" class="hover:text-white cursor-pointer">Client Support Desk</button></li>
+                        <li><button type="button" onclick="openSupportModal()" class="hover:text-white cursor-pointer">Client Support Desk</button></li>
                         <li><a href="https://wa.me/8801870978004?text=Hello%20GreatNexa,%20I%20want%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener" class="text-brandEmerald hover:underline">WhatsApp: +880 1870-978004</a></li>
                         <li class="pt-2 flex items-center gap-3">
                             <a href="https://www.facebook.com/share/1F6PwT38tf/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-300 hover:text-white transition-colors">Facebook</a>
@@ -1228,88 +1209,231 @@
         </div>
     </footer>
 
-    <!-- Project Consultation & Quote Modal -->
-    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl max-w-lg w-full p-6 sm:p-8 relative text-white max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeQuoteModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: AGENCY PROJECT & AUTOMATION PROPOSAL MODAL (WITH OPTIONAL PAY) -->
+    <!-- ===================================================================== -->
+    <div id="agency-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-sky-400/35 shadow-2xl rounded-2xl max-w-lg w-full p-6 sm:p-8 relative text-white max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeAgencyModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">✕</button>
 
-            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandCyan">GreatNexa Engineering Desk</span>
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1 mb-1">Start Your Project or Inquiry</h3>
-            <p class="text-xs text-slate-300 mb-5">Tell us what you want to build or automate. Our team responds via WhatsApp &amp; Email.</p>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandCyan">Agency Engineering &amp; Automation</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1 mb-1">Request Proposal &amp; Project Brief</h3>
+            <p class="text-xs text-slate-300 mb-4">Share your requirements for custom web, n8n AI automation, or scripts. Optional advance payment included below.</p>
 
-            <!-- Direct Payment & Helpline Switcher -->
-            <div class="p-3.5 rounded-xl bg-white/[0.06] border border-white/15 mb-4 text-xs space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span id="ag-pay-label" class="font-semibold text-slate-200">bKash / Nagad Personal &amp; Helpline</span>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="switchAgencyPayTab('local')" id="ag-pay-local-btn" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">bKash/Nagad</button>
-                        <button type="button" onclick="switchAgencyPayTab('binance')" id="ag-pay-binance-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">Binance</button>
-                        <button type="button" onclick="switchAgencyPayTab('bep20')" id="ag-pay-bep20-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">BEP20</button>
-                        <button type="button" onclick="switchAgencyPayTab('trc20')" id="ag-pay-trc20-btn" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer">TRC20</button>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 bg-obsidian/90 px-3 py-2 rounded-lg border border-white/15">
-                    <span id="agency-pay-num" class="font-mono text-xs text-brandEmerald font-bold break-all select-all">01870978004</span>
-                    <button type="button" id="copy-agency-num-btn" onclick="copyAgencyNumber()" class="px-2.5 py-1 rounded bg-brandBlue hover:bg-brandBlueHover text-white text-[10px] font-bold shrink-0 cursor-pointer">Copy</button>
-                </div>
-            </div>
-
-            <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-3 text-xs">
+            <form id="agency-form" onsubmit="handleAgencySubmit(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-slate-200 font-semibold mb-1">Service / Solution Type</label>
-                    <select id="service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                    <label class="block text-slate-200 font-semibold mb-1">Service Category</label>
+                    <select id="ag-service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
                         <option value="Custom Website & E-Commerce">Custom Website &amp; E-Commerce</option>
                         <option value="Custom n8n & AI Agent Setup">Custom n8n &amp; AI Agent Setup</option>
                         <option value="Bespoke Tools, Bots & Scripts">Bespoke Tools, Bots &amp; Scripts</option>
-                        <option value="General Support & Inquiry">General Support &amp; Inquiry</option>
                     </select>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-200 font-semibold mb-1">Your Name *</label>
-                        <input type="text" id="client-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                        <input type="text" id="ag-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
                     </div>
                     <div>
                         <label class="block text-slate-200 font-semibold mb-1">City / Location</label>
-                        <input type="text" id="client-city" placeholder="e.g. Dhaka, Kushtia" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                        <input type="text" id="ag-city" placeholder="e.g. Dhaka, Kushtia" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-200 font-semibold mb-1">WhatsApp / Phone *</label>
-                        <input type="text" id="client-contact" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                        <input type="text" id="ag-contact" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
                     </div>
                     <div>
                         <label class="block text-slate-200 font-semibold mb-1">Email Address</label>
-                        <input type="email" id="client-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                        <input type="email" id="ag-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-slate-200 font-semibold mb-1">Project Requirements / Brief *</label>
-                    <textarea id="client-brief" rows="3" required placeholder="Describe your website, n8n workflow, bot, or custom tool needs..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan"></textarea>
+                    <label class="block text-slate-200 font-semibold mb-1">Project Requirements &amp; Target Timeline *</label>
+                    <textarea id="ag-brief" rows="3" required placeholder="Tell us about features, integrations (WhatsApp/FB/Sheets), or design scope..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan"></textarea>
                 </div>
 
-                <div id="quote-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 space-y-1"></div>
+                <!-- Optional Advance Payment Toggle Inside Agency Modal -->
+                <div class="p-3.5 rounded-xl bg-white/[0.05] border border-sky-400/25 space-y-2.5">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="font-bold text-emerald-300 flex items-center gap-2">
+                            <input type="checkbox" id="ag-include-pay" onchange="toggleModalPaySection('ag')" class="rounded text-brandEmerald">
+                            Include Optional Advance / Booking Payment?
+                        </span>
+                        <span class="text-[10px] text-slate-400">Optional</span>
+                    </label>
 
-                <button type="submit" id="quote-submit-btn" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-extrabold text-xs shadow-lg shadow-blue-600/25 transition-all cursor-pointer">
-                    Submit Project Inquiry →
+                    <div id="ag-pay-section" class="hidden pt-2 border-t border-white/10 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <span id="ag-pay-label" class="font-semibold text-slate-200 text-[11px]">bKash / Nagad Personal</span>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="switchModalPay('ag', 'local')" id="ag-tab-local" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">bKash/Nagad</button>
+                                <button type="button" onclick="switchModalPay('ag', 'binance')" id="ag-tab-binance" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">Binance</button>
+                                <button type="button" onclick="switchModalPay('ag', 'bep20')" id="ag-tab-bep20" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">BEP20</button>
+                                <button type="button" onclick="switchModalPay('ag', 'trc20')" id="ag-tab-trc20" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">TRC20</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-obsidian px-3 py-2 rounded-lg border border-white/15">
+                            <span id="ag-pay-addr" class="font-mono text-xs text-brandEmerald font-bold break-all select-all">01870978004</span>
+                            <button type="button" onclick="copyTextById('ag-pay-addr', this)" class="px-2.5 py-1 rounded bg-brandBlue text-white text-[10px] font-bold shrink-0 cursor-pointer">Copy</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="ag-pay-amount" placeholder="Paid Amount (e.g. ৳2,000)" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-white">
+                            <input type="text" id="ag-pay-trx" placeholder="TrxID / TxHash" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ag-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 space-y-1"></div>
+
+                <button type="submit" id="ag-submit-btn" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-extrabold text-xs shadow-lg shadow-blue-600/25 transition-all cursor-pointer">
+                    Send Project Proposal Request →
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Quick Product Preview Modal -->
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: ESTIMATE LOCK & CONSULTATION BOOKING MODAL (WITH PAYMENT)    -->
+    <!-- ===================================================================== -->
+    <div id="estimate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-emerald-400/40 shadow-2xl rounded-2xl max-w-lg w-full p-6 sm:p-8 relative text-white max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeEstimateModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">✕</button>
+
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandEmerald">Locked Cost Estimate &amp; Consultation</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1 mb-1">Book Consultation With Locked Estimate</h3>
+            <p class="text-xs text-slate-300 mb-4">Your selected estimate is locked below. Book a consultation or include an advance/booking payment.</p>
+
+            <!-- Locked Summary Box -->
+            <div class="p-3.5 rounded-xl bg-blue-500/15 border border-sky-400/35 mb-4 text-xs flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-mono uppercase text-brandCyan block">Selected Scope</span>
+                    <strong id="est-modal-scope" class="text-white block">Business / Agency Website</strong>
+                    <span id="est-modal-addons" class="text-[11px] text-slate-300">Add-ons: None</span>
+                </div>
+                <div class="text-right shrink-0">
+                    <span id="est-modal-total" class="font-display text-xl font-extrabold text-emerald-300 block">৳8,500</span>
+                    <span id="est-modal-days" class="text-[11px] text-slate-300">~5 Days</span>
+                </div>
+            </div>
+
+            <form id="estimate-form" onsubmit="handleEstimateSubmit(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-200 font-semibold mb-1">Your Name *</label>
+                        <input type="text" id="est-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-200 font-semibold mb-1">WhatsApp / Phone *</label>
+                        <input type="text" id="est-contact" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-200 font-semibold mb-1">Email Address</label>
+                        <input type="email" id="est-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                    </div>
+                    <div>
+                        <label class="block text-slate-200 font-semibold mb-1">Preferred Call / Slot</label>
+                        <input type="text" id="est-slot" placeholder="e.g. Today 8 PM or Tomorrow" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-200 font-semibold mb-1">Project Notes (Optional)</label>
+                    <textarea id="est-notes" rows="2" placeholder="Any specific reference website, workflow, or notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan"></textarea>
+                </div>
+
+                <!-- Payment Option Inside Estimate Modal -->
+                <div class="p-3.5 rounded-xl bg-white/[0.05] border border-emerald-400/30 space-y-2.5">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="font-bold text-emerald-300 flex items-center gap-2">
+                            <input type="checkbox" id="est-include-pay" checked onchange="toggleModalPaySection('est')" class="rounded text-brandEmerald">
+                            Pay Advance / Booking Amount Now (bKash / Nagad / Crypto)
+                        </span>
+                        <span class="text-[10px] text-emerald-300 font-semibold">Fast Track</span>
+                    </label>
+
+                    <div id="est-pay-section" class="pt-2 border-t border-white/10 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <span id="est-pay-label" class="font-semibold text-slate-200 text-[11px]">bKash / Nagad Personal</span>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="switchModalPay('est', 'local')" id="est-tab-local" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">bKash/Nagad</button>
+                                <button type="button" onclick="switchModalPay('est', 'binance')" id="est-tab-binance" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">Binance</button>
+                                <button type="button" onclick="switchModalPay('est', 'bep20')" id="est-tab-bep20" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">BEP20</button>
+                                <button type="button" onclick="switchModalPay('est', 'trc20')" id="est-tab-trc20" class="px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer">TRC20</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-obsidian px-3 py-2 rounded-lg border border-white/15">
+                            <span id="est-pay-addr" class="font-mono text-xs text-brandEmerald font-bold break-all select-all">01870978004</span>
+                            <button type="button" onclick="copyTextById('est-pay-addr', this)" class="px-2.5 py-1 rounded bg-brandBlue text-white text-[10px] font-bold shrink-0 cursor-pointer">Copy</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="est-pay-amount" placeholder="Advance Amount (e.g. ৳3,000)" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-white">
+                            <input type="text" id="est-pay-trx" placeholder="TrxID / TxHash (if paid)" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="est-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 space-y-1"></div>
+
+                <button type="submit" id="est-submit-btn" class="w-full py-3 rounded-xl bg-brandEmerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
+                    Lock Estimate &amp; Confirm Booking →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: DEDICATED SUPPORT DESK MODAL                                  -->
+    <!-- ===================================================================== -->
+    <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-sky-400/35 shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-7 relative text-white">
+            <button type="button" onclick="closeSupportModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">✕</button>
+
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandCyan">GreatNexa Support Desk</span>
+            <h3 class="font-display text-xl font-extrabold text-white mt-1 mb-1">Client Support &amp; Help Ticket</h3>
+            <p class="text-xs text-slate-300 mb-4">Need help with an order, download link, workflow setup, or revision? Send a support ticket.</p>
+
+            <form id="support-form" onsubmit="handleSupportSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-200 font-semibold mb-1">Your Name *</label>
+                    <input type="text" id="sup-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                </div>
+                <div>
+                    <label class="block text-slate-200 font-semibold mb-1">WhatsApp / Phone *</label>
+                    <input type="text" id="sup-contact" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                </div>
+                <div>
+                    <label class="block text-slate-200 font-semibold mb-1">Order ID / TrxID (Optional)</label>
+                    <input type="text" id="sup-order-ref" placeholder="e.g. 9N87AH6... or GN-..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan">
+                </div>
+                <div>
+                    <label class="block text-slate-200 font-semibold mb-1">How can we help? *</label>
+                    <textarea id="sup-message" rows="3" required placeholder="Describe your issue or support request..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/20 text-white focus:outline-none focus:border-brandCyan"></textarea>
+                </div>
+
+                <div id="sup-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 space-y-1"></div>
+
+                <button type="submit" id="sup-submit-btn" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white font-extrabold text-xs shadow-lg transition-all cursor-pointer">
+                    Send Support Ticket →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: QUICK PRODUCT PREVIEW MODAL                                  -->
+    <!-- ===================================================================== -->
     <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-7 relative text-white">
-            <button type="button" onclick="closePreviewModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <span id="preview-badge" class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-brandCyan text-[11px] font-bold">Digital Asset</span>
+        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-sky-400/35 shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-7 relative text-white">
+            <button type="button" onclick="closePreviewModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 cursor-pointer">✕</button>
+            <span id="preview-badge" class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/35 text-brandCyan text-[11px] font-bold">Digital Asset</span>
             <h3 id="preview-title" class="font-display text-xl font-extrabold text-white mt-3 mb-2">Product Title</h3>
             <p id="preview-desc" class="text-xs text-slate-200 leading-relaxed mb-5">Product description.</p>
             <div class="p-4 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-between mb-6">
@@ -1322,31 +1446,30 @@
         </div>
     </div>
 
-    <!-- Direct Home Express Checkout Modal -->
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: DIGITAL ASSET INSTANT CHECKOUT MODAL                         -->
+    <!-- ===================================================================== -->
     <div id="home-checkout-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-white/20 p-6 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl max-h-[92vh] overflow-y-auto text-white">
+        <div class="bg-[#0F172A]/95 backdrop-blur-xl border border-sky-400/35 p-6 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl max-h-[92vh] overflow-y-auto text-white">
             <button type="button" onclick="closeHomeCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
-            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandCyan">Instant Digital Checkout</span>
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-0.5 mb-1">Complete Your Order</h3>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brandCyan">Digital Asset Instant Checkout</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-0.5 mb-1">Complete Asset Order</h3>
             <p id="hc-product-label" class="text-brandCyan font-semibold text-sm mb-4"></p>
 
-            <!-- Payment Method Switcher -->
             <div class="grid grid-cols-2 gap-2 mb-4">
                 <button type="button" onclick="setHomePayMethod('local')" id="hc-pay-local-btn" class="py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white border border-emerald-500 shadow cursor-pointer">bKash / Nagad</button>
                 <button type="button" onclick="setHomePayMethod('crypto')" id="hc-pay-crypto-btn" class="py-2.5 text-xs font-bold rounded-xl bg-white/10 text-slate-200 border border-white/15 cursor-pointer">Crypto / Binance Pay</button>
             </div>
 
-            <!-- Local bKash / Nagad Box -->
             <div id="hc-local-box" class="bg-white/[0.06] p-4 rounded-xl border border-white/15 mb-4 text-xs text-slate-200">
                 <div class="flex justify-between items-center mb-1">
                     <p class="font-semibold text-white">bKash / Nagad (Personal):</p>
-                    <button type="button" onclick="copyHomePayText('hc-phone-num', this)" class="text-[11px] bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded transition cursor-pointer">Copy</button>
+                    <button type="button" onclick="copyTextById('hc-phone-num', this)" class="text-[11px] bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded transition cursor-pointer">Copy</button>
                 </div>
                 <p id="hc-phone-num" class="text-lg font-bold text-emerald-400 tracking-wider font-mono select-all">01870978004</p>
                 <p class="text-[11px] text-slate-300 mt-1">সেন্ড মানি করে নিচের তথ্য ও TrxID সাবমিট করুন।</p>
             </div>
 
-            <!-- Crypto / Binance Pay Box -->
             <div id="hc-crypto-box" class="hidden bg-white/[0.06] p-4 rounded-xl border border-white/15 mb-4 space-y-3 text-xs">
                 <div class="flex justify-between items-center border-b border-white/15 pb-2">
                     <span class="text-slate-200 font-bold">Select Network:</span>
@@ -1363,7 +1486,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/15">
                         <span id="hc-addr-binance" class="font-mono text-xs text-emerald-400 font-bold select-all">520327779</span>
-                        <button type="button" onclick="copyHomePayText('hc-addr-binance', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded cursor-pointer">Copy UID</button>
+                        <button type="button" onclick="copyTextById('hc-addr-binance', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded cursor-pointer">Copy UID</button>
                     </div>
                 </div>
 
@@ -1373,7 +1496,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/15">
                         <span id="hc-addr-bep20" class="font-mono text-[10px] text-emerald-400 break-all select-all">0x833f26cb028d148588cc7165d991ff01c8d63c26</span>
-                        <button type="button" onclick="copyHomePayText('hc-addr-bep20', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyTextById('hc-addr-bep20', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
                     </div>
                 </div>
 
@@ -1383,7 +1506,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/15">
                         <span id="hc-addr-trc20" class="font-mono text-[10px] text-emerald-400 break-all select-all">TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf</span>
-                        <button type="button" onclick="copyHomePayText('hc-addr-trc20', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
+                        <button type="button" onclick="copyTextById('hc-addr-trc20', this)" class="px-2.5 py-1 bg-brandBlue text-white text-[10px] font-bold rounded shrink-0 cursor-pointer">Copy</button>
                     </div>
                 </div>
             </div>
@@ -1476,7 +1599,6 @@
                 </div>
             </div>
 
-            <!-- Unified Filter Tabs -->
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="setAdminTab('all', this)" class="admin-tab-btn px-4 py-2 rounded-xl bg-brandBlue text-white text-xs font-bold cursor-pointer">All Records</button>
@@ -1487,7 +1609,6 @@
                 <button type="button" onclick="currentAdminTab === 'products' ? loadAdminProducts() : loadAdminOrders()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-brandCyan cursor-pointer">↻ Refresh Data</button>
             </div>
             
-            <!-- Orders & Inquiries Table View -->
             <div id="admin-orders-view" class="overflow-x-auto rounded-2xl border border-white/15">
                 <table class="w-full text-left border-collapse min-w-[820px]">
                     <thead class="bg-white/[0.05]">
@@ -1505,7 +1626,6 @@
                 </table>
             </div>
 
-            <!-- Dynamic Product Manager View -->
             <div id="admin-products-view" class="hidden space-y-6">
                 <form id="dynamic-product-form" onsubmit="saveDynamicProduct(event)" class="p-5 rounded-2xl bg-white/[0.05] border border-white/15 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1653,6 +1773,280 @@
         let currentEditingOrderId = null;
         let currentAdminTab = 'all';
 
+        // Shared Payment Switcher & Copy Helper for Agency & Estimate Modals
+        const PAY_INFO = {
+            local: { label: 'bKash / Nagad Personal', val: '01870978004' },
+            binance: { label: 'Binance Pay UID (Zero Fee)', val: '520327779' },
+            bep20: { label: 'USDT BNB Smart Chain (BEP20)', val: '0x833f26cb028d148588cc7165d991ff01c8d63c26' },
+            trc20: { label: 'USDT Tron Network (TRC20)', val: 'TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf' }
+        };
+
+        function toggleModalPaySection(prefix) {
+            const chk = document.getElementById(prefix + '-include-pay');
+            const sec = document.getElementById(prefix + '-pay-section');
+            if (!chk || !sec) return;
+            if (chk.checked) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+        }
+
+        function switchModalPay(prefix, net) {
+            const labelEl = document.getElementById(prefix + '-pay-label');
+            const addrEl = document.getElementById(prefix + '-pay-addr');
+            ['local', 'binance', 'bep20', 'trc20'].forEach(k => {
+                const btn = document.getElementById(prefix + '-tab-' + k);
+                if (btn) {
+                    btn.className = (k === net)
+                        ? 'px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer'
+                        : 'px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold text-[10px] cursor-pointer';
+                }
+            });
+            if (PAY_INFO[net] && labelEl && addrEl) {
+                labelEl.textContent = PAY_INFO[net].label;
+                addrEl.textContent = PAY_INFO[net].val;
+            }
+        }
+
+        function copyTextById(elemId, btn) {
+            const el = document.getElementById(elemId);
+            if (!el) return;
+            const text = el.textContent.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = orig; }, 1600);
+            }
+        }
+
+        function modalShow(modalId) {
+            const m = document.getElementById(modalId);
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function modalHide(modalId) {
+            const m = document.getElementById(modalId);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // 1. Agency Modal Controls
+        function openAgencyModal(serviceName) {
+            const sel = document.getElementById('ag-service-select');
+            if (serviceName && sel) {
+                for (let i = 0; i < sel.options.length; i++) {
+                    if (sel.options[i].value === serviceName) {
+                        sel.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            const fb = document.getElementById('ag-feedback');
+            if (fb) fb.classList.add('hidden');
+            switchModalPay('ag', 'local');
+            modalShow('agency-modal');
+        }
+
+        function closeAgencyModal() { modalHide('agency-modal'); }
+
+        async function handleAgencySubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('ag-submit-btn');
+            const feedback = document.getElementById('ag-feedback');
+            const service = document.getElementById('ag-service-select').value;
+            const name = document.getElementById('ag-name').value.trim();
+            const city = document.getElementById('ag-city').value.trim();
+            const contact = document.getElementById('ag-contact').value.trim();
+            const email = document.getElementById('ag-email').value.trim();
+            const brief = document.getElementById('ag-brief').value.trim();
+
+            const payChecked = document.getElementById('ag-include-pay')?.checked;
+            const payAmt = document.getElementById('ag-pay-amount')?.value.trim() || '';
+            const payTrx = document.getElementById('ag-pay-trx')?.value.trim() || '';
+            const refId = (payChecked && payTrx) ? payTrx : ('GN-AG-' + Math.floor(100000 + Math.random() * 900000));
+            const priceLabel = (payChecked && payAmt) ? `Advance: ${payAmt}` : 'Proposal Quote';
+
+            submitBtn.textContent = 'Sending Proposal Request...';
+            submitBtn.disabled = true;
+
+            const fullNotes = payChecked
+                ? `${brief}\n[Optional Advance: ${payAmt || 'N/A'} | Ref: ${refId}]`
+                : brief;
+
+            if (_supabase) {
+                await _supabase.from('orders').insert([{
+                    customer_name: name,
+                    city: city,
+                    product_name: `Agency Inquiry: ${service}`,
+                    price: priceLabel,
+                    email: email,
+                    phone: contact,
+                    whatsapp: contact,
+                    trx_id: refId,
+                    status: 'pending',
+                    delivery_data: fullNotes
+                }]);
+            }
+
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { currency: 'BDT', value: 5000, item_name: service });
+            if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: service, currency: 'BDT', value: 5000 });
+
+            const waText = encodeURIComponent(`Hello GreatNexa! New Agency Proposal (${refId}):\n• Service: ${service}\n• Name: ${name}${city ? ' (' + city + ')' : ''}\n• Contact: ${contact}\n• Brief: ${brief}${payChecked ? `\n• Advance: ${payAmt} (Trx: ${payTrx})` : ''}`);
+            feedback.innerHTML = `
+                <p><strong>Proposal request received, ${name}!</strong> Ref: <span class="font-mono font-bold">${refId}</span></p>
+                <a href="https://wa.me/8801870978004?text=${waText}" target="_blank" rel="noopener" class="inline-block mt-1.5 px-4 py-2 rounded-lg bg-[#25D366] text-white font-bold text-xs">Send Directly on WhatsApp ↗</a>
+            `;
+            feedback.classList.remove('hidden');
+            submitBtn.textContent = 'Send Project Proposal Request →';
+            submitBtn.disabled = false;
+            document.getElementById('agency-form').reset();
+            toggleModalPaySection('ag');
+        }
+
+        // 2. Estimate & Consultation Booking Modal Controls
+        function openEstimateBookingModal() {
+            const selectEl = document.getElementById('calc-type');
+            const scopeText = selectEl ? selectEl.options[selectEl.selectedIndex].text : 'Custom Project';
+            const totalText = document.getElementById('calc-total')?.textContent || '৳8,500';
+            const daysText = document.getElementById('calc-days')?.textContent || '~5 Days';
+
+            const addons = [];
+            if (document.getElementById('addon-ai')?.checked) addons.push('Gemini AI Chatbot (+৳2,500)');
+            if (document.getElementById('addon-pay')?.checked) addons.push('Payment Gateway (+৳2,000)');
+
+            document.getElementById('est-modal-scope').textContent = scopeText;
+            document.getElementById('est-modal-addons').textContent = 'Add-ons: ' + (addons.length ? addons.join(', ') : 'None');
+            document.getElementById('est-modal-total').textContent = totalText;
+            document.getElementById('est-modal-days').textContent = daysText;
+
+            const fb = document.getElementById('est-feedback');
+            if (fb) fb.classList.add('hidden');
+            switchModalPay('est', 'local');
+            toggleModalPaySection('est');
+            modalShow('estimate-modal');
+        }
+
+        function closeEstimateModal() { modalHide('estimate-modal'); }
+
+        async function handleEstimateSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('est-submit-btn');
+            const feedback = document.getElementById('est-feedback');
+
+            const scope = document.getElementById('est-modal-scope').textContent;
+            const addons = document.getElementById('est-modal-addons').textContent;
+            const total = document.getElementById('est-modal-total').textContent;
+            const days = document.getElementById('est-modal-days').textContent;
+
+            const name = document.getElementById('est-name').value.trim();
+            const contact = document.getElementById('est-contact').value.trim();
+            const email = document.getElementById('est-email').value.trim();
+            const slot = document.getElementById('est-slot').value.trim();
+            const notes = document.getElementById('est-notes').value.trim();
+
+            const payChecked = document.getElementById('est-include-pay')?.checked;
+            const payAmt = document.getElementById('est-pay-amount')?.value.trim() || '';
+            const payTrx = document.getElementById('est-pay-trx')?.value.trim() || '';
+            const refId = (payChecked && payTrx) ? payTrx : ('GN-EST-' + Math.floor(100000 + Math.random() * 900000));
+
+            submitBtn.textContent = 'Locking Estimate & Booking...';
+            submitBtn.disabled = true;
+
+            const details = [
+                `Scope: ${scope} (${days})`,
+                addons,
+                slot ? `Slot: ${slot}` : '',
+                notes ? `Notes: ${notes}` : '',
+                payChecked ? `Advance Paid: ${payAmt || 'Pending'} | Trx: ${payTrx || 'N/A'}` : 'Advance: Not paid yet'
+            ].filter(Boolean).join(' | ');
+
+            if (_supabase) {
+                await _supabase.from('orders').insert([{
+                    customer_name: name,
+                    city: slot || 'Consultation',
+                    product_name: `Agency Inquiry: Estimate Booking (${scope})`,
+                    price: total,
+                    email: email,
+                    phone: contact,
+                    whatsapp: contact,
+                    trx_id: refId,
+                    status: 'pending',
+                    delivery_data: details
+                }]);
+            }
+
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { currency: 'BDT', value: parseFloat(total.replace(/[^0-9]/g, '')) || 8500, item_name: scope });
+            if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: scope, currency: 'BDT', value: parseFloat(total.replace(/[^0-9]/g, '')) || 8500 });
+
+            const waText = encodeURIComponent(`Hello GreatNexa! Locked Estimate Booking (${refId}):\n• Scope: ${scope}\n• ${addons}\n• Estimate: ${total} (${days})\n• Name: ${name} (${contact})${slot ? '\n• Slot: ' + slot : ''}${payChecked && payTrx ? `\n• Advance: ${payAmt} | Trx: ${payTrx}` : ''}`);
+            feedback.innerHTML = `
+                <p><strong>Estimate locked &amp; booking saved!</strong> Ref: <span class="font-mono font-bold">${refId}</span></p>
+                <a href="https://wa.me/8801870978004?text=${waText}" target="_blank" rel="noopener" class="inline-block mt-1.5 px-4 py-2 rounded-lg bg-[#25D366] text-white font-bold text-xs">Confirm Booking on WhatsApp ↗</a>
+            `;
+            feedback.classList.remove('hidden');
+            submitBtn.textContent = 'Lock Estimate & Confirm Booking →';
+            submitBtn.disabled = false;
+            document.getElementById('estimate-form').reset();
+        }
+
+        // 3. Dedicated Support Modal Controls
+        function openSupportModal() {
+            const fb = document.getElementById('sup-feedback');
+            if (fb) fb.classList.add('hidden');
+            modalShow('support-modal');
+        }
+
+        function closeSupportModal() { modalHide('support-modal'); }
+
+        async function handleSupportSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('sup-submit-btn');
+            const feedback = document.getElementById('sup-feedback');
+            const name = document.getElementById('sup-name').value.trim();
+            const contact = document.getElementById('sup-contact').value.trim();
+            const orderRef = document.getElementById('sup-order-ref').value.trim() || ('GN-SUP-' + Math.floor(100000 + Math.random() * 900000));
+            const message = document.getElementById('sup-message').value.trim();
+
+            submitBtn.textContent = 'Sending Ticket...';
+            submitBtn.disabled = true;
+
+            if (_supabase) {
+                await _supabase.from('orders').insert([{
+                    customer_name: name,
+                    city: 'Support Desk',
+                    product_name: 'Agency Inquiry: Support Ticket',
+                    price: 'Support',
+                    email: '',
+                    phone: contact,
+                    whatsapp: contact,
+                    trx_id: orderRef,
+                    status: 'pending',
+                    delivery_data: `Support Message: ${message}`
+                }]);
+            }
+
+            const waText = encodeURIComponent(`Hello GreatNexa Support! Ticket (${orderRef}):\n• Name: ${name} (${contact})\n• Issue: ${message}`);
+            feedback.innerHTML = `
+                <p><strong>Support ticket created!</strong> Ref: <span class="font-mono font-bold">${orderRef}</span></p>
+                <a href="https://wa.me/8801870978004?text=${waText}" target="_blank" rel="noopener" class="inline-block mt-1.5 px-4 py-2 rounded-lg bg-[#25D366] text-white font-bold text-xs">Chat With Support on WhatsApp ↗</a>
+            `;
+            feedback.classList.remove('hidden');
+            submitBtn.textContent = 'Send Support Ticket →';
+            submitBtn.disabled = false;
+            document.getElementById('support-form').reset();
+        }
+
         // Dynamic Product Sync for Home Page Grid
         async function loadDynamicHomeProducts() {
             if (!_supabase) return;
@@ -1695,7 +2089,7 @@
                                 <span class="font-display text-lg font-extrabold text-white">${p.price}</span>
                             </div>
                             <div class="flex gap-1.5">
-                                <button type="button" onclick="openProductPreview('${safeTitle}', '${safeBadge}', '${safePrice}', '${safeDesc}')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 cursor-pointer" title="Quick Preview">
+                                <button type="button" onclick="openProductPreview('${safeTitle}', '${safeBadge}', '${safePrice}', '${safeDesc}')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 cursor-pointer" title="Quick Preview">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                 </button>
                                 <button type="button" onclick="openHomeCheckout('${safeTitle}', '${safePrice}')" class="px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueHover text-white text-xs font-bold transition-colors cursor-pointer">${p.action_label || 'Order Now'}</button>
@@ -1707,49 +2101,6 @@
             applyFilters();
         }
 
-        function switchAgencyPayTab(type) {
-            const labelEl = document.getElementById('ag-pay-label');
-            const valEl = document.getElementById('agency-pay-num');
-            const map = {
-                local: { label: 'bKash / Nagad Personal & Helpline', val: '01870978004' },
-                binance: { label: 'Binance Pay UID (Zero Fee)', val: '520327779' },
-                bep20: { label: 'USDT BNB Smart Chain (BEP20)', val: '0x833f26cb028d148588cc7165d991ff01c8d63c26' },
-                trc20: { label: 'USDT Tron Network (TRC20)', val: 'TFBvsK8nDQuEgzdn3chRrxjhX48ZC84oMf' }
-            };
-            ['local', 'binance', 'bep20', 'trc20'].forEach(k => {
-                const btn = document.getElementById('ag-pay-' + k + '-btn');
-                if (btn) {
-                    btn.className = (k === type)
-                        ? 'px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer'
-                        : 'px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px] cursor-pointer';
-                }
-            });
-            if (map[type]) {
-                labelEl.textContent = map[type].label;
-                valEl.textContent = map[type].val;
-            }
-        }
-
-        function copyAgencyNumber() {
-            const num = document.getElementById('agency-pay-num').textContent.trim();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(num);
-            } else {
-                const temp = document.createElement('textarea');
-                temp.value = num;
-                document.body.appendChild(temp);
-                temp.select();
-                document.execCommand('copy');
-                document.body.removeChild(temp);
-            }
-
-            const btn = document.getElementById('copy-agency-num-btn');
-            if (btn) {
-                btn.textContent = 'Copied!';
-                setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-            }
-        }
-
         // Unified Central Admin Panel Logic (/?admin=hrk-admin)
         async function initUnifiedAdminCheck() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1759,30 +2110,13 @@
             if (session) {
                 openAdminModal();
             } else {
-                const loginModal = document.getElementById('admin-login-modal');
-                loginModal.classList.remove('hidden');
-                loginModal.classList.add('flex');
+                modalShow('admin-login-modal');
             }
         }
 
-        function closeAdminLogin() {
-            const loginModal = document.getElementById('admin-login-modal');
-            loginModal.classList.add('hidden');
-            loginModal.classList.remove('flex');
-        }
-
-        function openAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            loadAdminOrders();
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+        function closeAdminLogin() { modalHide('admin-login-modal'); }
+        function openAdminModal() { modalShow('admin-modal'); loadAdminOrders(); }
+        function closeAdminModal() { modalHide('admin-modal'); }
 
         async function handleAdminLogin(e) {
             e.preventDefault();
@@ -1831,7 +2165,6 @@
             }
         }
 
-        // Admin Product CRUD Functions
         async function loadAdminProducts() {
             const tbody = document.getElementById('admin-products-list');
             tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">Loading dynamic products...</td></tr>`;
@@ -2025,15 +2358,11 @@
             currentEditingOrderId = order.id;
             document.getElementById('delivery-modal-user').textContent = `${order.product_name} • ${order.customer_name || order.phone}`;
             document.getElementById('delivery-input-data').value = order.delivery_data || '';
-            const modal = document.getElementById('admin-delivery-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            modalShow('admin-delivery-modal');
         }
 
         function closeDeliveryModal() {
-            const modal = document.getElementById('admin-delivery-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            modalHide('admin-delivery-modal');
             currentEditingOrderId = null;
         }
 
@@ -2062,13 +2391,8 @@
         // Customer Order Tracker Modal & Search
         const trackerModal = document.getElementById('customer-tracker-modal');
         function toggleCustomerTracker() {
-            if (trackerModal.classList.contains('hidden')) {
-                trackerModal.classList.remove('hidden');
-                trackerModal.classList.add('flex');
-            } else {
-                trackerModal.classList.add('hidden');
-                trackerModal.classList.remove('flex');
-            }
+            if (trackerModal.classList.contains('hidden')) modalShow('customer-tracker-modal');
+            else modalHide('customer-tracker-modal');
         }
         if (trackerModal) {
             trackerModal.addEventListener('click', (e) => { if (e.target === trackerModal) toggleCustomerTracker(); });
@@ -2158,17 +2482,6 @@
             document.getElementById('calc-days').textContent = '~' + days + ' Days';
         }
 
-        function lockEstimateQuote() {
-            const selectEl = document.getElementById('calc-type');
-            const selectedText = selectEl.options[selectEl.selectedIndex].text;
-            const totalText = document.getElementById('calc-total').textContent;
-            openQuoteModal('Custom Website & E-Commerce');
-            const briefEl = document.getElementById('client-brief');
-            if (briefEl) {
-                briefEl.value = `Interested in: ${selectedText} | Estimated Budget: ${totalText}`;
-            }
-        }
-
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -2182,10 +2495,10 @@
             currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('bg-brandBlue', 'text-white', 'shadow-md', 'shadow-blue-600/30');
-                btn.classList.add('bg-white/[0.07]', 'text-slate-200', 'border', 'border-white/15');
+                btn.classList.add('bg-white/[0.08]', 'text-slate-200', 'border', 'border-sky-400/25');
             });
             if (btnElement) {
-                btnElement.classList.remove('bg-white/[0.07]', 'text-slate-200', 'border', 'border-white/15');
+                btnElement.classList.remove('bg-white/[0.08]', 'text-slate-200', 'border', 'border-sky-400/25');
                 btnElement.classList.add('bg-brandBlue', 'text-white', 'shadow-md', 'shadow-blue-600/30');
             }
             applyFilters();
@@ -2226,14 +2539,9 @@
             document.getElementById('preview-badge').textContent = badge;
             document.getElementById('preview-price').textContent = price;
             document.getElementById('preview-desc').textContent = desc;
-            previewModal.classList.remove('hidden');
-            previewModal.classList.add('flex');
+            modalShow('preview-modal');
         }
-        function closePreviewModal() {
-            if (!previewModal) return;
-            previewModal.classList.add('hidden');
-            previewModal.classList.remove('flex');
-        }
+        function closePreviewModal() { modalHide('preview-modal'); }
         function proceedPreviewToCheckout() {
             closePreviewModal();
             openHomeCheckout(currentPreviewProduct.title, currentPreviewProduct.price);
@@ -2254,15 +2562,10 @@
             document.getElementById('hc-feedback').classList.add('hidden');
             setHomePayMethod('local');
             switchHomeCryptoNet('binance');
-            homeCheckoutModal.classList.remove('hidden');
-            homeCheckoutModal.classList.add('flex');
+            modalShow('home-checkout-modal');
         }
 
-        function closeHomeCheckout() {
-            if (!homeCheckoutModal) return;
-            homeCheckoutModal.classList.add('hidden');
-            homeCheckoutModal.classList.remove('flex');
-        }
+        function closeHomeCheckout() { modalHide('home-checkout-modal'); }
         if (homeCheckoutModal) {
             homeCheckoutModal.addEventListener('click', (e) => { if (e.target === homeCheckoutModal) closeHomeCheckout(); });
         }
@@ -2308,23 +2611,6 @@
             });
         }
 
-        function copyHomePayText(elemId, btn) {
-            const text = document.getElementById(elemId).textContent.trim();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text);
-            } else {
-                const temp = document.createElement('textarea');
-                temp.value = text;
-                document.body.appendChild(temp);
-                temp.select();
-                document.execCommand('copy');
-                document.body.removeChild(temp);
-            }
-            const orig = btn.textContent;
-            btn.textContent = 'Copied!';
-            setTimeout(() => { btn.textContent = orig; }, 1500);
-        }
-
         async function handleHomeOrderSubmit(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('hc-submit-btn');
@@ -2364,12 +2650,8 @@
             }
 
             const numericPrice = parseFloat(selectedHomePrice.replace(/[^0-9]/g, '')) || 490;
-            if (typeof gtag === 'function') {
-                gtag('event', 'generate_lead', { currency: 'BDT', value: numericPrice, item_name: selectedHomeProduct });
-            }
-            if (typeof fbq === 'function') {
-                fbq('track', 'Lead', { content_name: selectedHomeProduct, value: numericPrice, currency: 'BDT' });
-            }
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { currency: 'BDT', value: numericPrice, item_name: selectedHomeProduct });
+            if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: selectedHomeProduct, value: numericPrice, currency: 'BDT' });
 
             feedback.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300';
             feedback.innerHTML = `<strong>✓ অর্ডার সফলভাবে জমা হয়েছে!</strong> ভেরিফাই করে আপনার <strong>Track Order</strong> পোর্টাল ও WhatsApp-এ ডেলিভারি দেওয়া হবে।`;
@@ -2379,85 +2661,11 @@
             document.getElementById('home-checkout-form').reset();
         }
 
-        // Quote & Support Modal
-        const quoteModal = document.getElementById('quote-modal');
-        const serviceSelect = document.getElementById('service-select');
-        const quoteFeedback = document.getElementById('quote-feedback');
-
-        function openQuoteModal(serviceName) {
-            if (serviceName && serviceSelect) {
-                for (let i = 0; i < serviceSelect.options.length; i++) {
-                    if (serviceSelect.options[i].value === serviceName) {
-                        serviceSelect.selectedIndex = i;
-                        break;
-                    }
-                }
-            }
-            if (quoteFeedback) quoteFeedback.classList.add('hidden');
-            if (quoteModal) {
-                quoteModal.classList.remove('hidden');
-                quoteModal.classList.add('flex');
-            }
-        }
-
-        function closeQuoteModal() {
-            if (quoteModal) {
-                quoteModal.classList.add('hidden');
-                quoteModal.classList.remove('flex');
-            }
-        }
-        if (quoteModal) {
-            quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) closeQuoteModal(); });
-        }
-
-        async function handleQuoteSubmit(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('quote-submit-btn');
-            const service = serviceSelect.value;
-            const name = document.getElementById('client-name').value.trim();
-            const city = document.getElementById('client-city').value.trim();
-            const contact = document.getElementById('client-contact').value.trim();
-            const email = document.getElementById('client-email').value.trim();
-            const brief = document.getElementById('client-brief').value.trim();
-            const refId = 'GN-INQ-' + Math.floor(100000 + Math.random() * 900000);
-
-            submitBtn.textContent = 'Submitting to GreatNexa...';
-            submitBtn.disabled = true;
-
-            if (_supabase) {
-                await _supabase.from('orders').insert([{
-                    customer_name: name,
-                    city: city,
-                    product_name: `Agency Inquiry: ${service}`,
-                    price: 'Custom Quote',
-                    email: email,
-                    phone: contact,
-                    whatsapp: contact,
-                    trx_id: refId,
-                    status: 'pending',
-                    delivery_data: brief
-                }]);
-            }
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'generate_lead', { currency: 'BDT', value: 5000, item_name: service });
-            }
-            if (typeof fbq === 'function') {
-                fbq('track', 'Lead', { content_name: service, currency: 'BDT', value: 5000 });
-            }
-
-            const waText = encodeURIComponent(`Hello GreatNexa! New Project Inquiry (${refId}):\n• Service: ${service}\n• Name: ${name}${city ? ' (' + city + ')' : ''}\n• Contact: ${contact}\n• Brief: ${brief}`);
-            const waLink = `https://wa.me/8801870978004?text=${waText}`;
-
-            quoteFeedback.innerHTML = `
-                <p><strong>Thank you, ${name}!</strong> Your inquiry (Ref: <span class="font-mono font-bold">${refId}</span>) has been saved to our database.</p>
-                <a href="${waLink}" target="_blank" rel="noopener" class="inline-block mt-1.5 px-4 py-2 rounded-lg bg-[#25D366] text-white font-bold text-xs">Send Directly on WhatsApp ↗</a>
-            `;
-            quoteFeedback.classList.remove('hidden');
-            submitBtn.textContent = 'Submit Project Inquiry →';
-            submitBtn.disabled = false;
-            document.getElementById('quote-form').reset();
-        }
+        // Backdrop close for new modals
+        ['agency-modal', 'estimate-modal', 'support-modal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('click', (e) => { if (e.target === el) modalHide(id); });
+        });
 
         // Interactive 3D Neural Constellation & Holographic Core (Three.js)
         function initHero3DStage() {
